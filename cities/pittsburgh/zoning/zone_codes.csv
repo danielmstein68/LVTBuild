@@ -1,0 +1,58 @@
+zone_code,zone_name,parcels_all,parcels_res_comm,matched,status
+R1D-H,SINGLE-UNIT DETACHED RESIDENTIAL HIGH DENSITY,19968,19429,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+R1D-L,SINGLE-UNIT DETACHED RESIDENTIAL LOW DENSITY,19583,18779,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+R1D-M,SINGLE-UNIT DETACHED RESIDENTIAL MODERATE DENSITY,14457,14180,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+R2-L,TWO-UNIT RESIDENTIAL LOW DENSITY,12146,11642,yes,in rules table
+R1A-VH,SINGLE-UNIT ATTACHED RESIDENTIAL VERY HIGH DENSITY,10177,9908,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+RM-M,MULTI-UNIT RESIDENTIAL MODERATE DENSITY,9561,8582,yes,in rules table
+R1A-H,SINGLE-UNIT ATTACHED RESIDENTIAL HIGH DENSITY,8254,8083,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+H,HILLSIDE,10624,7499,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+LNC,LOCAL NEIGHBORHOOD COMMERCIAL,5758,5318,yes,in rules table
+R2-H,TWO-UNIT RESIDENTIAL HIGH DENSITY,4842,4644,yes,in rules table
+R2-M,TWO-UNIT RESIDENTIAL MODERATE DENSITY,2817,2789,yes,in rules table
+P,PARKS AND OPEN SPACE,4479,2398,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+R1D-VL,SINGLE-UNIT DETACHED RESIDENTIAL VERY LOW DENSITY,1665,1656,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+RP,RESIDENTIAL PLANNED UNIT DEVELOPMENT,1615,1504,no,"PUD (909.02) - site-specific approved plan, no generic standards"
+UI,URBAN INDUSTRIAL,2047,1383,yes,in rules table
+UC-MU,URBAN CENTER MIXED USE,1086,1039,yes,in rules table
+R2-VH,TWO-UNIT RESIDENTIAL VERY HIGH DENSITY,938,923,yes,in rules table
+R1A-M,SINGLE-UNIT ATTACHED RESIDENTIAL MODERATE DENSITY,1043,912,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+RIV-IMU,RIVERFRONT INDUSTRIAL MIXED USE,1111,810,yes,in rules table
+R3-M,THREE-UNIT RESIDENTIAL MODERATE DENSITY,773,763,yes,in rules table
+RM-H,MULTI-UNIT RESIDENTIAL HIGH DENSITY,765,732,yes,in rules table
+NDI,NEIGHBORHOOD INDUSTRIAL,713,626,yes,in rules table
+UPR-B,UPTOWN PUBLIC REALM DISTRICT B,630,580,no,"Public Realm district (908.02/908.04 Grandview/Uptown) - has own standards, not extracted"
+R-MU,RESIDENTIAL MIXED USE,522,510,yes,in rules table
+RIV-MU,RIVERFRONT MIXED USE,606,504,yes,in rules table
+RIV-RM,RIVERFRONT MIXED RESIDENTIAL,464,456,yes,in rules table
+UNC,URBAN NEIGHBORHOOD COMMERCIAL,525,450,yes,in rules table
+GT-C,GOLDEN TRIANGLE DISTRICT C,478,437,yes,in rules table
+GT-A,GOLDEN TRIANGLE DISTRICT A,406,397,yes,in rules table
+GT-D,GOLDEN TRIANGLE DISTRICT D,341,340,yes,in rules table
+AP,RESIDENTIAL/COMMERCIAL PLANNED UNIT DEVELOPMENT,283,273,no,"PUD (909.02) - site-specific approved plan, no generic standards"
+HC,HIGHWAY COMMERCIAL,289,262,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+EMI,EDUCATIONAL/MEDICAL INSTITUTION,623,253,yes,in rules table
+UPR-A,UPTOWN PUBLIC REALM DISTRICT A,263,239,no,"Public Realm district (908.02/908.04 Grandview/Uptown) - has own standards, not extracted"
+RIV-NS,RIVERFRONT NORTH SHORE,308,234,yes,in rules table
+GPRB,GRANDVIEW PUBLIC REALM DISTRICT B,200,199,no,"Public Realm district (908.02/908.04 Grandview/Uptown) - has own standards, not extracted"
+GT-E,GOLDEN TRIANGLE DISTRICT E,195,194,yes,in rules table
+R3-L,THREE-UNIT RESIDENTIAL LOW DENSITY,185,184,yes,in rules table
+UC-E,URBAN CENTER EMPLOYMENT,222,177,yes,in rules table
+GPRA,GRANDVIEW PUBLIC REALM DISTRICT A,148,146,no,"Public Realm district (908.02/908.04 Grandview/Uptown) - has own standards, not extracted"
+NDO,NEIGHBORHOOD OFFICE,112,109,yes,in rules table
+GT-B,GOLDEN TRIANGLE DISTRICT B,131,90,yes,in rules table
+GI,GENERAL INDUSTRIAL,186,87,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+SP-9,BAKERY SQUARE,85,79,no,Specially Planned district (909.01) - site-specific
+SP-8,RIVERFRONT LANDING,73,72,no,Specially Planned district (909.01) - site-specific
+SP-5,SOUTHSIDE WORKS,83,56,no,Specially Planned district (909.01) - site-specific
+GPRC,GRANDVIEW PUBLIC REALM DISTRICT C,55,53,no,"Public Realm district (908.02/908.04 Grandview/Uptown) - has own standards, not extracted"
+R1D-VH,SINGLE-UNIT DETACHED RESIDENTIAL VERY HIGH DENSITY,52,42,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+(no zone polygon),,44,39,no,no zone polygon at parcel centroid
+SP-10,ALMONO,30,26,no,Specially Planned district (909.01) - site-specific
+RIV-GI,RIVERFRONT GENERAL INDUSTRIAL,121,26,no,base district in code; multi-unit not permitted (911.02) - not in rules table
+CP,COMMERCIAL PLANNED UNIT DEVELOPMENT,27,24,no,"PUD (909.02) - site-specific approved plan, no generic standards"
+SP-4,STATION SQUARE,29,20,no,Specially Planned district (909.01) - site-specific
+RM-VH,MULTI-UNIT RESIDENTIAL VERY HIGH DENSITY,20,18,yes,in rules table
+SP-1,PITTSBURGH TECHNOLOGY CENTER,46,17,no,Specially Planned district (909.01) - site-specific
+SP-11,LOWER HILL ,32,9,no,Specially Planned district (909.01) - site-specific
+RM-VL,MULTI-UNIT RESIDENTIAL VERY LOW DENSITY,9,9,yes,in rules table

@@ -1,0 +1,29 @@
+zone_code,zone_name,multifamily_allowed,max_height_ft,max_stories,max_far,max_lot_coverage_pct,front_setback_ft,side_setback_ft,rear_setback_ft,min_lot_area_per_unit_sqft,max_density_du_per_acre,min_lot_size_sqft,parking_per_unit,source_section,source_url,notes
+RM-VL,Multi-Unit Residential Very Low Density,by-right,40,3,,,30,30,30,,,6000,1.0,903.03.A; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,
+RM-M,Multi-Unit Residential Moderate Density,by-right,55,4,,,25,10,25,,,2400,1.0,903.03.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,
+RM-H,Multi-Unit Residential High Density,by-right,85,9,,,25,10,25,,,1200,1.0,903.03.D; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,
+RM-VH,Multi-Unit Residential Very High Density,by-right,180,,,,25,10,25,,,,1.0,903.03.E; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,No min lot size listed for VH
+R3-L,Three-Unit Residential Low Density,no,40,3,,,30,5,30,,,3000,1.0,903.03.B; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 3 units by right; 4+ not allowed
+R3-M,Three-Unit Residential Moderate Density,no,40,3,,,30,5,30,,,2400,1.0,903.03.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 3 units by right; 4+ not allowed
+R2-L,Two-Unit Residential Low Density,no,40,3,,,30,5,30,,,3000,1.0,903.03.B; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 2 units by right
+R2-M,Two-Unit Residential Moderate Density,no,40,3,,,30,5,30,,,2400,1.0,903.03.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 2 units by right
+R2-H,Two-Unit Residential High Density,no,40,3,,,15,5,15,,,1200,1.0,903.03.D; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 2 units by right
+R2-VH,Two-Unit Residential Very High Density,no,40,3,,,5,5,15,,,,1.0,903.03.E; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Up to 2 units by right; no min lot size listed
+LNC,Local Neighborhood Commercial,by-right,45,3,2,90,0,0,20,,,0,1.0,904.02.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Rear 20 ft unless adjacent to a way (none)
+NDO,Neighborhood Office,by-right,45,3,3,90,0,0,20,,,0,1.0,904.01.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Rear 20 ft (10 ft if adjacent to a way)
+NDI,Neighborhood Industrial,by-right,45,3,2,90,0,0,20,,,0,1.0,904.03.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Rear 20 ft unless adjacent to a way (none)
+UNC,Urban Neighborhood Commercial,by-right,45,3,3,,0,0,20,,,0,1.0,904.04.C; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,"Within 1500 ft of major transit: FAR 4, 60 ft/4 stories; special exception up to 85 ft/6 stories. Lot coverage cell empty in source"
+UI,Urban Industrial,conditional,60,4,3,,0,10,20,,,0,1.0,904.07.C; 911.02; 911.04A.85; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Multi-unit by Special Exception. FAR 4 near major transit; up to 10 by special exception if >=75% residential. Lot coverage cell empty in source
+UC-MU,Urban Center Mixed Use,by-right,,,,,,,,,,,1.0,904.08; 922.15; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Height set by Height Map with performance-point bonuses; no fixed FAR/setbacks in text
+UC-E,Urban Center Employment,conditional,,,,,,,,,,,1.0,904.09; 911.02; 911.04A.85(c),https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Administrator Exception; residential must be 100% inclusionary-compliant or <50% of GFA. Height per Height Map
+R-MU,Residential Mixed Use,by-right,,,,,,,5,,,,1.0,904.10; 922.15; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Height per Height Map; rear 5 ft (2 ft at a way); build-to zone at front
+EMI,Educational/Medical Institution,conditional,,,,,,,,,,,1.0,905.03; 911.02; 911.04A.85(b),https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,Administrator Exception; dims governed by Institutional Master Plan
+GT-A,Golden Triangle District A,by-right,,,13,,,,,,,,1.0,910.01.F; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_4,FAR bonuses for open space/transit/TDR; GT parking reductions not verified
+GT-B,Golden Triangle District B,by-right,,,13,,,,,,,,1.0,910.01.G; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_4,FAR bonuses available
+GT-C,Golden Triangle District C,by-right,,,7.5,,,,,,,,1.0,910.01.H; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_4,Residential FAR up to 10 by Planning Commission; height by inclined planes
+GT-D,Golden Triangle District D,by-right,,,7.5,,,,,,,,1.0,910.01.I; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_4,60% urban open space; height by inclined planes
+GT-E,Golden Triangle District E,by-right,,,6,,,,,,,,1.0,910.01.J; 911.02; 914.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_4,Residential FAR up to 7.5 by Planning Commission
+RIV-MU,Riverfront Mixed Use,by-right,60,,,,,,0,,,,0.5,905.04; 911.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,"Base 60 ft (45 where mapped), bonus to Height Map; build-to 0-10 ft; 125 ft riparian buffer; parking 50% of Sched A"
+RIV-RM,Riverfront Mixed Residential,by-right,60,,,,,,0,,,,0.5,905.04; 911.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,As RIV-MU
+RIV-NS,Riverfront North Shore,by-right,60,,,,,,0,,,,0.5,905.04; 911.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,As RIV-MU
+RIV-IMU,Riverfront Industrial Mixed Use,by-right,60,,,,,,0,,,,0.5,905.04; 911.02,https://www.zoneomics.com/code/pittsburgh-PA/chapter_2,As RIV-MU

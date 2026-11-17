@@ -1,0 +1,130 @@
+"""Per-city zoning setup: where it lives, its schema, and checks on it.
+
+Each city keeps its zoning in `cities/<city>/zoning/`:
+- `rules.csv`      one row per zone that matters for housing (schema below)
+- `zone_codes.csv` every zone code on the map, with parcel counts and match status
+- `notes.md`       sources, ordinance version and date, and known gaps
+
+The setup flow that fills these is in `.claude/skills/setup-zoning/SKILL.md`.
+"""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+RULES_COLUMNS: tuple[str, ...] = (
+    "zone_code",
+    "zone_name",
+    "multifamily_allowed",  # by-right / conditional / no
+    "max_height_ft",
+    "max_stories",
+    "max_far",
+    "max_lot_coverage_pct",
+    "front_setback_ft",
+    "side_setback_ft",
+    "rear_setback_ft",
+    "min_lot_area_per_unit_sqft",
+    "max_density_du_per_acre",
+    "min_lot_size_sqft",
+    "parking_per_unit",
+    "source_section",
+    "source_url",
+)
+"""Required columns. Extra columns (notes, building form, lot width) are allowed."""
+
+NUMERIC_COLUMNS = (
+    "max_height_ft", "max_stories", "max_far", "max_lot_coverage_pct",
+    "front_setback_ft", "side_setback_ft", "rear_setback_ft",
+    "min_lot_area_per_unit_sqft", "max_density_du_per_acre",
+    "min_lot_size_sqft", "parking_per_unit",
+)
+
+MULTIFAMILY_VALUES = {"by-right", "conditional", "no"}
+
+
+def zoning_dir(city: str) -> Path:
+    return REPO_ROOT / "cities" / city / "zoning"
+
+
+@dataclass(frozen=True)
+class ZoningStatus:
+    """Step 1 of the setup flow: what this city already has."""
+
+    city: str
+    has_rules: bool
+    has_zone_codes: bool
+    has_notes: bool
+
+    @property
+    def complete(self) -> bool:
+        return self.has_rules and self.has_zone_codes and self.has_notes
+
+
+def zoning_status(city: str) -> ZoningStatus:
+    d = zoning_dir(city)
+    return ZoningStatus(
+        city=city,
+        has_rules=(d / "rules.csv").exists(),
+        has_zone_codes=(d / "zone_codes.csv").exists(),
+        has_notes=(d / "notes.md").exists(),
+    )
+
+
+def validate_rules(df: pd.DataFrame) -> list[str]:
+    """Problems with a rules table; an empty list means it passes."""
+    problems = []
+    missing = [c for c in RULES_COLUMNS if c not in df.columns]
+    if missing:
+        problems.append(f"missing columns: {', '.join(missing)}")
+        return problems
+
+    dupes = df["zone_code"][df["zone_code"].duplicated()].unique()
+    if len(dupes):
+        problems.append(f"duplicate zone codes: {', '.join(map(str, dupes))}")
+
+    bad_mf = set(df["multifamily_allowed"].dropna().str.strip().str.lower()) - MULTIFAMILY_VALUES
+    if bad_mf:
+        problems.append(f"multifamily_allowed values not in {sorted(MULTIFAMILY_VALUES)}: {sorted(bad_mf)}")
+
+    for col in NUMERIC_COLUMNS:
+        vals = pd.to_numeric(df[col], errors="coerce")
+        non_numeric = df[col].notna() & vals.isna()
+        if non_numeric.any():
+            problems.append(f"{col}: non-numeric values in rows {list(df.index[non_numeric])}")
+        if (vals < 0).any():
+            problems.append(f"{col}: negative values")
+
+    allowed = df["multifamily_allowed"].str.strip().str.lower() != "no"
+    unsourced = allowed & (df["source_section"].isna() | df["source_url"].isna())
+    if unsourced.any():
+        problems.append(f"rules without a source: {list(df.loc[unsourced, 'zone_code'])}")
+    return problems
+
+
+def load_rules(city: str) -> pd.DataFrame:
+    """Load and validate a city's rules table. Raises if it fails validation."""
+    df = pd.read_csv(zoning_dir(city) / "rules.csv")
+    problems = validate_rules(df)
+    if problems:
+        raise ValueError(f"{city} rules.csv failed validation:\n- " + "\n- ".join(problems))
+    for col in NUMERIC_COLUMNS:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df["multifamily_allowed"] = df["multifamily_allowed"].str.strip().str.lower()
+    return df
+
+
+def match_report(parcel_zone_codes: pd.Series, rules: pd.DataFrame) -> dict:
+    """Step 4 of the setup flow: share of parcels whose zone has a rules row."""
+    codes = parcel_zone_codes.astype("string").str.strip()
+    known = set(rules["zone_code"].astype(str).str.strip())
+    matched = codes.isin(known)
+    unmatched_counts = codes[~matched].value_counts(dropna=False)
+    return {
+        "parcels": int(len(codes)),
+        "matched": int(matched.sum()),
+        "matched_share": float(matched.mean()) if len(codes) else 0.0,
+        "top_unmatched": unmatched_counts.head(10).to_dict(),
+    }

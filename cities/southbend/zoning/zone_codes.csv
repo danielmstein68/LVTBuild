@@ -1,0 +1,16 @@
+zone_code,zone_name,zoning_layer_parcel_records,lvtshift_sb_parcels,lvtshift_res_com_parcels,in_rules_table
+U1,Urban Neighborhood 1,25939,24659,23643,yes
+S1,Suburban Neighborhood 1,12935,12241,11951,yes
+NC,Neighborhood Center,1668,1427,1120,yes
+U3,Urban Neighborhood 3,1549,1328,1211,yes
+U2,Urban Neighborhood 2,1203,1109,952,yes
+I,Industrial,1456,984,253,no
+C,Commercial,888,706,583,no
+S2,Suburban Neighborhood 2,709,615,600,yes
+UF,Urban Neighborhood Flex,516,459,378,yes
+DT,Downtown,442,370,251,yes
+(no zoning record),,0,294,212,no
+OS,Open Space,169,104,0,no
+U,University,32,26,0,yes
+(blank code),,0,3,0,no
+(null),,21,0,0,no

@@ -1,0 +1,205 @@
+zone_code,parcel_count,parcel_area_acres,zone_dist_type,zcode_version,in_zoning_layer,matched,unmatched_reason
+S-SU-D,21852,4242.6,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-SU-DX,14842,2509.8,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-SU-D1X,12606,1987.7,,,no,no,single/two-unit zone (no multifamily)
+U-SU-C,11721,1770.3,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-2-A,10448,64963.5,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+S-SU-F,8308,2179.6,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+U-SU-B1,7842,948.8,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-2,7504,12039.8,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+R-MU-20,7457,3349.9,Residential,1959,yes,yes,
+G-MU-3,7353,1691.5,Residential,2010,yes,yes,
+PUD,7075,13824.6,PUD,1959,yes,no,PUD (custom district; rules in PUD document)
+U-SU-C1,6273,865.1,,,no,no,single/two-unit zone (no multifamily)
+U-TU-C,5363,613.6,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-1,5073,980.6,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+U-RH-2.5,4901,508.9,Residential,2010,yes,yes,
+G-MU-5,4755,2303.4,Residential,2010,yes,yes,
+M-RX-5,4460,801.4,Residential,2010,yes,yes,
+S-MU-3,4318,12116.0,Residential,2010,yes,yes,
+C-MU-20,4272,2937.0,Commercial Mixed Use,1959,yes,yes,
+U-SU-B,3969,445.5,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-SU-D,3408,588.2,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-TU-C,3184,708.6,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+U-TU-B,3121,350.9,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+O-1,2735,349977.2,O-1,1959,yes,no,Former Chapter 59 zone not in rules table
+U-SU-A1,2600,256.1,,,no,no,single/two-unit zone (no multifamily)
+G-RH-3,2530,270.4,Residential,2010,yes,yes,
+C-MX-5,2439,976.9,Commercial Mixed Use,2010,yes,yes,
+U-RH-3A,2099,290.8,Residential,2010,yes,yes,
+I-A,2074,2188.9,Industrial,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+S-RH-2.5,2014,17196.5,Residential,2010,yes,yes,
+E-SU-G,1813,470.6,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-MU-30,1698,794.3,Residential,1959,yes,yes,
+D-C,1645,1203.5,Commercial Mixed Use,2010,yes,yes,
+C-MX-12,1570,2011.3,Commercial Mixed Use,2010,yes,yes,
+G-MU-20,1485,2425.4,Residential,2010,yes,yes,
+G-MU-12,1472,1284.3,Residential,2010,yes,yes,
+I-B,1447,3835.2,Industrial,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+C-MX-8,1353,948.4,Commercial Mixed Use,2010,yes,yes,
+I-MX-3,1350,820.4,Commercial Mixed Use,2010,yes,yes,
+D-TD,1323,1385.0,Commercial Mixed Use,2010,yes,yes,
+U-MX-3,1307,224.5,Commercial Mixed Use,2010,yes,yes,
+C-MU-30,1282,4892.6,Commercial Mixed Use,1959,yes,yes,
+U-TU-B2,1263,117.5,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-SU-B,1168,157.2,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-3,1163,2935.1,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+S-SU-I,1155,474.8,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+S-SU-F1,1132,319.2,,,no,no,single/two-unit zone (no multifamily)
+U-MS-3,1124,209.2,Commercial Mixed Use,2010,yes,yes,
+G-RO-3,1115,176.2,Residential,2010,yes,yes,
+E-TU-B,1106,159.4,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+E-RH-2.5,1081,442.2,Residential,2010,yes,yes,
+E-SU-D1,1039,162.0,,,no,no,single/two-unit zone (no multifamily)
+D-GT,1026,677.7,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+D-LD,950,469.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+B-8,886,3531.0,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+OS-A,793,6687.6,Open Space,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+B-3,767,1110.0,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+E-MU-2.5,760,104.7,Residential,2010,yes,yes,
+E-MX-3,704,198.4,Commercial Mixed Use,2010,yes,yes,
+R-X,691,9949.5,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+E-SU-B1,681,95.3,,,no,no,single/two-unit zone (no multifamily)
+B-4,665,2724.1,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+S-SU-FX,616,159.1,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+R-4,611,2394.9,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+U-SU-B2,601,61.0,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+C-MS-5,568,140.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+G-RO-5,554,158.2,Residential,2010,yes,yes,
+U-MS-5,515,271.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+PUD-G,490,953.0,PUD,2010,yes,no,PUD (custom district; rules in PUD document)
+B-A-1,464,5656.3,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+S-MX-3A,462,372.7,Commercial Mixed Use,2010,yes,yes,
+U-SU-E,436,105.3,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+G-MX-3,428,241.7,Commercial Mixed Use,2010,yes,yes,
+T-MU-30,418,464.2,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+U-MS-2,410,53.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-3,397,631.9,Commercial Mixed Use,2010,yes,yes,
+C-MX-3,370,59.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-MS-8,350,115.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+H-1-A,324,704.7,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+I-MX-5,324,256.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MU-12,293,1060.6,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+U-SU-A,280,33.9,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+G-MU-8,273,97.8,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+GTWY,271,387.0,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+G-RX-5,270,130.5,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MU-20,269,715.7,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+U-SU-C2,265,44.1,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+C-MU-10,260,907.5,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+CMP-EI,238,742.1,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+B-2,230,220.2,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+U-MX-2X,229,22.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+U-MX-2,225,39.3,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+G-MS-3,206,39.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-SU-IX,182,74.3,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+DIA,180,27111.2,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+D-AS-20+,173,48.3,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-CC-3X,172,202.6,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+PUD-G 25,171,27.3,,,no,no,PUD (custom district; rules in PUD document)
+E-CC-3X,168,152.6,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-5A,164,208.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-MX-5,162,230.3,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+I-MX-8,157,247.6,Industrial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-SU-A,156,24.9,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+C-MX-16,149,166.6,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+OS-B,144,2339.9,Open Space,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+G-MS-5,129,46.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+U-RX-3,128,69.1,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+B-8-G,125,92.2,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+E-MX-3A,123,59.8,Commercial Mixed Use,2010,yes,yes,
+S-MU-5,119,134.9,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-MX-2,109,21.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-MS-3,108,38.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-MX-2X,100,15.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+CMP-H,98,106.8,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+U-SU-H,98,29.8,Residential,2010,yes,no,single/two-unit zone (no multifamily)
+U-MS-2X,95,12.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+D-AS-12+,94,23.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+I-MX-12,86,40.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-MS-5,85,25.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-IMX-12,84,185.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-RX-8,83,53.6,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-CCN-12,75,52.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-8,74,106.7,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-MS-2,69,11.4,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-IMX-8,69,104.6,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-12,67,104.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+D-AS,66,20.7,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+R-4-X,66,75.9,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+S-CC-3,65,65.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-CCN-8,63,99.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+OS-C,62,750.4,Open Space,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+CMP-EI2,58,105.7,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+B-1,56,40.4,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+C-MX-20,49,55.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-CCN-5,47,15.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-RX-5,46,16.5,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+H-2,44,29.9,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+E-CC-3,43,22.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-5,37,80.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-CCN-4,33,8.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-MS-12,31,16.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-IMX-5,30,120.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-SU-G1,29,8.2,,,no,no,single/two-unit zone (no multifamily)
+I-0,27,95.0,Industrial,1959,yes,no,Former Chapter 59 zone not in rules table
+E-RX-5,26,12.1,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+I-1,25,51.5,Industrial,1959,yes,no,Former Chapter 59 zone not in rules table
+CMP-NWC-F,22,51.7,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+C-RX-12,21,31.6,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-8A,20,105.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+R-3-X,19,24.4,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+CMP-H2,18,242.2,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+PUD-G 24,18,20.8,,,no,no,PUD (custom district; rules in PUD document)
+C-CCN-7,17,6.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+CMP-NWC,17,51.6,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+CPV-C,17,163.4,,,no,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-12A,17,28.8,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+R-2-B,16,1.0,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+U-RX-5,14,9.0,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+CPV-T,13,7.4,,,no,no,housing-capable DZC zone not extracted (effort cap)
+S-CC-5,12,35.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+D-CV,11,28.0,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-CC-5X,11,12.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-2X,11,9.5,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-2,10,11.9,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+S-MX-2A,10,9.1,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+C-CCN,9,2.6,,,no,no,housing-capable DZC zone not extracted (effort cap)
+S-MU-8,9,19.2,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+H-1-B,8,46.2,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+R-5,8,164.1,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+,7,323.6,,,no,no,null zone
+B-A-3,7,15.9,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+CMP-NWC-C,7,9.8,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+E-MS-2X,7,1.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+E-RX-3,7,0.4,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+CMP-NWC-G,6,32.0,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+E-MX-2A,6,2.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+R-0,5,2.6,Residential,1959,yes,no,Former Chapter 59 zone not in rules table
+S-TH-2.5,4,72.6,,,no,no,housing-capable DZC zone not extracted (effort cap)
+B-A-4,3,16.0,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+CCN,3,1.0,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+MS-1,3,1.5,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+B-8-A,2,0.7,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+CMP-NWC-R,2,6.7,Commercial Mixed Use,2010,yes,no,open space/airport/industrial/campus (outside housing scope)
+D-CPV-C,2,0.2,Commercial Mixed Use,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-RH-3,2,10.9,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+M-RX-5A,2,65.7,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+MS-3,2,1.7,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+O-2,2,2.4,Open Space,1959,yes,no,Former Chapter 59 zone not in rules table
+OS-1,2,0.4,Open Space,1959,yes,no,Former Chapter 59 zone not in rules table
+B-5,1,0.1,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+CPV-R,1,44.7,,,no,no,housing-capable DZC zone not extracted (effort cap)
+C-RX-16,1,0.5,,,no,no,housing-capable DZC zone not extracted (effort cap)
+G-MX-8,1,1.7,,,no,no,housing-capable DZC zone not extracted (effort cap)
+G-RX-3,1,0.2,Residential,2010,yes,no,housing-capable DZC zone not extracted (effort cap)
+I-2,1,82.4,Industrial,1959,yes,no,Former Chapter 59 zone not in rules table
+MS-2,1,1.4,Commercial Mixed Use,1959,yes,no,Former Chapter 59 zone not in rules table
+PUD 599,1,3.4,,,no,no,PUD (custom district; rules in PUD document)
+PUD-G 28,1,0.1,,,no,no,PUD (custom district; rules in PUD document)
+S-MS-8,1,0.0,,,no,no,housing-capable DZC zone not extracted (effort cap)
+S-SU-D1,1,0.3,,,no,no,single/two-unit zone (no multifamily)
+S-SU-F1A,1,0.3,,,no,no,single/two-unit zone (no multifamily)
+U-RX-2.5,1,0.1,,,no,no,housing-capable DZC zone not extracted (effort cap)
+U-SU-E1,1,0.4,,,no,no,single/two-unit zone (no multifamily)
+U-SU-H1,1,0.2,,,no,no,single/two-unit zone (no multifamily)
