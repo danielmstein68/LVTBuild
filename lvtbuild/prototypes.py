@@ -1,13 +1,20 @@
 """Building prototypes and fitting them to a parcel's zoning envelope.
 
 A prototype is tested on a parcel only if the zone allows multifamily and the
-height, FAR, lot coverage and setback limits leave room for it. Building size
-comes from those limits; most cities in the zoning trial have no density cap.
+height, FAR, lot coverage, setback, density and units-per-lot limits leave room
+for it. `fit_options` returns every prototype that fits, each with every way to
+meet the zone's parking minimum, so the run can pick the most profitable project
+rather than the biggest one (a developer builds the best return, not the
+zoning maximum).
 
-Simplifications (v1):
+Parking: buildings of `max_surface_stories` or fewer may park on the surface if
+the lot has room beside the building; otherwise, or for taller buildings,
+required spaces are structured.
+
+Simplifications:
 - Lots without width/depth are treated as squares when applying setbacks.
-- Parking is not yet deducted from the footprint.
 - Story heights are typical values, not code-specific.
+- Surface parking ignores setbacks and landscaping rules.
 """
 
 import math
@@ -25,11 +32,14 @@ class Prototype:
 
 
 PROTOTYPES: tuple[Prototype, ...] = (
-    Prototype("walk-up", 3, "wood frame", 35.0),
-    Prototype("mid-rise", 5, "wood frame", 60.0),
+    Prototype("low-rise", 2, "wood walk-up", 25.0),
+    Prototype("walk-up", 3, "wood walk-up", 32.0),
+    Prototype("mid-rise", 5, "wood frame", 55.0),
     Prototype("podium", 7, "wood over concrete podium", 80.0),
     Prototype("high-rise", 12, "concrete", 135.0),
 )
+
+MAX_SURFACE_STORIES = 3
 
 
 @dataclass(frozen=True)
@@ -38,6 +48,8 @@ class Fit:
     footprint_sqft: float
     gross_sqft: float
     units: int
+    parking_spaces: int = 0
+    parking_type: str = "none"  # none / surface / structured
 
 
 def _num(rules: Mapping, key: str) -> Optional[float]:
@@ -64,6 +76,9 @@ def density_cap_units(rules: Mapping, lot_area_sqft: float) -> Optional[int]:
     per_unit = _num(rules, "min_lot_area_per_unit_sqft")
     if per_unit:
         caps.append(math.floor(lot_area_sqft / per_unit))
+    per_lot = _num(rules, "max_units_per_lot")
+    if per_lot:
+        caps.append(math.floor(per_lot))
     return min(caps) if caps else None
 
 
@@ -76,7 +91,7 @@ def fit_prototype(
     efficiency: float = 0.82,
     unit_size_sqft: float = 800.0,
 ) -> Optional[Fit]:
-    """Fit one prototype to one parcel, or None if zoning rules it out."""
+    """Fit one prototype to one parcel within zoning, before parking, or None."""
     if not allows_multifamily(rules) or lot_area_sqft <= 0:
         return None
 
@@ -108,18 +123,73 @@ def fit_prototype(
     far = _num(rules, "max_far")
     if far is not None:
         gross = min(gross, far * lot_area_sqft)
+    footprint = gross / proto.stories
 
     units = math.floor(gross * efficiency / unit_size_sqft)
     cap = density_cap_units(rules, lot_area_sqft)
-    if cap is not None:
-        units = min(units, cap)
+    if cap is not None and cap < units:
+        # Build only what the cap allows; a smaller building, not a half-empty one.
+        units = cap
+        gross = units * unit_size_sqft / efficiency
+        footprint = gross / proto.stories
     if units < 1:
         return None
     return Fit(proto, footprint, gross, units)
 
 
+def with_parking(
+    fit: Fit,
+    lot_area_sqft: float,
+    parking_per_unit: float,
+    surface_sqft_per_space: float,
+    efficiency: float = 0.82,
+    unit_size_sqft: float = 800.0,
+) -> list[Fit]:
+    """Ways to meet the parking minimum: surface (low-rise, if it fits) and structured.
+
+    Surface parking shares the lot with the building, so it may mean fewer units:
+    units x (unit size / efficiency / stories + spaces per unit x sq ft per space)
+    must fit within the lot.
+    """
+    if not parking_per_unit or parking_per_unit <= 0:
+        return [fit]
+    s = fit.prototype.stories
+    structured = Fit(fit.prototype, fit.footprint_sqft, fit.gross_sqft, fit.units,
+                     math.ceil(fit.units * parking_per_unit), "structured")
+    options = [structured]
+    if s <= MAX_SURFACE_STORIES:
+        per_unit_land = unit_size_sqft / efficiency / s + parking_per_unit * surface_sqft_per_space
+        units = min(fit.units, math.floor(lot_area_sqft / per_unit_land))
+        if units >= 1:
+            gross = units * unit_size_sqft / efficiency
+            options.append(Fit(fit.prototype, gross / s, gross, units,
+                               math.ceil(units * parking_per_unit), "surface"))
+    return options
+
+
+def fit_options(
+    rules: Mapping,
+    lot_area_sqft: float,
+    parking_per_unit: float = 0.0,
+    surface_sqft_per_space: float = 350.0,
+    efficiency: float = 0.82,
+    unit_size_sqft: float = 800.0,
+    lot_width_ft: Optional[float] = None,
+    lot_depth_ft: Optional[float] = None,
+) -> list[Fit]:
+    """Every prototype that fits, with each way to park it."""
+    out = []
+    for proto in PROTOTYPES:
+        fit = fit_prototype(proto, rules, lot_area_sqft, lot_width_ft, lot_depth_ft,
+                            efficiency, unit_size_sqft)
+        if fit is not None:
+            out.extend(with_parking(fit, lot_area_sqft, parking_per_unit,
+                                    surface_sqft_per_space, efficiency, unit_size_sqft))
+    return out
+
+
 def tallest_fit(rules: Mapping, lot_area_sqft: float, **kw) -> Optional[Fit]:
-    """Cost channel first pass: the tallest prototype the zone allows."""
+    """The tallest prototype the zone allows (before parking). Used for capacity."""
     for proto in sorted(PROTOTYPES, key=lambda p: p.stories, reverse=True):
         fit = fit_prototype(proto, rules, lot_area_sqft, **kw)
         if fit is not None:

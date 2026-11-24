@@ -116,6 +116,38 @@ def load_rules(city: str) -> pd.DataFrame:
     return df
 
 
+def join_zoning(parcels, zoning_layer=None, zone_field: str = "zone_code"):
+    """Give every parcel a zone code, recording how it was found.
+
+    Parcels that already carry `zone_code` (from the assessor or an attribute
+    join) keep it. The rest, when a zoning polygon layer is given, get the zone
+    under a point inside the parcel. Adds `zone_source`: attribute / spatial / none.
+    """
+    out = parcels.copy()
+    has = out["zone_code"].notna()
+    out["zone_source"] = pd.Series(pd.NA, index=out.index, dtype="string")
+    out.loc[has, "zone_source"] = "attribute"
+
+    if zoning_layer is not None and (~has).any():
+        import geopandas as gpd
+        if not isinstance(out, gpd.GeoDataFrame):
+            raise ValueError("a spatial join needs parcels with geometry")
+        need = out.loc[~has]
+        pts = gpd.GeoDataFrame(
+            {"_idx": need.index}, index=need.index,
+            geometry=need.geometry.representative_point(), crs=out.crs,
+        )
+        zones = zoning_layer[[zone_field, "geometry"]].to_crs(out.crs)
+        hit = gpd.sjoin(pts, zones, how="left", predicate="within")
+        hit = hit.drop_duplicates("_idx").set_index("_idx")[zone_field]
+        hit = hit.dropna().astype("string").str.strip()
+        out.loc[hit.index, "zone_code"] = hit
+        out.loc[hit.index, "zone_source"] = "spatial"
+
+    out["zone_source"] = out["zone_source"].fillna("none")
+    return out
+
+
 def match_report(parcel_zone_codes: pd.Series, rules: pd.DataFrame) -> dict:
     """Step 4 of the setup flow: share of parcels whose zone has a rules row."""
     codes = parcel_zone_codes.astype("string").str.strip()
@@ -126,5 +158,6 @@ def match_report(parcel_zone_codes: pd.Series, rules: pd.DataFrame) -> dict:
         "parcels": int(len(codes)),
         "matched": int(matched.sum()),
         "matched_share": float(matched.mean()) if len(codes) else 0.0,
-        "top_unmatched": unmatched_counts.head(10).to_dict(),
+        "top_unmatched": {("<missing>" if pd.isna(k) else str(k)): int(v)
+                          for k, v in unmatched_counts.head(10).items()},
     }

@@ -2,7 +2,7 @@
 
 **LVTBuild** estimates how much new housing gets built when a city shifts property tax off buildings and onto land. It is the companion to [LVTShift](https://github.com/Center-for-Land-Economics/LVTShift): LVTShift answers *who pays more and who pays less*; LVTBuild answers *what gets built as a result*.
 
-> Status: early. The pro forma, prototypes and zoning setup are in place and tested. The full city pipeline (`/lvt-build`) is not built yet.
+> Status: the pipeline is built and tested on a synthetic city. It hasn't been run on a real city yet. Default base costs are $225 / $260 / $325 per gross sq ft (wood frame / podium / concrete); see `data/defaults/`.
 
 ---
 
@@ -12,14 +12,14 @@ The tax shift raises construction through two channels, reported separately beca
 
 **Cost channel.** A building tax works like a recurring impact fee. For each underbuilt parcel, LVTBuild fits a building prototype within the zoning limits, prices it, and computes return on cost under current taxes and under the reform. The reform enters in two places:
 
-- **Property tax in NOI:** the building is taxed at the lower improvement rate, the land at the higher land rate.
-- **Land cost:** land prices fall by θ times the present value of the extra land tax: `land − θ × Δland tax / r`.
+- **Property tax in NOI:** the building is taxed at the lower improvement rate, the land at the higher land rate. Caps on the bill (such as Indiana's 2% circuit breaker) and levies outside them are applied in both runs.
+- **Acquisition cost:** the developer pays land plus any existing building, and the price changes by θ times the present value of the change in the parcel's tax: `land + building − θ × Δtax / r`.
 
-Projects that cross the feasibility threshold (6% return on cost by default) are newly feasible. Rents stay at today's market level in both runs.
+Projects that cross the feasibility threshold (6% return on cost by default) are newly feasible. Rents stay at today's market level in both runs, and vary by neighborhood: the city's new-build rent is scaled by each block group's ACS median rent. Zoning parking minimums are priced as structured parking.
 
-**Land release channel.** A higher land tax raises the cost of holding vacant or underused land. Not modeled yet.
+**Land release channel.** A higher land tax raises the cost of holding vacant or underused land. v1 reports who is squeezed and by how much, with no unit estimate, because there is no empirical anchor for how fast squeezed owners act.
 
-**Headline: units per year.** Newly feasible units are a stock. The model converts them to a yearly flow, capped by the effect observed in split-rate cities.
+**Headline: units per year.** Newly feasible units are a stock. The model spreads them over a 10-year build-out and caps the result at the effect observed in split-rate cities (Banzhaf & Lavery: about 5 points of extra housing growth per decade at a 4:1 ratio, scaled by ratio), with a range from hard costs ±15%.
 
 **Three sliders, maximum:** capitalization share θ, the feasibility threshold, and the land release scenario. Everything else is a fixed assumption with a source (`lvtbuild/assumptions.py`).
 
@@ -30,7 +30,7 @@ Projects that cross the feasibility threshold (6% return on cost by default) are
 | Command | What it does | Status |
 |---|---|---|
 | `/lvt-zoning <city>` | Builds the city's zoning setup: map joined to parcels plus a sourced rules table, approved by you. | Ready |
-| `/lvt-build <city>` | Full pipeline from an existing LVTShift city model to units per year, with charts. | Planned |
+| `/lvt-build <city>` | Full pipeline from a city's parcels to units per year, with a summary and charts. Builds zoning first if needed. | Built; not yet run on a real city |
 
 ---
 
@@ -53,17 +53,30 @@ python -m pytest
 
 ```
 lvtbuild/
+  run.py           run_city: screen, price every candidate, count units, describe land release
   assumptions.py   Fixed pro forma inputs, each with its source
-  proforma.py      Hard cost, total development cost, NOI, return on cost; baseline vs reform
+  config.py        Per-city config.yaml: taxes, market inputs, sliders, all sourced
+  parcels.py       The standard parcel table every city is converted to
+  zoning.py        Zoning setup: schema, validation, parcel join, match report
+  screen.py        Candidate parcels and the reason each other parcel is out
   prototypes.py    Walk-up, mid-rise, podium, high-rise; fitting them to a zoning envelope
-  zoning.py        Per-city zoning setup: schema, validation, match report
+  proforma.py      Hard cost, acquisition, NOI, return on cost; baseline vs reform
+  taxes.py         Current and split-rate tax, caps, levies outside caps
+  flow.py          Newly feasible stock to units per year, with the evidence cap
+  land_release.py  Land release facts (descriptive)
+  rents.py         Rent by neighborhood from ACS block-group rents
+  inputs.py        National base hard costs
+  report.py        results.csv, summary.md, charts
+  lvtshift.py      Read-only bridge to an LVTShift checkout
 
-cities/<city>/zoning/
-  rules.csv        Rules for housing zones, one row per zone, each with a source
-  zone_codes.csv   Every zone code on the map, with parcel counts and match status
-  notes.md         Sources, ordinance version and date, gaps
+cities/<city>/
+  config.yaml      Tax rates, market inputs, sources
+  model.ipynb      The reproducible run
+  zoning/          rules.csv, zone_codes.csv, notes.md
+  outputs/         results.csv, summary.md, charts
 
-.claude/skills/    Agent skills (setup-zoning)
+data/defaults/     Free default inputs and the research behind them
+.claude/skills/    Agent skills (build-city, setup-zoning)
 .claude/commands/  Slash-command wrappers
 tests/
 ```

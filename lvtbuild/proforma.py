@@ -3,17 +3,22 @@
 Follows the RAND impact-fee method (Liu & Ward 2026). The tax shift enters in
 two places:
 
-1. The property tax line in NOI: the building is taxed at the improvement
-   millage and the land at the land millage, instead of one uniform rate.
-2. The land line in total development cost: land prices fall by theta times
-   the present value of the extra annual land tax.
+1. The property tax line in NOI: the new building is taxed under the current
+   system in one run and under the split-rate reform in the other
+   (`lvtbuild.taxes`, including any cap).
+2. The acquisition cost: the parcel's price changes by theta times the present
+   value of the change in the tax on the parcel as it stands today. For a
+   vacant lot that is the extra land tax; for a lot with a building, the
+   building's tax cut offsets part of it.
 
-Millage is per $1,000 of value, matching LVTShift's standard export
-(`land_millage`, `improvement_millage`).
+Acquisition cost is land plus the existing building's value plus demolition,
+not land alone, so working buildings aren't bought for the price of their dirt.
 
 Modeling choices worth knowing:
-- The new building's assessed value is its hard + soft cost.
-- The land tax is levied on today's assessed land value in both runs, as in
+- The new building is assessed at `assessed_to_cost` x its hard + soft cost
+  (measured per city from recent buildings; assessors rarely value new
+  apartments at full cost), less any abatement share.
+- Taxes are levied on today's assessed land value in both runs, as in
   LVTShift; capitalization changes what the developer pays, not the tax base.
 - Rents are today's market rents in both runs. Pass-through to renters is an
   outcome of new supply, not an input to feasibility.
@@ -22,18 +27,7 @@ Modeling choices worth knowing:
 from dataclasses import dataclass
 
 from .assumptions import DEFAULT, Assumptions
-
-
-@dataclass(frozen=True)
-class TaxRates:
-    """Millage rates per $1,000 of value."""
-
-    current: float
-    """Today's uniform rate on land and buildings."""
-    land: float
-    """Land rate under the reform (LVTShift `land_millage`)."""
-    improvement: float
-    """Building rate under the reform (LVTShift `improvement_millage`)."""
+from .taxes import TaxSystem, current_tax, reform_tax
 
 
 def hard_cost_per_sqft(
@@ -49,35 +43,27 @@ def hard_cost_per_sqft(
     return base * (a.labor_share * wage_index + (1 - a.labor_share)) * union_factor
 
 
-def annual_property_tax(
+def acquisition_cost(
     land_value: float,
-    building_value: float,
-    land_millage: float,
-    improvement_millage: float,
-) -> float:
-    return (land_value * land_millage + building_value * improvement_millage) / 1000.0
-
-
-def capitalized_land_value(
-    land_value: float,
-    delta_land_tax: float,
+    existing_improvement_value: float,
+    delta_parcel_tax: float,
     theta: float,
     cap_rate: float,
 ) -> float:
-    """Land price after the shift: land - theta x (delta annual land tax / r).
+    """Price of the parcel as it stands: land + building - theta x (delta annual tax / r).
 
     Floored at zero. At theta = 0 the price is unchanged; at theta = 1 the buyer
-    is fully compensated for the higher land tax.
+    is fully compensated for the change in the parcel's tax.
     """
     if cap_rate <= 0:
         raise ValueError("cap_rate must be positive")
-    return max(0.0, land_value - theta * delta_land_tax / cap_rate)
+    return max(0.0, land_value + existing_improvement_value - theta * delta_parcel_tax / cap_rate)
 
 
 def total_development_cost(
     hard_psf: float,
     gross_sqft: float,
-    land_cost: float,
+    acquisition: float,
     parking_spaces: float = 0.0,
     cost_per_space: float = 0.0,
     demolition: float = 0.0,
@@ -90,7 +76,7 @@ def total_development_cost(
         + a.soft_cost_share * hard
         + parking_spaces * cost_per_space
         + demolition
-        + land_cost
+        + acquisition
         + impact_fees
     )
 
@@ -101,9 +87,12 @@ def net_operating_income(
     property_tax: float,
     a: Assumptions = DEFAULT,
 ) -> float:
-    """Gross rent less vacancy, operating expenses, then property tax."""
-    gross = rent_per_unit_month * units * 12
-    return gross * (1 - a.vacancy) * (1 - a.opex_share) - property_tax
+    """Rent less vacancy and operating expenses, plus other income, less property tax.
+
+    NOI = GPR x (1 - vacancy) x (1 - opex) + GPR x other income - tax
+    """
+    gpr = rent_per_unit_month * units * 12
+    return gpr * (1 - a.vacancy) * (1 - a.opex_share) + gpr * a.other_income_share - property_tax
 
 
 @dataclass(frozen=True)
@@ -129,33 +118,56 @@ def evaluate_project(
     units: int,
     rent_per_unit_month: float,
     hard_psf: float,
-    rates: TaxRates,
+    taxes: TaxSystem,
+    existing_improvement_value: float = 0.0,
+    demolition: float = 0.0,
     parking_spaces: float = 0.0,
     cost_per_space: float = 0.0,
-    demolition: float = 0.0,
     impact_fees: float = 0.0,
+    assessed_to_cost: float = 1.0,
+    abatement_share: float = 0.0,
+    new_building_class=None,
+    parcel_class=None,
     a: Assumptions = DEFAULT,
 ) -> ProjectResult:
-    """Return on cost for one project under current taxes and under the reform."""
-    hard = hard_psf * gross_sqft
-    building_value = hard * (1 + a.soft_cost_share)
+    """Return on cost for one project under current taxes and under the reform.
 
-    def tdc(land_cost: float) -> float:
+    `assessed_to_cost`: assessed value of a new building / its development cost.
+    `abatement_share`: average share of the building's tax abated (0 = none).
+    `new_building_class` / `parcel_class`: tax classes of the finished building
+    and of the parcel as it stands today (see `lvtbuild.taxes`).
+    """
+    hard = hard_psf * gross_sqft
+    building_value = hard * (1 + a.soft_cost_share) * assessed_to_cost
+
+    def tdc(acq: float) -> float:
         return total_development_cost(
-            hard_psf, gross_sqft, land_cost,
+            hard_psf, gross_sqft, acq,
             parking_spaces, cost_per_space, demolition, impact_fees, a,
         )
 
-    # Baseline: one rate on everything, land at today's value.
-    tax_base = annual_property_tax(land_value, building_value, rates.current, rates.current)
-    tdc_base = tdc(land_value)
+    def abated(tax_fn) -> float:
+        # The abatement removes a share of the tax due on the building, after any
+        # cap; it doesn't lower the value the cap is measured against.
+        full = float(tax_fn(land_value, building_value, taxes, new_building_class))
+        land_only = float(tax_fn(land_value, 0.0, taxes, new_building_class))
+        return full - abatement_share * max(0.0, full - land_only)
+
+    # Baseline: today's taxes, today's price.
+    tax_base = abated(current_tax)
+    tdc_base = tdc(land_value + existing_improvement_value)
     roc_base = net_operating_income(rent_per_unit_month, units, tax_base, a) / tdc_base
 
-    # Reform: split rates, land price capitalizes the extra land tax.
-    tax_pol = annual_property_tax(land_value, building_value, rates.land, rates.improvement)
-    delta_land_tax = land_value * (rates.land - rates.current) / 1000.0
-    land_cost = capitalized_land_value(land_value, delta_land_tax, a.theta, a.cap_rate)
-    tdc_pol = tdc(land_cost)
+    # Reform: split rates on the new building; the parcel's price capitalizes
+    # the change in its tax as it stands today.
+    tax_pol = abated(reform_tax)
+    delta_parcel_tax = float(
+        reform_tax(land_value, existing_improvement_value, taxes, parcel_class)
+        - current_tax(land_value, existing_improvement_value, taxes, parcel_class)
+    )
+    acq = acquisition_cost(land_value, existing_improvement_value, delta_parcel_tax,
+                           a.theta, a.cap_rate)
+    tdc_pol = tdc(acq)
     roc_pol = net_operating_income(rent_per_unit_month, units, tax_pol, a) / tdc_pol
 
     return ProjectResult(

@@ -1,0 +1,5 @@
+construction,base_psf,source,year
+wood walk-up,190,"Wood frame base x 0.846, HUD's national walk-up / elevator hard-cost ratio (2024 public housing cost limits, median of 388 localities: 2-BR HCC 159,532 / 188,497). Walk-ups (2-3 stories, no elevator) are simpler to build than elevator buildings. See fix_round_research.md section 2.",2026
+wood frame,225,"RLB North America QCR Q2 2026, Indicative Construction Costs, multifamily LOW, median of 18 US cities (https://www.rlb.com/wp-content/uploads/sites/4/2026/06/Q2-2026-QCR_7.7.2026.pdf); consistent with wood-frame figures in city studies (see base_costs_research.md)",2026
+wood over concrete podium,260,"Wood frame base x 1.15, the median podium/wood ratio across same-estimator city studies (San Francisco 2026, Portland 2023, Boston 2022, Alameda Co. 2026, San Diego 2025; range 1.02-1.34). See base_costs_research.md",2026
+concrete,325,"Wood frame base x 1.44, the median Type I/wood ratio across same-estimator city studies (San Francisco 2026, Portland 2023, Boston 2022, San Diego 2025; range 1.21-1.60). See base_costs_research.md",2026

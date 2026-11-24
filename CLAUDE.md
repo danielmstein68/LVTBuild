@@ -20,10 +20,15 @@ python -m pytest
 - **Two channels, reported separately:** the cost channel (pro forma feasibility) and the land release channel (holding-cost squeeze). Never combine them into one number.
 - **Headline is units per year**, capped by the effect observed in split-rate cities.
 - **Three sliders, maximum:** capitalization share θ, feasibility threshold, land release scenario. Everything else is a fixed assumption in `lvtbuild/assumptions.py` with its source in the docstring.
-- **Capitalization:** land cost falls by `θ × Δannual land tax / r`, not by a share of the whole land value.
+- **Capitalization:** the parcel's price changes by `θ × Δannual tax on the parcel as it stands / r`, not by a share of the whole land value. Acquisition is land plus any existing building, plus demolition.
+- **Taxes include caps:** use the full effective rate on a new apartment building, including caps and levies outside them. Never copy a rate from LVTShift without checking it covers the whole bill.
 - **Rents stay at today's market level** in both runs. Pass-through to renters is an outcome, not a feasibility input.
 - **Results must be reproducible:** the same inputs give the same numbers.
 - **Free data only.** Paid cost data can't ship in the repo; it enters as a user-supplied file with a fixed schema.
+
+## Pipeline
+
+`/lvt-build <city>` (skill `build-city`) writes `cities/<city>/config.yaml` and `model.ipynb`, which loads parcels with the city's LVTShift data steps, then calls `lvtbuild.run.run_city` and `lvtbuild.report.write_outputs`. Nothing in `lvtbuild/` may name a city.
 
 ## Zoning
 
