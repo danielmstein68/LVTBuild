@@ -4,7 +4,7 @@
 
 Evidence ceiling: 239 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.19x as likely), set so that today the chances add up to the city's actual pace of 118 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 118 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -20,11 +20,12 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 ## Calibration from the city's own recent building
 
-- Market-rate units built per year (last 10 years): 118
+- Market-rate units built per year (last 10 years): 118, of which 118 in zones the model covers (the pace the headline is set to)
+- Coverage of recent building (units): 100% in zones the model covers
 - Largest recent project: 372 units (measured); no model project is larger
 - New buildings assessed at 0.45 x development cost (measured, 9 projects)
 - Rent level: 1.31 x the Zillow-based new-build rent ($1,381 -> $1,805), so that 50% of 10 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
-- Conversion curve: slope 0.17 ± 0.20 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 4 not housing, 3 exempt, 1 subsidized
 
 ## Parcels screened

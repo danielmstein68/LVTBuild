@@ -32,8 +32,14 @@
   coverage per transect from Sec. 1303; multi-family permitted in T4-T6, not T3 (Sec. 1306). WU parking
   0.75 spaces/unit: Zoneomics' Table 1307.1 shows 0.75 for T4 (T5/T6 cells illegible) and a law-firm summary of
   amendment Z-TA-8-23-Y says WU multifamily is 0.75 per unit. **T5/T6 parking not verified.**
-- Sections not read: R-4A (619.B density/height elided in the exhibit), R-O, C-O, UR, MUA, RH, PSC/RSC,
-  industrial districts, PAD (635), PUD (671), Downtown Code (Chapter 12). These have no rules rows.
+- **S-1 (603), R-4A (619), UR (642), PAD (635), PC/PCD (636), PUD (671):** a third-party copy of Chapter 6
+  (Phoenix Zoning Ordinance Supp. No. 37-39, c. 2017-2018) hosted at
+  `https://img1.wsimg.com/blobby/go/236e307b-254f-4102-b2fc-1becce7943e4/downloads/City%20of%20Phoenix%20Chapter%206%20Zoning%20Districts.pdf?ver=1575710650050`
+  (saved as `data/code/ch6/phx_ch6_2017.pdf`). It predates later amendments; the 2025 Z-TA-1-25-Y exhibit shows
+  619.B unchanged (`***`). A search snippet of the current official 619 also gives 48 ft, front 20 ft, rear 15 ft.
+  **A person should check R-4A and UR against the adopted code.**
+- Sections not read: R-O, C-O, MUA, RH, PSC/RSC (RSC section missing from the Chapter 6 copy), industrial
+  districts, Downtown Code (Chapter 12). These have no rules rows.
 
 ## Choices
 
@@ -52,8 +58,8 @@
   "shall conform to the yard, height, area and density requirements set forth in Section 615 for the R-3 district
   except as otherwise provided herein"; the "otherwise provided" sub-items are elided in the exhibit and were not
   read. Inside the downtown redevelopment area (Resolution 15143) R-5 standards apply; not mapped.
-- **Single-family districts** RE-35..R1-6: multi-family 'np' in Table 608.D. RE-43, RE-24, R1-14 and S-1 are
-  classed `no` from their names. The Middle Housing overlay allows up to 4 units, below the 5-unit threshold.
+- **Single-family districts** RE-35..R1-6: multi-family 'np' in Table 608.D. RE-43, RE-24 and R1-14 are
+  classed `no` from their names. S-1 is `no` from Sec. 603.A.1 (one farm dwelling per acre). The Middle Housing overlay allows up to 4 units, below the 5-unit threshold.
 - **WU T6:HWR** (height waiver) is `conditional`: its height comes from the approving case.
 
 ## Match
@@ -68,11 +74,38 @@ From the notebook run (`outputs/zoning_match.json`), 526,074 parcels:
   recent apartments than their parcel share suggests: of 246 apartment parcels built 2016-2025, 47 (11,451
   units, 27% of units) are PUD, 27 (6,399 units) Downtown Code and 17 (3,588 units) Walkable Urban.
 
+## Coverage of recent building (Nov 30 2026 pass)
+
+Recent market-rate projects (`lvtbuild.history.city_history`, 2016-2025, 42,799 units) grouped by zone:
+
+| | Zones with a row | By-right (model places projects) |
+|---|---|---|
+| Before | 53.8% | 51% (summary line) |
+| After | **84.1%** | **53.6%** |
+
+Added: `PUD` (11,451 units, 26.8%), `PCD`, `PAD-1`..`PAD-15` as `site-specific` (no numbers); `R-4A` (940 units)
+and `UR` (204 units) as `by-right` with full rules; `S-1` (939 units) re-sourced to Sec. 603.A.1 (still `no`).
+
+**Below the 90% target.** The rest is almost all Downtown Code: DTC-GTWY 1,927, DTC-E-ROO 1,065, DTC-W-EV 860,
+DTC-E-EV 786, DTC-TwnPk 549, DTC-VANB 504, DTC-BCORE 323, DTC-WARE 300, DTC-S-ROO 70, DTC-EEVER 15 (6,399 units,
+15.0%), plus RSC 400 (0.9%). DTC rows were **not added**:
+- Downtown is where apartments are built (the Z-TA-3-25-Y staff report, per a search summary not read in full,
+  says DTC density is unlimited), but **height is set block by block by the Sec. 1202 height map**, not by the
+  character area, and the map is not published as GIS. Sec. 1203 (multi-family permission by area) was not read.
+- The current Chapter 12 (repealed and replaced by Z-TA-5-22-4-7-8, adopted Dec 4 2024) could not be read:
+  phoenix.municipal.codes returns 403, Zoneomics' Chapter 12 page is too large to fetch, and the city's staff
+  report PDFs for Z-TA-5-22 now return 404.
+- The only height map found is a scanned 2013 one (Ordinance G-5777, `data/code/dtc/g-5777.pdf`, p. 17).
+  It has since been amended (e.g. a 2024 Gateway height bonus, Z-TA-10-23-7, `data/code/dtc/pc_2024-06-06_gateway.pdf`;
+  a 2024 request to change a height-map area from 30 ft to 250 ft; the 2024 rewrite), so its values were not used.
+- To close the gap: upload the current Chapter 12 (Sections 1202 and 1205-1222) or a current height map, then
+  give each DTC code a row using the most restrictive base height in its character area (or split rows by height).
+- RSC: Section 638 is missing from the Chapter 6 copy; not sourced.
+
 ## Known gaps
 
-- **PUD, PAD-1..PAD-15 and PCD** (planned developments) carry per-case standards; not modeled.
-- **Downtown Code (DTC-*)**: height and density come from parcel-level regulating maps (Sec. 1202) that are not
-  published as GIS layers; not modeled. Downtown has had many recent high-rise apartment projects.
-- **R-4A** (about 0.8% of parcels): standards not read.
+- **PUD, PAD-1..PAD-15 and PCD** (planned developments) carry per-case standards; rows are `site-specific`,
+  so they count toward coverage but the model places no projects there.
+- **Downtown Code (DTC-*)**: no rows; see "Coverage" above.
 - Rezoning stipulations (`*` cases), overlays, height/density waivers and historic preservation overlays are
   ignored.

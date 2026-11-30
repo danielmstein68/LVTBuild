@@ -112,20 +112,27 @@ r("AG", "Agricultural", "no", N, N, N, N, N, N, N, 1, "Table 25-1", "Single hous
 r("AG-R", "Agricultural-Residential", "no", N, N, N, N, N, N, N, 1, "Table 25-1", "Single household only.")
 r("PK", "Parking", "no", N, N, N, N, N, N, N, N, "Section 25.030", "Parking district; no household living.")
 r("SR", "Scientific Research", "no", N, N, N, N, N, N, N, 1, "Table 25-5", "No household living (group living only).")
-r("CO", "Corridor", "conditional", N, N, N, N, N, N, N, 1, "Section 25.040; Table 25-4",
-  "Uses marked P* are allowed only through development plan approval (25.040-B, Section 70.040),"
-  " so not by right. Standards not extracted.")
+r("CO", "Corridor", "site-specific", N, N, N, N, N, N, N, N, "Section 25.040-B, -D, -E; Table 25-4.5",
+  "Every use, Apartment/Condo included, is P* = allowed only if in the approved development plan"
+  " (25.040-B, Table 25-4.5). Lot and building regulations are set at development plan approval"
+  " by the city council (25.040-D); rezoning to CO needs a map amendment plus development plan"
+  " (25.040-E1). Rules are set project by project, so no numbers.")
 r("IMX", "Institutional Mixed-use", "by-right", N, N, 20, N, 5, N, 7500, 1,
   "Section 25.060; Tables 25-7, 25-7.5, 25-8",
   "Apartment/Condo P. No maximum height except transitions near HP/R/AG-R (25.060-E). Street:"
   " build-to zone 10/20 ft on arterials, 20/30 on other streets (20 recorded). No side setback;"
   " rear 5. Min district area 5 acres.")
 for m in ["MPD-2", "MPD-4", "MPD-5", "MPD-6", "MPD-7", "MPD-8", "MPD-9"]:
-    r(m, "Master Planned Development", "conditional", N, N, N, N, N, N, N, 1, "Section 25.070",
-      "Uses and standards set by each MPD's approved development plan; not modeled.")
-r("MPD-FBC1", "Master Planned Development - Form-Based Code 1", "conditional", N, N, N, N, N, N,
-  N, 1, "Section 1.110-B2; Title 42-B",
-  "Former form-based code district governed by a Title 42-B regulating plan. Standards not extracted.")
+    r(m, "Master Planned Development", "site-specific", N, N, N, N, N, N, N, N, "Section 25.070-D, -F",
+      "Use regulations and lot and building standards are set by each MPD's development plan at"
+      " approval by the city council (25.070-F). Rules are set project by project, so no numbers.")
+r("MPD-FBC1", "Master Planned Development - Form-Based Code 1", "site-specific", N, N, N, N, N, N,
+  N, N, "Section 1.110-B2; Title 42-B",
+  "Former FBC district (Pearl District / Sixth Street). 1.110-B2b: the Title 42-B Chapter 3"
+  " regulating plan (Section 302) serves as the development plan for MPD-FBC-1, with Title 42-B"
+  " Chapters 4-6 as its building form, urban space and parking standards. Title 42-B is not in the"
+  " Title 42 PDF (kept at the land use administrator's office, 1.110-B2d) and was not found online,"
+  " so no numbers. Treated as an MPD with a fixed development plan.")
 
 df = pd.DataFrame(rows, columns=COLS)
 out = Path(__file__).resolve().parent / "zoning" / "rules.csv"

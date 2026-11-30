@@ -5,55 +5,55 @@ The model was run on the 2021 assessment roll, calibrated on projects finished b
 ## 1. Did building come from parcels the model called feasible?
 
 - 180 projects (25,883 units) built; 165 matched to parcels in the earlier roll. Set aside as already under construction at the start: 4.
-- On a parcel the model called feasible: 24% of projects, 17% of units.
-- On a candidate parcel at all: 50%. Projects on non-candidates, by reason: zone_not_in_rules 71, exempt 8, no_fit 2, not_underbuilt 1, recent_construction 1.
+- On a parcel the model called feasible: 40% of projects, 37% of units.
+- On a candidate parcel at all: 82%. Projects on non-candidates, by reason: exempt 11, zone_not_in_rules 10, no_by_right_multifamily 3, no_fit 2, not_underbuilt 1, recent_construction 1, not_housing 1.
 
 ## 2. Were feasible parcels built more often?
 
-- Share built over the period: feasible 3%, infeasible 2% (1,762 of 6,555 candidates were feasible).
-- Feasible parcels were built 1.7 times as often.
+- Share built over the period: feasible 4%, infeasible 2% (2,288 of 8,325 candidates were feasible).
+- Feasible parcels were built 1.8 times as often.
 
 ## 3. Do feasible parcels get built at the same rate?
 
 The headline's conversion curve assumes building gets more likely the more a parcel clears the threshold.
 
-- Barely-feasible parcels converted at **1.19x** the rate of all feasible parcels.
-- This city's own slope: **0.15 per point of margin** (robust standard error 0.14; 138 built parcels). To use it, add to the city's config: `conversion_slope: {value: 0.148, source: ...}` and `conversion_slope_se: {value: 0.138, source: ...}`; it is blended with the shared slope by precision.
+- Barely-feasible parcels converted at **1.02x** the rate of all feasible parcels.
+- This city's own slope: **0.17 per point of margin** (robust standard error 0.11; 238 built parcels). To use it, add to the city's config: `conversion_slope: {value: 0.170, source: ...}` and `conversion_slope_se: {value: 0.113, source: ...}`; it is blended with the shared slope by precision.
 
 By how far the parcel cleared the threshold (all candidates):
 
 | Group | Parcels | Built | Share built | Model units | Units built | Built per year per 100 model units |
 | --- | --- | --- | --- | --- | --- | --- |
-| infeasible | 4,793 | 84 | 1.8% | 124,636 | 5,082 | 0.82 |
-| barely (0-1 pt) | 1,514 | 49 | 3.2% | 100,069 | 2,892 | 0.58 |
-| 1-2 pt | 246 | 5 | 2.0% | 23,196 | 127 | 0.11 |
-| over 2 pt | 2 | 0 | 0.0% | 1,016 | 0 | 0.00 |
+| infeasible | 6,037 | 143 | 2.4% | 192,234 | 11,865 | 1.23 |
+| barely (0-1 pt) | 1,921 | 78 | 4.1% | 145,335 | 5,813 | 0.80 |
+| 1-2 pt | 364 | 17 | 4.7% | 42,177 | 1,578 | 0.75 |
+| over 2 pt | 3 | 0 | 0.0% | 1,055 | 0 | 0.00 |
 
 Feasible parcels, vacant or with a building:
 
 | Group | Parcels | Built | Share built | Model units | Units built | Built per year per 100 model units |
 | --- | --- | --- | --- | --- | --- | --- |
-| has a building | 1,165 | 31 | 2.7% | 76,288 | 1,191 | 0.31 |
-| vacant | 597 | 23 | 3.9% | 47,993 | 1,828 | 0.76 |
+| has a building | 1,537 | 53 | 3.4% | 109,981 | 2,514 | 0.46 |
+| vacant | 751 | 42 | 5.6% | 78,586 | 4,877 | 1.24 |
 
 Feasible parcels by zone (largest 15 by feasible units):
 
 | Group | Parcels | Built | Share built | Model units | Units built | Built per year per 100 model units |
 | --- | --- | --- | --- | --- | --- | --- |
+| I-MX-3 | 218 | 2 | 0.9% | 21,588 | 23 | 0.02 |
 | M-RX-5 | 246 | 0 | 0.0% | 19,733 | 0 | 0.00 |
-| I-MX-3 | 185 | 2 | 1.1% | 19,216 | 23 | 0.02 |
-| C-MU-30 | 47 | 4 | 8.5% | 15,467 | 519 | 0.67 |
-| E-MX-3 | 226 | 0 | 0.0% | 11,242 | 0 | 0.00 |
-| C-MU-20 | 76 | 3 | 3.9% | 10,755 | 478 | 0.89 |
-| C-MX-5 | 153 | 12 | 7.8% | 9,337 | 548 | 1.17 |
-| U-MX-3 | 222 | 12 | 5.4% | 8,260 | 239 | 0.58 |
-| U-MS-3 | 254 | 7 | 2.8% | 7,059 | 152 | 0.43 |
-| S-MX-3 | 52 | 0 | 0.0% | 5,798 | 0 | 0.00 |
-| C-MX-8 | 32 | 8 | 25.0% | 4,053 | 850 | 4.20 |
-| C-MX-12 | 18 | 0 | 0.0% | 3,731 | 0 | 0.00 |
-| R-MU-20 | 76 | 0 | 0.0% | 2,485 | 0 | 0.00 |
-| S-MU-3 | 41 | 1 | 2.4% | 1,936 | 57 | 0.59 |
-| G-MX-3 | 51 | 4 | 7.8% | 1,241 | 113 | 1.82 |
-| D-C | 16 | 0 | 0.0% | 884 | 0 | 0.00 |
+| C-MU-30 | 53 | 4 | 7.5% | 17,277 | 519 | 0.60 |
+| E-MX-3 | 239 | 0 | 0.0% | 12,365 | 0 | 0.00 |
+| I-MX-5 | 91 | 5 | 5.5% | 11,299 | 182 | 0.32 |
+| C-MU-20 | 78 | 3 | 3.8% | 11,001 | 478 | 0.87 |
+| C-MX-5 | 171 | 13 | 7.6% | 10,084 | 579 | 1.15 |
+| U-MX-3 | 236 | 13 | 5.5% | 8,686 | 364 | 0.84 |
+| U-MS-3 | 263 | 7 | 2.7% | 7,346 | 152 | 0.41 |
+| S-MX-3 | 57 | 0 | 0.0% | 6,003 | 0 | 0.00 |
+| M-IMX-12 | 17 | 1 | 5.9% | 5,961 | 135 | 0.45 |
+| C-MX-16 | 22 | 2 | 9.1% | 5,855 | 206 | 0.71 |
+| I-MX-8 | 21 | 1 | 4.8% | 5,497 | 397 | 1.44 |
+| C-MX-8 | 34 | 9 | 26.5% | 4,733 | 870 | 3.67 |
+| C-MX-12 | 21 | 0 | 0.0% | 3,793 | 0 | 0.00 |
 
 Caveats: zoning is whatever the earlier roll was joined to, often today's map (later upzonings would make parcels look feasible too early); rents and costs are the config's.

@@ -35,7 +35,7 @@ from .config import CityConfig
 from .conversion import (blend_slope, blended_se, level_for, margin_points, rate,
                          site_covariates, site_offset)
 from .flow import UnitsPerYear, units_per_year
-from .history import city_history, vacant_sites
+from .history import city_history, coverage, vacant_sites
 from .proforma import evaluate_project, hard_cost_per_sqft
 from .rents import ZipRents, parcel_rents
 from .screen import screen, summarize
@@ -69,6 +69,15 @@ class CityCalibration:
     conversion_level: Optional[float] = None   # set so today's rates match built_per_year
     conversion_slope_se: Optional[float] = None
     base_rent: Optional[float] = None    # the config (Zillow-based) city rent
+    coverage: Optional[dict] = None      # recent building by zone status (history.coverage)
+
+    @property
+    def modeled_per_year(self) -> Optional[float]:
+        """Units built per year in zones the model can place projects in: the pace the
+        conversion curve is set to. Falls back to all building when coverage is unknown."""
+        if self.coverage is None:
+            return self.built_per_year
+        return self.coverage["modeled_per_year"] or None
 
 
 @dataclass
@@ -179,8 +188,9 @@ def calibrate_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfi
                    base_costs: dict[str, float], a: Assumptions, taxes: TaxSystem,
                    zip_rents: Optional[ZipRents] = None,
                    bg_rents: Optional[pd.Series] = None) -> CityCalibration:
-    """`calibrate`, plus the rent level (needs the zoning rules, taxes and rents)."""
+    """`calibrate`, plus coverage and the rent level (need the zoning rules, taxes and rents)."""
     cal = calibrate(parcels, config, base_costs, a)
+    cal.coverage = coverage(city_history(parcels, config.year).projects, rules)
     if cal.rent_factor is None:
         if zip_rents is not None and zip_rents.reference is None:
             zip_rents = zip_rents.for_city(parcels)
@@ -327,7 +337,10 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
     if calibration is None:
         calibration = calibrate_city(parcels, rules, config, base_costs, a, taxes,
                                      zip_rents=zip_rents, bg_rents=bg_rents)
-    elif calibration.rent_factor is None:
+    if calibration.coverage is None:
+        calibration = dataclasses.replace(
+            calibration, coverage=coverage(city_history(parcels, config.year).projects, rules))
+    if calibration.rent_factor is None:
         calibration = dataclasses.replace(calibration)
         f, n, at_bound = measure_rent_factor(parcels, rules, config, base_costs, a, taxes,
                                              calibration, zip_rents, bg_rents)
@@ -420,7 +433,7 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
         today, reform = curve(res, s, lvl)
         return float((reform - today).sum())
 
-    level = level_for(base_res["units_baseline_net"], m_base, slope, calibration.built_per_year,
+    level = level_for(base_res["units_baseline_net"], m_base, slope, calibration.modeled_per_year,
                       offset_all.to_numpy("float64"))
     calibration = dataclasses.replace(calibration, conversion_slope=slope, conversion_slope_se=slope_se,
                                       conversion_weight_own=w_own, conversion_level=level)
@@ -436,7 +449,7 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
     # Slope -/+ 1 s.e. at base costs; the level is re-set so today's pace still holds.
     for case, sign in SLOPE_CASES.items():
         s = max(0.0, slope + sign * slope_se)
-        lvl = level_for(base_res["units_baseline_net"], m_base, s, calibration.built_per_year,
+        lvl = level_for(base_res["units_baseline_net"], m_base, s, calibration.modeled_per_year,
                         offset_all.to_numpy("float64"))
         upy[case] = units_per_year(headline_for(base_res, s, lvl), stock["base"],
                                    config.housing_units.value, taxes.ratio, a)

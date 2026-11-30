@@ -15,23 +15,20 @@ The goal is a tool that works in any city a user picks. Test cities are only for
 
 ## Testing accuracy
 
-Done: backtest over time (`lvtbuild/timetest.py`) and the conversion curve built on it; 7 test cities run, 4 with enough building to fit a slope (pooled 0.26 ± 0.21, between-city spread 0.36). Open:
+Done:
+- Backtest over time (`lvtbuild/timetest.py`): model on an older roll vs what got built since; earlier rolls from old values only; projects under construction at the start and rezoned zones set aside.
+- Conversion curve built on it: chance of building by margin, vacant lot and project size, fitted per parcel. Why cities' slopes disagreed: mostly vacancy and lot size, not margin.
+- Pooling with exclusions: 7 test cities run; 2 qualify (Denver; St. Paul without its rezoned H1/H2 zones). Shared slope 0.17 ± 0.13.
 
-- [ ] **Coverage of where building happens.** In the time tests a large share of new units sat on parcels the model never considers: zones with no rules (Denver: over half of units, in downtown and mixed-use zones left out of setup), planned-development zones created for the project (Cincinnati), lots with no land value, and exempt public land later sold. Each is a pathway the screen excludes; the zoning setup's effort cap is the biggest single one.
-- [ ] **Zoning as of the start year.** Time tests use today's zoning map, so later upzonings make parcels look buildable too early (Spokane, Charlottesville). Support an older rules table / map in the time test, or set aside zones changed since.
+Open:
+- [x] **Coverage measured and used:** the summary reports what share of recent building is in zones the model covers, the curve is set to the pace in those zones, and the setup-zoning skill now ranks zones by recent building and must classify 90% of recent units, including downtown/form-based zones and `site-specific` planned developments.
+- [x] **Coverage-driven zoning applied to the four low-coverage test cities.** Modeled share of recent units: Denver 47% -> 91%, Cincinnati 11% -> 41%, Phoenix 51% -> 54%, Tulsa 64% (unchanged). Planned developments are now `site-specific` everywhere.
+- [ ] **Planned-development overlays.** Many PUDs are overlays on a base zone (Tulsa's 341-unit "RS-3" project was built under PUD-738). The zoning join sees only the base zone. The setup skill should join PUD/overlay layers so those parcels count as `site-specific`.
+- [ ] **Planned developments in the headline.** In some cities they hold a quarter to over half of recent building (Cincinnati 56%, Phoenix 28%). The headline covers modeled zones only and warns. Decide whether to scale it up, assuming planned-development building responds like the rest.
+- [ ] **Phoenix Downtown Code (Chapter 12, rewritten Dec 2024) and height map:** not available online; about 15% of Phoenix's recent units. Needs a user upload.
+- [ ] **Other pathways the screen excludes:** lots with no land value (new plats) and exempt public land later sold.
+- [ ] **Coverage of where building happens (original note).** In the time tests a large share of new units sat on parcels the model never considers: zones with no rules (Denver: over half of units, in downtown and mixed-use zones left out of setup), planned-development zones created for the project (Cincinnati), lots with no land value, and exempt public land later sold. Each is a pathway the screen excludes; the zoning setup's effort cap is the biggest single one.
+- [ ] **More qualifying time tests.** Only 2 cities pass (10+ built projects, zoning stable or rezoned zones set aside), so the between-city spread uses a chosen floor. Each new one tightens the shared slope. Look for cities with older rolls and stable zoning.
+- [ ] **Start-year zoning tables.** Let a time test use the rules in force at its start year, so cities that rezoned (Minneapolis, Spokane) can count instead of being left out.
 - [ ] **Re-platted lots.** Values-only earlier rolls drop parcels whose ID changed, which are often the rebuilt ones (Fort Collins: 12 of 15 projects). Let `roll_from_earlier_values` keep earlier parcels with their own geometry when the older data has shapes.
-- [ ] **Why cities' slopes disagree.** Denver shows no relation between margin and building; St. Paul a strong one. Check whether it is data (Denver's unmodeled zones) or real (different markets), before relying on the shared slope.
-- [ ] **More time tests.** Every city with at least 10 built projects tightens the shared slope.
-
-- [ ] **Backtest over time.** Run the model as of an earlier year (e.g. 2019) and compare with what was built afterwards (e.g. 2020–2025). Feasible doesn't mean built: most feasible parcels sit unbuilt for years, so a feasible parcel left empty is not an error. The questions:
-  1. **Did building come from parcels the model called feasible?** Of the projects built afterwards, what share sat on parcels the model said penciled at the start? Many on "infeasible" parcels means the pro forma is wrong.
-  2. **Were feasible parcels built more often?** Compare build rates on feasible and infeasible parcels; a good model shows a large gap even if both rates are small.
-  3. **Do feasible parcels get built at the same rate?** The headline assumes newly feasible parcels convert at the same rate as today's feasible parcels. Compare rates across recently legalized vs long-legal zones, occupied vs vacant lots, and barely-penciling vs comfortable parcels. If marginal parcels convert much more slowly, the headline is overstated.
-
-  Needs the earlier year's assessment roll (many counties publish yearly rolls). Where there isn't one, work out how to approximate the earlier state of parcels built since.
-
-- [ ] **Talk through how to test the model's accuracy in general.** For example: is a low headline right because some lots convert slowly, or wrong because building hasn't caught up with recent zoning? Ideas to discuss:
-  - cities not used in tuning;
-  - before/after tests where zoning or taxes changed;
-  - Pennsylvania split-rate history;
-  - calibrating on older years and predicting recent ones.
+- [ ] **Event tests of the size of the effect.** The time test checks where building happens, not how much more a tax change produces. Candidates: abatement programs starting or ending (closest to the reform), upzonings compared with similar areas that weren't rezoned, and Pennsylvania split-rate history as a sanity check on the overall size.

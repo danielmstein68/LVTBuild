@@ -4,7 +4,7 @@
 
 Evidence ceiling: 514 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.19x as likely), set so that today the chances add up to the city's actual pace of 314 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 302 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -12,19 +12,20 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 494,285 | 9,936 | 6.6 | 6.6 |
-| base costs | 263,533 | 17,287 | 5.9 | 5.9 |
-| hard costs +15% | 92,696 | 7,674 | 5.1 | 5.1 |
-| conversion slope -1 s.e. | 263,533 | 17,287 | 0.7 | 0.7 |
-| conversion slope +1 s.e. | 263,533 | 17,287 | 12.3 | 12.3 |
+| hard costs -15% | 494,285 | 9,936 | 7.2 | 7.2 |
+| base costs | 263,533 | 17,287 | 6.3 | 6.3 |
+| hard costs +15% | 92,696 | 7,674 | 5.4 | 5.4 |
+| conversion slope -1 s.e. | 263,533 | 17,287 | 0.8 | 0.8 |
+| conversion slope +1 s.e. | 263,533 | 17,287 | 12.1 | 12.1 |
 
 ## Calibration from the city's own recent building
 
-- Market-rate units built per year (last 10 years): 314
+- Market-rate units built per year (last 10 years): 314, of which 302 in zones the model covers (the pace the headline is set to)
+- Coverage of recent building (units): 96% in zones the model covers; 3% zones where apartments aren't allowed by right; 1% zones with no rules. Most units outside covered zones: LI (97), CA1 (24)
 - Largest recent project: 420 units (measured); no model project is larger
 - New buildings assessed at 0.59 x development cost (measured, 86 projects)
 - Rent level: 1.35 x the Zillow-based new-build rent ($1,591 -> $2,149), so that 50% of 88 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
-- Conversion curve: slope 0.17 ± 0.20 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 7 not housing, 70 exempt, 5 subsidized
 
 ## Parcels screened

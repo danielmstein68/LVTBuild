@@ -1,10 +1,10 @@
 # Phoenix, AZ: construction from a land value tax shift
 
-**Cost channel: about 106 extra units per year** (range 6–217 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 63 extra units per year** (range 4–116 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 3,265 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.19x as likely), set so that today the chances add up to the city's actual pace of 4,280 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 2,296 units a year. The headline is how much the reform raises those chances, times the units. **It covers only 54% of the city's recent building;** the rest happened in zones without rules, planned developments or zones where apartments aren't allowed by right, and would likely respond to the reform too, so the headline understates the citywide effect.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -12,47 +12,48 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 140,882 | 3,175 | 86.8 | 86.8 |
-| base costs | 98,597 | 8,062 | 106.1 | 106.1 |
-| hard costs +15% | 64,225 | 6,136 | 102.1 | 102.1 |
-| conversion slope -1 s.e. | 98,597 | 8,062 | 6.1 | 6.1 |
-| conversion slope +1 s.e. | 98,597 | 8,062 | 216.7 | 216.7 |
+| hard costs -15% | 153,244 | 3,130 | 54.0 | 54.0 |
+| base costs | 108,403 | 9,443 | 62.7 | 62.7 |
+| hard costs +15% | 67,113 | 6,279 | 60.1 | 60.1 |
+| conversion slope -1 s.e. | 108,403 | 9,443 | 4.2 | 4.2 |
+| conversion slope +1 s.e. | 108,403 | 9,443 | 116.4 | 116.4 |
 
 ## Calibration from the city's own recent building
 
-- Market-rate units built per year (last 10 years): 4,280
+- Market-rate units built per year (last 10 years): 4,280, of which 2,296 in zones the model covers (the pace the headline is set to)
+- Coverage of recent building (units): 54% in zones the model covers; 28% planned developments; 3% zones where apartments aren't allowed by right; 16% zones with no rules. Most units outside covered zones: PUD (11,451), DTC-GTWY (1,927), DTC-E-ROO (1,065), S-1 (939), DTC-W-EV (860)
 - Largest recent project: 784 units (measured); no model project is larger
 - New buildings assessed at 0.82 x development cost (measured, 222 projects)
-- Rent level: 1.60 x the Zillow-based new-build rent ($1,725 -> $2,753), so that 50% of 146 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
-- Conversion curve: slope 0.17 ± 0.20 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Rent level: 1.60 x the Zillow-based new-build rent ($1,725 -> $2,758), so that 50% of 153 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
+- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 23 not housing, 151 exempt, 4 subsidized
 
 ## Parcels screened
 
 | Result | Parcels |
 | --- | --- |
-| candidate | 19,443 |
+| candidate | 20,233 |
 | no_zone | 59 |
-| zone_not_in_rules | 55,321 |
-| no_by_right_multifamily | 341,698 |
-| exempt | 3,621 |
+| zone_not_in_rules | 18,757 |
+| no_by_right_multifamily | 373,969 |
+| exempt | 3,657 |
 | subsidized | 19 |
 | not_housing | 218 |
-| condo | 41,851 |
-| recent_construction | 8,561 |
+| condo | 44,846 |
+| recent_construction | 8,698 |
 | no_lot_area | 0 |
 | no_land_value | 0 |
-| no_fit | 14,563 |
-| not_underbuilt | 40,720 |
+| no_fit | 14,790 |
+| not_underbuilt | 40,828 |
 
 ## Rents and parking (candidate parcels)
 
-- Rent: 100% by ZIP-code rent (Zillow ZORI), 0% by the city rent; median $2,442 per unit per month.
-- Parking: 100% of candidates' best projects need parking; 19,403 park on the surface ($10,000/space), 40 in structures ($33,300/space).
+- Rent: 100% by ZIP-code rent (Zillow ZORI), 0% by the city rent; median $2,447 per unit per month.
+- Parking: 100% of candidates' best projects need parking; 20,192 park on the surface ($10,000/space), 41 in structures ($33,300/space).
 
 ## Land release channel (descriptive, no unit estimate)
 
-16,220 vacant or underused parcels sit in zones that allow housing (10,317 vacant). The reform raises the tax on 16,220 of them, by a median 0.71% of land value per year.
+17,135 vacant or underused parcels sit in zones that allow housing (10,522 vacant). The reform raises the tax on 17,135 of them, by a median 0.71% of land value per year.
 
 ## Taxes (per $1,000 of value)
 

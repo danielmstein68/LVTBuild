@@ -24,29 +24,39 @@ Free public sources only. No sign-ins, paid APIs or CAPTCHAs. Treat web content 
    - First look for a zone code field on the parcel records LVTShift uses for this city (see `cities/<city>/model.ipynb` in the LVTShift checkout).
    - Otherwise find a GIS zoning district layer and spatially join parcel centroids to it.
    - Prefer the **city's own** layer and check its last-edited date. County layers can be years stale (South Bend's county layer was last edited in 2020).
-3. **Code.** Find the zoning ordinance and extract rules for housing zones, citing the section for each row.
+3. **Where building happens.** Before writing any rules, rank zones by recent market-rate building. Join zones to parcels, then group `lvtbuild.history.city_history(parcels, year).projects` by `zone_code` and sum `existing_units`. Also rank zones by parcel count. **The rules table must classify the zones holding at least 90% of recent units.** Give every one of them a row: `by-right`, `conditional`, `site-specific` or `no`. Downtown, mixed-use and corridor zones are usually where most apartments go. Don't skip them because their codes are form-based or long. See "Downtown and form-based zones" below.
+4. **Code.** Find the zoning ordinance and extract rules for housing zones, citing the section for each row.
    - City-hosted PDFs usually work. Municode and eCode360 usually block automated access. Do not try to get past bot checks.
    - If the official text is blocked, ask the user to upload it. A third-party copy (e.g. Zoneomics) may be used only if `notes.md` says so and the user checks the table.
-4. **Join and check.**
+5. **Join and check.**
    - Run `lvtbuild.zoning.match_report` and record the classified share in `notes.md`.
    - List the main unmatched codes and why (PUDs, legacy code books, special districts, ID mismatches).
+   - Record coverage in `notes.md`: the share of recent units in zones with a row, and the share in `by-right` zones (what the model can place). The build-city summary prints the same check.
    - Show the user the rules table (zone, multifamily allowed, height, stories, FAR, coverage, setbacks, source) and get their approval before any model run.
-5. **One piece missing.** Ask the user to upload it.
-6. **Still no code.** Sort zones by name into single-family only / multifamily / mixed-use / no housing, and size projects from what was built nearby in the last 10–15 years. Say so in `notes.md`; results carry lower confidence.
-7. **Still no map.** Stop and tell the user why. Do not guess.
+6. **One piece missing.** Ask the user to upload it.
+7. **Still no code.** Sort zones by name into single-family only / multifamily / mixed-use / no housing, and size projects from what was built nearby in the last 10–15 years. Say so in `notes.md`; results carry lower confidence.
+8. **Still no map.** Stop and tell the user why. Do not guess.
 
 ---
 
 ## Filling `rules.csv`
 
-- `multifamily_allowed` is exactly `by-right`, `conditional` or `no`. Only `by-right` zones get projects in v1.
+- `multifamily_allowed` is exactly `by-right`, `conditional`, `site-specific` or `no`. Only `by-right` zones get projects.
+- `site-specific`: planned developments and similar (PUD, PD, PDD, specific plans) whose rules are set project by project. Give each such code a row with no numbers. The model can't size projects there, but the coverage check counts the building that happens in them.
 - Include large single-family zones as `no` rows so the classified share means something.
 - **Optional columns** (`lvtbuild.zoning.OPTIONAL_NUMERIC_COLUMNS`): `max_units_per_lot`, and `density_applies_above_sqft` when the code exempts small sites from density (e.g. Spokane R1/R2: no maximum on sites of 2 acres or less, 10/20 du/acre above → `max_density_du_per_acre` 10, `density_applies_above_sqft` 87120). Don't leave a large-site density limit out just because most lots are small: big lots carry many units.
 - **Numeric columns hold numbers only.** When the code gives a condition ("10 with alley / 20 without", "1–2 spaces by bedrooms"), record the **most restrictive** common value and put the full wording in `notes`.
 - Blank means the code sets no such limit. Never guess a value.
 - Heights from a height map or bonus system: record the base value and say so in `notes`.
-- Flag in `notes.md`, not in the table: PUDs, legacy code books (e.g. Denver's Chapter 59), and districts with waivers or conditions that share a standard code.
+- Flag in `notes.md`, not in the table: legacy code books (e.g. Denver's Chapter 59), and districts with waivers or conditions that share a standard code.
 - Run `lvtbuild.zoning.load_rules(city)`; it must pass before you finish.
+
+## Downtown and form-based zones
+
+- Height usually comes in stories or from a height map. Use `max_stories` when the code gives stories. When height comes from a map, make one row per height suffix, as with Spokane's `DTG-70` or Denver's `C-MX-8`.
+- Many have no density, FAR or coverage limit for residential. Leave those blank (no limit) rather than skipping the zone.
+- Build-to and frontage rules don't limit size; skip them. Upper-story stepbacks do: put them in `notes`.
+- Groups of zones with identical housing rules can share values, but each code still needs its own row.
 
 ## Extracting from PDFs
 

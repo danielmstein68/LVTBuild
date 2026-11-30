@@ -133,3 +133,39 @@ def city_history(parcels: pd.DataFrame, year: int, window_years: int = WINDOW_YE
         max_project_units=int(mu.max()) if len(mu) and mu.notna().any() else None,
         left_out=left_out,
     )
+
+
+COVERAGE_STATUSES = ("modeled", "site_specific", "not_by_right", "not_in_rules", "no_zone")
+
+
+def coverage(projects: pd.DataFrame, rules: pd.DataFrame,
+             window_years: int = WINDOW_YEARS) -> dict:
+    """How much of the city's recent market-rate building the model can see.
+
+    Each recent project's units go to one status by its zone: `modeled` (a by-right
+    multifamily zone in the rules table: the only place the model puts projects),
+    `site_specific` (planned developments), `not_by_right` (in the table, but
+    multifamily only conditional or not allowed), `not_in_rules` (a zone code with no
+    row), `no_zone`. Returns units and shares by status, the modeled units per year,
+    and the zones holding the most unseen units."""
+    units = pd.to_numeric(projects.get("existing_units"), errors="coerce").fillna(0)
+    zone = projects.get("zone_code", pd.Series(pd.NA, index=projects.index)).astype("string")
+    mf = rules.set_index(rules["zone_code"].astype("string"))["multifamily_allowed"] \
+        .astype("string").str.strip().str.lower()
+    allowed = zone.map(mf)
+    status = pd.Series("not_in_rules", index=projects.index, dtype="object")
+    status[zone.isna()] = "no_zone"
+    status[allowed.eq("by-right").fillna(False).astype(bool)] = "modeled"
+    status[allowed.eq("site-specific").fillna(False).astype(bool)] = "site_specific"
+    status[allowed.isin(["conditional", "no"]).fillna(False).astype(bool)] = "not_by_right"
+    total = float(units.sum())
+    by = {s: float(units[status == s].sum()) for s in COVERAGE_STATUSES}
+    unseen = units[status != "modeled"].groupby(zone[status != "modeled"].fillna("<none>")).sum()
+    return {
+        "units": total,
+        "units_by_status": by,
+        "share_by_status": {s: (v / total if total else None) for s, v in by.items()},
+        "modeled_per_year": by["modeled"] / window_years,
+        "top_unseen_zones": {str(k): float(v) for k, v in
+                             unseen.sort_values(ascending=False).head(8).items()},
+    }

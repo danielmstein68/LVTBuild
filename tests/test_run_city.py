@@ -252,3 +252,31 @@ def test_slope_uncertainty_cases():
     assert blended_se(0.21, 0.0, 0.36) == pytest.approx(math.sqrt(0.1296 + 0.0441))
     # w = 0.5, tau 0.15, shared se 0.20: sqrt(0.5 x 0.0225 + 0.25 x 0.04)
     assert blended_se(0.20, 0.5, 0.15) == pytest.approx(math.sqrt(0.01125 + 0.01))
+
+
+def test_coverage_and_pace_in_modeled_zones():
+    """Add recent projects the model can't see to the G city: H (20 units, zone XX, no
+    rules row), I (10 units, PUD, site-specific), J (10 units, no zone). Units: G 40
+    modeled, 20 not in rules, 10 site-specific, 10 no zone = 80 over 10 years.
+    All building: 8 a year; in modeled zones: 4, the pace the curve is set to, so the
+    headline is the same as with G alone (1.2815)."""
+    df = with_recent_project()
+    extra = pd.DataFrame([
+        {"parcel_id": "H", "zone_code": "XX", "existing_units": 20, "year_built": 2018},
+        {"parcel_id": "I", "zone_code": "PUD", "existing_units": 10, "year_built": 2019},
+        {"parcel_id": "J", "zone_code": None, "existing_units": 10, "year_built": 2017},
+    ]).assign(land_value=300_000, improvement_value=3_000_000, is_exempt=False,
+              lot_area_sqft=10_000.0, is_condo=False)
+    df = pd.concat([df, extra], ignore_index=True)
+    df["is_exempt"] = df["is_exempt"].astype("boolean")
+    df["zone_code"] = df["zone_code"].astype("string")
+    rules = pd.concat([RULES, pd.DataFrame([{"zone_code": "PUD",
+                                             "multifamily_allowed": "site-specific"}])])
+    r = run_city(df, rules, CONFIG, COSTS, base=BASE)
+    cal = r.calibration
+    assert cal.built_per_year == pytest.approx(8) and cal.modeled_per_year == pytest.approx(4)
+    assert cal.coverage["share_by_status"] == pytest.approx(
+        {"modeled": 0.5, "site_specific": 0.125, "not_by_right": 0.0,
+         "not_in_rules": 0.25, "no_zone": 0.125})
+    assert list(cal.coverage["top_unseen_zones"])[0] == "XX"
+    assert r.units_per_year["base"].annual == pytest.approx(1.2815, abs=1e-3)

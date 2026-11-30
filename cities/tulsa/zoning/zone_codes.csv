@@ -8,7 +8,7 @@ RM-2,Residential Multi-family 2,5611,True,multifamily by-right
 CS,Commercial Shopping,4070,True,multifamily by-right
 IL,Industrial Light,3468,True,multifamily no
 CH,Commercial High,3080,True,multifamily by-right
-CO,Corridor,1961,True,multifamily conditional
+CO,Corridor,1961,True,multifamily site-specific
 IM,Industrial Moderate,1706,True,multifamily no
 AG,Agricultural,1640,True,multifamily no
 CBD,Central Business,1502,True,multifamily by-right
@@ -24,32 +24,32 @@ AG-R,Agricultural-Residential,208,True,multifamily no
 RS-5,Residential Single-family 5,137,True,multifamily no
 RM-3,Residential Multi-family 3,117,True,multifamily by-right
 RMH,Residential Manufactured Housing,115,True,multifamily no
-MPD-FBC1,Master Planned Development - Form-Based Code 1,101,True,multifamily conditional
+MPD-FBC1,Master Planned Development - Form-Based Code 1,101,True,multifamily site-specific
 PK,Parking,78,True,multifamily no
 IMX,Institutional Mixed-use,73,True,multifamily by-right
 RS,,68,False,Not a district in the current code (old symbol on the map); no rules row.
 IH,Industrial Heavy,63,True,multifamily no
 OH,Office High,59,True,multifamily by-right
-MPD-4,Master Planned Development,31,True,multifamily conditional
+MPD-4,Master Planned Development,31,True,multifamily site-specific
 MX1-U-55,"Neighborhood Mixed-use, Urban character, height 55",27,True,multifamily by-right
 SR,Scientific Research,21,True,multifamily no
 OMH,Office Medium-High,20,True,multifamily by-right
 MX1-P-U,"Neighborhood Mixed-use, Pedestrian character, height U",15,True,multifamily by-right
 MX1-U-45,"Neighborhood Mixed-use, Urban character, height 45",15,True,multifamily by-right
-MPD-9,Master Planned Development,12,True,multifamily conditional
+MPD-9,Master Planned Development,12,True,multifamily site-specific
 MX1-U-U,"Neighborhood Mixed-use, Urban character, height U",11,True,multifamily by-right
 MX1-F-35,"Neighborhood Mixed-use, Flexible character, height 35",10,True,multifamily by-right
 MX2-P-U,"Community Mixed-use, Pedestrian character, height U",9,True,multifamily by-right
 MX2-F-65,"Community Mixed-use, Flexible character, height 65",8,True,multifamily by-right
-MPD-8,Master Planned Development,4,True,multifamily conditional
+MPD-8,Master Planned Development,4,True,multifamily site-specific
 MX3-V-55,"Regional Mixed-use, Variable character, height 55",4,True,multifamily by-right
 MX2-V-U,"Community Mixed-use, Variable character, height U",4,True,multifamily by-right
 MX1-V-U,"Neighborhood Mixed-use, Variable character, height U",3,True,multifamily by-right
 MX2-U-U,"Community Mixed-use, Urban character, height U",3,True,multifamily by-right
 MX1-V-65,"Neighborhood Mixed-use, Variable character, height 65",2,True,multifamily by-right
 MX1-P-65,"Neighborhood Mixed-use, Pedestrian character, height 65",2,True,multifamily by-right
-MPD-7,Master Planned Development,2,True,multifamily conditional
-MPD-5,Master Planned Development,2,True,multifamily conditional
+MPD-7,Master Planned Development,2,True,multifamily site-specific
+MPD-5,Master Planned Development,2,True,multifamily site-specific
 MX1-U-35,"Neighborhood Mixed-use, Urban character, height 35",2,True,multifamily by-right
 MX1-P-35,"Neighborhood Mixed-use, Pedestrian character, height 35",2,True,multifamily by-right
 MX2-V-35,"Community Mixed-use, Variable character, height 35",2,True,multifamily by-right
@@ -57,6 +57,6 @@ MX2-U-35,"Community Mixed-use, Urban character, height 35",2,True,multifamily by
 MX1-V-55,"Neighborhood Mixed-use, Variable character, height 55",1,True,multifamily by-right
 MX3-F-65,"Regional Mixed-use, Flexible character, height 65",1,True,multifamily by-right
 MX2-V-65,"Community Mixed-use, Variable character, height 65",1,True,multifamily by-right
-MPD-2,Master Planned Development,0,True,multifamily conditional
-MPD-6,Master Planned Development,0,True,multifamily conditional
+MPD-2,Master Planned Development,0,True,multifamily site-specific
+MPD-6,Master Planned Development,0,True,multifamily site-specific
 MX2-V-55,"Community Mixed-use, Variable character, height 55",0,True,multifamily by-right

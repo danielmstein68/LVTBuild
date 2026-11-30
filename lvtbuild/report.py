@@ -79,14 +79,51 @@ def method_line(result: CityResult) -> str:
     u = result.units_per_year["base"]
     cal = result.calibration
     if u.method == "no pace":
+        if cal.built_per_year:
+            return ("**Headline not computed:** none of the city's recent market-rate building "
+                    "happened in zones the model covers (see coverage below), so the conversion "
+                    "curve can't be set. Add rules for the zones where building happens.")
         return ("**Headline not computed:** there is no record of recent market-rate building, "
                 "so the conversion curve can't be set to the city's pace. Check `year_built` and "
                 "`existing_units` in the parcel data.")
-    return (f"Method: every candidate parcel gets a yearly chance of being built that rises with "
+    line = (f"Method: every candidate parcel gets a yearly chance of being built that rises with "
             f"how well its best project pencils (each extra point of return on cost makes "
             f"building {math.exp(cal.conversion_slope):.2f}x as likely), set so that today the "
-            f"chances add up to the city's actual pace of {cal.built_per_year:,.0f} units a year. "
+            f"chances add up to the city's actual pace in the zones the model covers, "
+            f"{cal.modeled_per_year:,.0f} units a year. "
             "The headline is how much the reform raises those chances, times the units.")
+    share = coverage_share(cal)
+    if share is not None and share < COVERAGE_WARN:
+        line += (f" **It covers only {share:.0%} of the city's recent building;** the rest happened "
+                 "in zones without rules, planned developments or zones where apartments aren't "
+                 "allowed by right, and would likely respond to the reform too, so the headline "
+                 "understates the citywide effect.")
+    return line
+
+
+COVERAGE_WARN = 0.8
+"""Below this share of recent units in modeled zones, the summary warns that the headline
+understates the citywide effect."""
+
+COVERAGE_LABELS = {"modeled": "in zones the model covers", "site_specific": "planned developments",
+                   "not_by_right": "zones where apartments aren't allowed by right",
+                   "not_in_rules": "zones with no rules", "no_zone": "no zone"}
+
+
+def coverage_share(cal) -> float | None:
+    if not cal.coverage:
+        return None
+    return cal.coverage["share_by_status"]["modeled"]
+
+
+def coverage_line(cal) -> str:
+    c = cal.coverage
+    if not c or not c["units"]:
+        return "- Coverage: no recent building to check"
+    parts = [f"{v:.0%} {COVERAGE_LABELS[k]}" for k, v in c["share_by_status"].items() if v]
+    top = ", ".join(f"{z} ({u:,.0f})" for z, u in list(c["top_unseen_zones"].items())[:5])
+    return ("- Coverage of recent building (units): " + "; ".join(parts)
+            + (f". Most units outside covered zones: {top}" if top else ""))
 
 
 def write_outputs(result: CityResult, config: CityConfig, outdir: Path) -> Path:
@@ -148,7 +185,9 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         "## Calibration from the city's own recent building",
         "",
         f"- Market-rate units built per year (last 10 years): "
-        + (f"{cal.built_per_year:,.0f}" if cal.built_per_year else "none on record"),
+        + (f"{cal.built_per_year:,.0f}, of which {cal.modeled_per_year or 0:,.0f} in zones the "
+           "model covers (the pace the headline is set to)" if cal.built_per_year else "none on record"),
+        coverage_line(cal),
         f"- Largest recent project: "
         + (f"{cal.max_project_units:,} units ({cal.max_project_source}); no model project is larger"
            if cal.max_project_units else "none on record; project size not limited"),

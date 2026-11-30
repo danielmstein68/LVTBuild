@@ -94,3 +94,32 @@ Remaining gaps:
 ## Files
 - Scripts: `scratchpad/denver_scripts/` (`fetch.py`, `rules.py`, `join.py`, `pg.py`)
 - Data: `scratchpad/denver_dl/` and `scratchpad/denver_pdf/` (not copied here)
+
+## 8. Coverage of recent building (2026-11-30 update)
+
+Applied setup-zoning step 3 ("Where building happens"): zones ranked by recent (2016-2025) market-rate units of 5+ unit projects (`lvtbuild.history.city_history(parcels, 2026).projects`, grouped by `zone_code`), 49,299 units in total.
+
+| | Before (29 rows) | After (69 rows) |
+|---|---|---|
+| Recent units in zones with a row (any status) | 47.1% | 95.8% |
+| Recent units in `by-right` zones (what the model can place) | 47.1% | 91.1% |
+| Recent units in `site-specific` zones (PUDs) | 0% | 4.7% |
+
+**Rows added (40):**
+- Urban Center (Art.7): C-MX-3, C-MX-16, C-MX-20, C-RX-5, C-RX-8, C-RX-12 (General form, p.7.3-13); C-MS-5, C-MS-8, C-MS-12 (Shopfront form, p.7.3-23).
+- Downtown (Art.8): D-GT (General form, p.8.6-7: FAR 8.0 base / 15.0 with incentives, 200 ft at FAR <= 8.0); D-AS-12+ and D-AS-20+ (General form, p.8.8-7: 8 stories/110 ft and 12 stories/150 ft, no FAR).
+- Industrial (Art.9 Div.9.1): I-MX-5, I-MX-8, I-MX-12 (General form, p.9.1-7).
+- Master Planned (Art.9 Div.9.7): M-IMX-5/-8/-12 (General 3 of 3, p.9.7-27), M-MX-5 (General 2 of 3, p.9.7-25), M-RX-5A (Apartment form, p.9.7-21; General allowed only on arterial/collector corners).
+- Suburban (Art.3): S-MU-5, -8, -12, -20 (Apartment form, p.3.3-15); S-MX-5, -8, -12 (General 2 of 3, p.3.3-23); S-MX-3A, -5A, -8A, -12A (General 3 of 3, p.3.3-25). S-MX-3A previously shared the S-MX-3 row by name only; the model matches exact codes, so it now has its own row.
+- Urban (Art.5): U-MS-5 (Shopfront form, p.5.3-25).
+- Former Chapter 59 (same d15 mixed-use PDF as the earlier Ch.59 rows): T-MU-30 (220 ft, basic GFA 5:1) and C-MU-10 (basic GFA 2:1, no height table). The GFA X-marks were read by text column position (moderate confidence), the same way as C-MU-20/30. Min lot and the 2.0 parking figure follow the existing Ch.59 rows and carry the same caveat.
+- Planned developments: PUD, PUD-G, PUD-G 24, PUD-G 25, PUD-G 28, PUD 599 as `site-specific` with no numbers (rules are in each PUD's own ordinance).
+
+Same conventions as the first pass: one row per district from the most intensive form allowing multi-unit; base height in `max_height_ft`/`max_stories` with incentive heights (DZC 10.12.1) in `notes`; FAR, density and coverage blank where the form table sets none; parking 0 for DZC districts (Div.10.4 as amended 8/11/2025). Multi-unit permission checked in each article's use table (L-ZP, i.e. permitted with limitations, zoning permit only). Tables were read with `pdftotext -table` (xpdf 4.06) from the article PDFs downloaded 2026-11-30 (stamped "Republished February 25, 2025, Amendment 1").
+
+**Left out:**
+- D-LD (507 units, 1.0%): DZC 8.4.1.3 exempts it from DZC building form standards and points to DRMC Chapter 30 (Lower Downtown design review), which is not in the city's zoning PDFs; not sourced, so no row.
+- Smaller unseen zones, each under 0.6%: B-8, B-4 (Ch.59), C-CCN-7/-5/-8, G-RX-5, U-RX-3, E-RX-5, E-MS-5 and others (about 4.2% of recent units in all, including D-LD).
+- Single- and two-unit zones still have no `no` rows; they held no recent 5+ unit market-rate projects except E-TU-B (8 units).
+
+**Effect on the run (model.ipynb re-executed 2026-11-30, config unchanged):** headline 60 -> 121 extra units/year (range 6-128 -> 13-256); modeled pace 2,324 -> 4,493 units/year; candidates 5,927 -> 7,849; calibrated rent factor 1.01 -> 1.03 (186 -> 294 projects). Time test (2020 roll vs 2021-2025 building): projects on candidate parcels 50% -> 82%, on feasible parcels 24% -> 40% (17% -> 37% of units); city's own slope 0.15 (se 0.14, 138 built) -> 0.17 (se 0.11, 238 built).

@@ -33,8 +33,15 @@
   - **MX -P** character zones allow only *vertical mixed-use* buildings (housing over ground-floor
     non-residential), not a stand-alone apartment building. They are coded by-right with a note, so the
     model may overstate what fits there. They are small (about 10 acres in total).
-- **Conditional:** CO (uses only through development plan approval, 25.040-B) and every MPD district
-  (MPD-2, MPD-4 to MPD-9, MPD-FBC1), which run on their own development plans.
+- **Site-specific** (rules set project by project, no numbers; changed from `conditional` on 2026-11-30):
+  - CO: every use, Apartment/Condo included, is P* (only if in the approved development plan,
+    25.040-B, Table 25-4.5), and lot and building regulations are set by the city council at
+    development plan approval (25.040-D). The city's `DevPlans_OpenData` layer maps each CO site's
+    plan (e.g. CO-1 under Crown at Seven Oaks).
+  - MPD-2, MPD-4 to MPD-9: uses and lot and building standards set by each MPD's development plan (25.070-F).
+  - MPD-FBC1 (Pearl District / Sixth Street, former FBC): the Title 42-B regulating plan serves as its
+    development plan (1.110-B2b), with Title 42-B Chapters 4-6 as the form standards. Title 42-B is not in
+    the Title 42 PDF and was not found online, so no numbers were recorded even though it is form-based.
 - **No:** RE, RS-1 to RS-5, RD, RT, RMH, AG, AG-R, IL, IM, IH, PK, SR.
   - RS-5, RD and RT allow 3-4 unit "multi-unit houses" (by special exception in RS-5 and RD, permitted in RT) and
     cottage house developments. They don't allow Apartment/Condo, so they are coded `no`.
@@ -75,4 +82,20 @@ See `zone_codes.csv` for parcel counts per zone.
   on base zoning alone.
 - **Map coverage.** Parcels come from Tulsa County only. The parts of the city in Osage, Wagoner and
   Rogers counties are not modeled (the same scope as LVTShift's tulsa model).
-- **CO, MPD and MPD-FBC** standards were not extracted.
+- **CO, MPD and MPD-FBC** have no standards in the table (site-specific). Title 42-B (MPD-FBC1) could be
+  added if the user supplies it.
+
+## Coverage of recent building (2026-11-30)
+Recent market-rate projects (`lvtbuild.history.city_history`, last 10 years, 5+ units): 22 projects,
+2,244 units. Units by zone: CBD 657, CO 356, RS-3 341, RM-3 314, MX2-P-U 256, RM-1 157, MPD-FBC1 118,
+RM-2 33, RM-0 12.
+
+- **Zones with a row:** 100% of recent units, before and after. Every zone holding recent building already had a row.
+- **By-right (what the model places):** 64%, unchanged.
+- **Change:** CO (356 units, 16%) and MPD-FBC1 (118 units, 5%) moved from `conditional` to `site-specific`, so
+  the summary now counts them as planned developments; the other MPD rows got the same fix.
+- **RS-3 (341 units, 15%)** is one project, 71 at Tulsa Hills Apartments (2017), built under legacy
+  PUD-738 over RS-3 base zoning (city `DevPlans_OpenData` layer, TYPE = PUD). The RS-3 row (`no`,
+  Apartment/Condo prohibited, Table 5-2.5) is right for the base zone. The model uses base zoning only,
+  so this PUD project shows as "not by right". Mapping legacy PUDs to a site-specific code would need a
+  change to the notebook's zoning join; it was not made here.

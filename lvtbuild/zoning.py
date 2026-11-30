@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RULES_COLUMNS: tuple[str, ...] = (
     "zone_code",
     "zone_name",
-    "multifamily_allowed",  # by-right / conditional / no
+    "multifamily_allowed",  # by-right / conditional / site-specific / no
     "max_height_ft",
     "max_stories",
     "max_far",
@@ -48,7 +48,10 @@ OPTIONAL_NUMERIC_COLUMNS = (
 )
 """Optional columns; validated and converted like the numeric columns when present."""
 
-MULTIFAMILY_VALUES = {"by-right", "conditional", "no"}
+MULTIFAMILY_VALUES = {"by-right", "conditional", "site-specific", "no"}
+"""`site-specific`: planned developments and similar zones whose rules are set project
+by project (PUD, PD, specific plans). The model can't size projects there, but the
+coverage check counts the building that happens in them."""
 
 
 def zoning_dir(city: str) -> Path:

@@ -43,7 +43,8 @@
   "conversion_weight_own": 0.0,
   "conversion_level": null,
   "conversion_slope_se": null,
-  "base_rent": 1591.0
+  "base_rent": 1591.0,
+  "coverage": null
  },
  "projects_units_estimated": 62,
  "recent_by_year": {

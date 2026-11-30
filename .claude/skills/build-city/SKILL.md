@@ -77,6 +77,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 ### 6. Check before reporting
 - The screen counts make sense: most parcels are excluded as single-family zones or not underbuilt. A huge `no_lot_area` or `zone_not_in_rules` count means a data problem.
 - Spot-check 3 newly feasible parcels: zone, lot size, prototype, units, ROC before and after.
+- Check the coverage line in `summary.md`. If under 80% of recent units are in zones the model covers, the headline understates the citywide effect. Go back to the setup-zoning skill and add rules for the zones it lists ("most units outside covered zones") before reporting. If that isn't possible, report the coverage share next to the headline.
 - Check the calibration block in `summary.md`: units built per year should be close to Census permits for 5+ unit buildings; the largest recent project should be a real building, not a data error (it caps every model project).
 - Check the rent level line: a factor far from 1 (below 0.8 or above 1.25), or one at its bound, means costs, the cap rate or the project data are off, or recent projects had abatements or subsidies the data doesn't show. Investigate before reporting; set a sourced `market.rent_factor` in config only with a reason.
 - If the headline wasn't computed (no record of recent building), say so prominently and check `year_built` and `existing_units`.

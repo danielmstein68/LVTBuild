@@ -128,18 +128,18 @@ class Assumptions:
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""
 
     # Units per year: conversion curve (see conversion.py)
-    conversion_slope: float = 0.17
+    conversion_slope: float = 0.19
     """Shared slope of the conversion curve: log change in a parcel's yearly chance of
     being built per percentage point of margin, holding vacancy and project size fixed
-    (0.17: each extra point makes building about 1.19x as likely). Random-effects pool
+    (0.19: each extra point makes building about 1.2x as likely). Random-effects pool
     (conversion.pool_from_time_tests) of backtests over time, model on the 2021 roll vs
     market-rate building 2021-2025, fitted per parcel with project-clustered errors:
-    Denver 0.15 (se 0.14, 138 built parcels), St. Paul 0.47 (0.50, 21; H1/H2 zones left
-    out, rezoned 2023). Left out: Minneapolis (citywide rezoning 2023, test used today's
+    Denver 0.17 (se 0.11, 238 built parcels, after zoning coverage rose to 91%), St. Paul
+    0.47 (0.50, 21; H1/H2 zones left out, rezoned 2023). Left out: Minneapolis (citywide rezoning 2023, test used today's
     zoning); Spokane, Charlottesville, Cincinnati, Fort Collins (under 10 built projects
     on candidate parcels outside rezoned zones). Re-pool with `python -m lvtbuild.conversion`."""
 
-    conversion_slope_se: float = 0.13
+    conversion_slope_se: float = 0.11
     """Standard error of the pooled shared slope (same pool, 2 cities)."""
 
     conversion_slope_between_city_sd: float = 0.15
@@ -150,14 +150,14 @@ class Assumptions:
     estimate pulls away from the shared slope and most of the uncertainty for a city
     without one (conversion.blended_se)."""
 
-    conversion_vacant: float = 0.76
+    conversion_vacant: float = 0.66
     """Shared conversion-curve term for vacant lots: log chance, vacant vs with a building
-    (0.76: about 2.1x as likely). Same pool: Denver 0.74 (0.28), St. Paul 0.85 (0.61)."""
+    (0.66: about 1.9x as likely). Same pool: Denver 0.63 (0.20), St. Paul 0.85 (0.61)."""
 
-    conversion_log_size: float = 0.28
+    conversion_log_size: float = 0.32
     """Shared conversion-curve term per log of the units the model fits on the lot (a lot
-    holding twice the units is about 1.2x as likely to be built). Same pool: Denver
-    0.28 (0.07), St. Paul 0.28 (0.30)."""
+    holding twice the units is about 1.25x as likely to be built). Same pool: Denver
+    0.32 (0.06), St. Paul 0.28 (0.30)."""
 
     conversion_margin_bounds: tuple[float, float] = (-6.0, 4.0)
     """Margins (points of return on cost above the threshold) are clipped to these

@@ -8,11 +8,11 @@ PRK = "702.C (1.5 spaces per dwelling unit, multi-family)"
 rows = []
 
 def add(code, name, mf, h=None, st=None, cov=None, f=None, s=None, r=None, dens=None, park=None,
-        sec=None, url=None, notes=""):
+        sec=None, url=None, notes="", lapu=None, minlot=None):
     rows.append(dict(zone_code=code, zone_name=name, multifamily_allowed=mf, max_height_ft=h,
                      max_stories=st, max_far=None, max_lot_coverage_pct=cov, front_setback_ft=f,
-                     side_setback_ft=s, rear_setback_ft=r, min_lot_area_per_unit_sqft=None,
-                     max_density_du_per_acre=dens, min_lot_size_sqft=None, parking_per_unit=park,
+                     side_setback_ft=s, rear_setback_ft=r, min_lot_area_per_unit_sqft=lapu,
+                     max_density_du_per_acre=dens, min_lot_size_sqft=minlot, parking_per_unit=park,
                      source_section=sec, source_url=url, notes=notes))
 
 # Single-family districts: multi-family 'np' in Table 608.D (RE-35..R1-6).
@@ -22,7 +22,7 @@ for code, name in [("RE-35", "Single-Family Residence RE-35"), ("R1-18", "Single
     add(code, name, "no", sec="Table 608.D (Multi-Family: np)", url=SR,
         notes="Multi-family not permitted. Middle Housing overlay (Sec. 632, within 1 mile of Downtown) allows up to 4 units per lot, below the 5-unit threshold.")
 for code, name in [("RE-43", "Single-Family Residence RE-43"), ("RE-24", "Single-Family Residence RE-24"),
-                   ("R1-14", "Single-Family Residence R1-14"), ("S-1", "Ranch or Farm Residence")]:
+                   ("R1-14", "Single-Family Residence R1-14")]:
     add(code, name, "no", sec="District name (single-family); not in Table 608.D excerpt", url=SR,
         notes="Classified as no multi-family from the district's name and purpose; section text not reviewed.")
 
@@ -71,6 +71,39 @@ add("WU T3:2", "Walkable Urban T3:2", "no", 30, None, 60, 20, 3, 20, None, None,
     "T3 transect: multi-family not permitted (Sec. 1306).")
 add("WU T6:HWR", "Walkable Urban T6 Height Waiver", "conditional", None, None, 90, 0, 0, 0, None, 0.75, "1303 (T6 height waiver)", ZO13,
     "Height set by the zoning case that approved the waiver; no numeric height in Sec. 1303. Not modeled.")
+
+# --- Added Nov 30 2026 (coverage pass; see zoning/notes.md "Coverage"). ---
+CH6 = ("https://img1.wsimg.com/blobby/go/236e307b-254f-4102-b2fc-1becce7943e4/downloads/"
+       "City%20of%20Phoenix%20Chapter%206%20Zoning%20Districts.pdf?ver=1575710650050")
+add("S-1", "Ranch or Farm Residence", "no", sec="603.A.1", url=CH6,
+    notes="Permitted dwellings: 'a maximum of one dwelling unit for one acre and one additional dwelling unit for each ten additional "
+          "acres ... for farm owner and farm employees only' (Sec. 603.A.1). No multi-family. Text from a third-party copy of Chapter 6 "
+          "(Phoenix Zoning Ordinance Supp. No. 39, c. 2017-2018). Recent apartments mapped S-1 are likely sites rezoned after the layer's "
+          "polygon was drawn or with case stipulations; not checked.")
+add("R-4A", "Multifamily Residence R-4A (General)", "by-right", 48, None, 50, 20, 5, 15, None, 1.5,
+    "619.B.1-6; Table 608.D (Multi-Family pc7); " + PRK, CH6,
+    "Multi-family 'pc7' in Table 608.D (Z-TA-1-25-Y exhibit) = permitted unless platted as a single-family subdivision (608.E.7). "
+    "619.B (third-party copy of Chapter 6, Supp. No. 39; the 2025 Z-TA-1-25-Y exhibit leaves 619.B unchanged, shown as '***'): "
+    "1,000 sq ft of lot area per dwelling unit (500 per efficiency unit; ~43.6 du/ac), minimum lot 6,000 sq ft, 60 ft wide, 94 ft deep; "
+    "front yard 20 ft; two side yards 5 ft each; rear yard 15 ft (may be measured from the alley centerline); main and accessory "
+    "buildings max 50% of lot; height 48 ft (G-5050, 2008). Stories not limited. 15-ft max height within 10 ft of a single-family district "
+    "applies to residential districts generally (Z-TA-1-25-Y). Parking 1.5 spaces per unit (702.C).",
+    lapu=1000, minlot=6000)
+add("UR", "Urban Residential", "by-right", 75, None, None, 0, 10, 10, None, 1.5, "642.C.1.b; 642.D; 642.E; 642.F Table 1; 642.G; 642 parking", CH6,
+    "Attached dwelling units at a MINIMUM of 40 du per gross acre, no maximum density (642.E); height 75 ft (642.D); no maximum lot "
+    "coverage (642.G). Street setback: 10 ft maximum for 65% of frontage, no minimum (0 recorded). Interior setbacks (Table 1): 1 ft per 1 ft "
+    "of height where abutting S-1/RE/R1/R-2/MUA, 10 ft where abutting R-3..R-5, R-4A, R-O, PSC, RSC, GC, RH, UR, C-1..C-3, A-1/A-2, PAD-1..11, "
+    "0 ft abutting CO/GO/MO; 10 ft recorded as the common value. Parking 1 space per 1-bedroom-or-less unit and 1.5 per 2+ bedroom unit, in "
+    "structures or enclosed garages (most restrictive common value 1.5 recorded). UR may only be applied between 7th Ave and 7th St, "
+    "Lincoln St and the Grand Canal (642.B). Third-party copy of Chapter 6 (Supp. No. 37-39).")
+
+# Planned developments: standards set case by case. Rows with no numbers (site-specific).
+PD_NOTE = "Planned development: standards set by the approved case (narrative / development plan), not by the ordinance. Not modeled."
+add("PUD", "Planned Unit Development", "site-specific", sec="671", url=CH6, notes=PD_NOTE + " PUD development narrative per Sec. 671.")
+add("PCD", "Planned Community District", "site-specific", sec="636", url=CH6, notes=PD_NOTE + " Planned Community (PC) district, Sec. 636.")
+for n in range(1, 16):
+    add(f"PAD-{n}", f"Planned Area Development PAD-{n}", "site-specific", sec="635", url=CH6,
+        notes=PD_NOTE + " PAD-n numbers refer to the prior district whose uses the case was based on; standards per the approved plan (Sec. 635).")
 
 df = pd.DataFrame(rows)
 df.to_csv("zoning/rules.csv", index=False)
