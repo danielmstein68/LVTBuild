@@ -42,6 +42,12 @@ NUMERIC_COLUMNS = (
     "min_lot_size_sqft", "parking_per_unit",
 )
 
+OPTIONAL_NUMERIC_COLUMNS = (
+    "max_units_per_lot",
+    "density_applies_above_sqft",  # density limits apply only on lots larger than this
+)
+"""Optional columns; validated and converted like the numeric columns when present."""
+
 MULTIFAMILY_VALUES = {"by-right", "conditional", "no"}
 
 
@@ -89,7 +95,7 @@ def validate_rules(df: pd.DataFrame) -> list[str]:
     if bad_mf:
         problems.append(f"multifamily_allowed values not in {sorted(MULTIFAMILY_VALUES)}: {sorted(bad_mf)}")
 
-    for col in NUMERIC_COLUMNS:
+    for col in NUMERIC_COLUMNS + tuple(c for c in OPTIONAL_NUMERIC_COLUMNS if c in df):
         vals = pd.to_numeric(df[col], errors="coerce")
         non_numeric = df[col].notna() & vals.isna()
         if non_numeric.any():
@@ -110,7 +116,7 @@ def load_rules(city: str) -> pd.DataFrame:
     problems = validate_rules(df)
     if problems:
         raise ValueError(f"{city} rules.csv failed validation:\n- " + "\n- ".join(problems))
-    for col in NUMERIC_COLUMNS:
+    for col in NUMERIC_COLUMNS + tuple(c for c in OPTIONAL_NUMERIC_COLUMNS if c in df):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df["multifamily_allowed"] = df["multifamily_allowed"].str.strip().str.lower()
     return df

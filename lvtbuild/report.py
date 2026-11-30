@@ -11,6 +11,7 @@ Files in `outdir` (normally `cities/<city>/outputs/`):
 - map.png                  candidate and newly feasible parcels (when geometry is present)
 """
 
+import math
 from pathlib import Path
 
 import matplotlib
@@ -23,7 +24,8 @@ from .config import CityConfig  # noqa: E402
 from .lvtshift import apply_style  # noqa: E402
 from .run import CityResult  # noqa: E402
 
-CASE_LABELS = {"low": "hard costs -15%", "base": "base costs", "high": "hard costs +15%"}
+CASE_LABELS = {"low": "hard costs -15%", "base": "base costs", "high": "hard costs +15%",
+               "slope_low": "conversion slope -1 s.e.", "slope_high": "conversion slope +1 s.e."}
 
 
 def headline(result: CityResult) -> dict:
@@ -37,6 +39,56 @@ def headline(result: CityResult) -> dict:
     }
 
 
+def rent_line(result: CityResult) -> str:
+    cal, a = result.calibration, result.assumptions
+    base = cal.base_rent
+    f = cal.rent_factor if cal.rent_factor is not None else 1.0
+    if cal.rent_source == "measured":
+        line = (f"- Rent level: {f:.2f} x the Zillow-based new-build rent "
+                f"(${base:,.0f} -> ${base * f:,.0f}), so that {a.rent_calibration_share:.0%} of "
+                f"{cal.rent_projects} recent market-rate projects, re-run as vacant lots, pencil today")
+        if cal.rent_at_bound:
+            line += (f". **The factor hit its bound ({a.rent_factor_bounds[0]}-"
+                     f"{a.rent_factor_bounds[1]}): check costs, cap rate and the project data**")
+        elif not 0.8 <= f <= 1.25:
+            line += (". The factor is far from 1: rents, costs or the cap rate may be off, or "
+                     "recent projects had help the data doesn't show (abatements, subsidy)")
+        return line
+    if cal.rent_source == "config":
+        return f"- Rent level: {f:.2f} x the Zillow-based new-build rent (set in config)"
+    return (f"- Rent level: not calibrated (fewer than {a.rent_calibration_min_projects} recent "
+            f"projects fit the zoning rules); Zillow-based rent ${base:,.0f} used as is")
+
+
+def curve_line(result: CityResult) -> str:
+    cal, a = result.calibration, result.assumptions
+    if cal.conversion_slope is None:
+        return "- Conversion curve: not set"
+    own = (f"{cal.conversion_weight_own:.0%} weight on the city's own estimate"
+           if cal.conversion_weight_own else "shared slope; no city estimate")
+    return (f"- Conversion curve: slope {cal.conversion_slope:.2f} ± {cal.conversion_slope_se:.2f} "
+            f"per point of margin ({own}; responsiveness {a.responsiveness:g}), level set to "
+            "the city's pace")
+
+
+RENT_SOURCES = {"zip": "ZIP-code rent (Zillow ZORI)",
+                "block_group": "block-group rent (ACS)", "city": "the city rent"}
+
+
+def method_line(result: CityResult) -> str:
+    u = result.units_per_year["base"]
+    cal = result.calibration
+    if u.method == "no pace":
+        return ("**Headline not computed:** there is no record of recent market-rate building, "
+                "so the conversion curve can't be set to the city's pace. Check `year_built` and "
+                "`existing_units` in the parcel data.")
+    return (f"Method: every candidate parcel gets a yearly chance of being built that rises with "
+            f"how well its best project pencils (each extra point of return on cost makes "
+            f"building {math.exp(cal.conversion_slope):.2f}x as likely), set so that today the "
+            f"chances add up to the city's actual pace of {cal.built_per_year:,.0f} units a year. "
+            "The headline is how much the reform raises those chances, times the units.")
+
+
 def write_outputs(result: CityResult, config: CityConfig, outdir: Path) -> Path:
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -47,9 +99,8 @@ def write_outputs(result: CityResult, config: CityConfig, outdir: Path) -> Path:
     (outdir / "summary.md").write_text(summary_markdown(result, config), encoding="utf-8")
 
     _units_chart(result, config, outdir / "units_per_year.png")
-    newly = result.parcels[result.parcels["newly_feasible"].astype(bool)]
     for col, name in (("property_category", "units_by_category.png"), ("zone_code", "units_by_zone.png")):
-        _breakdown_chart(newly, col, config, outdir / name)
+        _breakdown_chart(result.parcels, col, config, outdir / name)
     if "geometry" in result.parcels:
         _map(result.parcels, config, outdir / "map.png")
     return outdir
@@ -59,32 +110,56 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
     h = headline(result)
     a, t = result.assumptions, result.taxes
     if h["cap"] is None:
-        cap_line = ("**Not capped yet:** the split-rate evidence ceiling isn't set in "
-                    "`assumptions.py`, so this is the newly feasible stock spread over "
-                    f"{a.build_out_years} years.")
+        cap_line = ("**Not capped:** the split-rate evidence ceiling isn't set in "
+                    "`assumptions.py`.")
     else:
         cap_line = (f"Evidence ceiling: {h['cap']:,.0f} units/year "
                     f"({'binds' if h['cap_binds'] else 'does not bind'}).")
     lines = [
         f"# {config.name}: construction from a land value tax shift",
         "",
-        f"**Cost channel: about {h['annual']:,.0f} extra units per year** "
-        f"(range {h['low']:,.0f}–{h['high']:,.0f} across hard costs ±{a.cost_band:.0%}).",
+        (f"**Cost channel: about {h['annual']:,.0f} extra units per year** "
+         f"(range {h['low']:,.0f}–{h['high']:,.0f} across hard costs ±{a.cost_band:.0%} and "
+         f"the conversion slope ±1 standard error)."
+         if math.isfinite(h["annual"]) else "**Cost channel: not computed** (see method below)."),
         "",
         cap_line,
         "",
-        "The range is not ordered by cost: lower costs make more projects pencil *already*, "
-        "so fewer become *newly* feasible, while higher costs can push more parcels to just "
-        "below the line, where the reform tips them over. A wide range means many parcels "
-        "sit near the threshold and the answer is sensitive to costs.",
+        method_line(result),
         "",
-        "## Newly feasible units",
+        "The range covers two uncertainties. Costs: the same curve at hard costs ±15% "
+        "(lower costs raise every parcel's chance of building, so the reform's boost is "
+        "larger too). The conversion slope: how sharply building responds to margin, ±1 "
+        "standard error of its estimate; while the slope comes from few backtests, this is "
+        "the larger of the two.",
         "",
-        "| Case | Newly feasible units | Units per year |",
-        "| --- | --- | --- |",
+        "## By cost case (units net of homes replaced)",
+        "",
+        "| Case | Feasible today | Newly feasible | Extra units per year (uncapped) | "
+        "Units per year |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for case, upy in result.units_per_year.items():
-        lines.append(f"| {CASE_LABELS[case]} | {upy.stock:,.0f} | {upy.annual:,.1f} |")
+        lines.append(f"| {CASE_LABELS[case]} | {result.baseline_stock.get(case, result.baseline_stock["base"]):,.0f} | "
+                     f"{upy.stock:,.0f} | {upy.uncapped:,.1f} | {upy.annual:,.1f} |")
+    cal = result.calibration
+    lines += [
+        "",
+        "## Calibration from the city's own recent building",
+        "",
+        f"- Market-rate units built per year (last 10 years): "
+        + (f"{cal.built_per_year:,.0f}" if cal.built_per_year else "none on record"),
+        f"- Largest recent project: "
+        + (f"{cal.max_project_units:,} units ({cal.max_project_source}); no model project is larger"
+           if cal.max_project_units else "none on record; project size not limited"),
+        f"- New buildings assessed at {cal.assessed_to_cost:.2f} x development cost "
+        f"({cal.assessed_source}" + (f", {cal.assessed_projects} projects)"
+                                     if cal.assessed_source == "measured" else ")"),
+        rent_line(result),
+        curve_line(result),
+        f"- Recent projects left out as not market-rate: {cal.left_out['not_housing']} not housing, "
+        f"{cal.left_out['exempt']} exempt, {cal.left_out['subsidized']} subsidized",
+    ]
 
     lines += ["", "## Parcels screened", "", "| Result | Parcels |", "| --- | --- |"]
     for k, v in result.screen_counts.items():
@@ -92,14 +167,15 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
 
     cands = result.parcels[result.parcels["candidate"]]
     if len(cands):
-        by_bg = (cands["rent_source"] == "block_group").mean()
+        src = cands["rent_source"].value_counts(normalize=True)
+        priced = ", ".join(f"{v:.0%} by {RENT_SOURCES.get(k, k)}" for k, v in src.items())
         parked = cands["parking_spaces"].fillna(0) > 0
         surface = (cands["parking_type"] == "surface") & parked
         lines += [
             "",
             "## Rents and parking (candidate parcels)",
             "",
-            f"- Rent: {by_bg:.0%} priced from block-group rents, the rest at the city rent; "
+            f"- Rent: {priced}; "
             f"median ${cands['rent_per_unit_month'].median():,.0f} per unit per month.",
             f"- Parking: {parked.mean():.0%} of candidates' best projects need parking; "
             f"{surface.sum():,} park on the surface (${a.surface_parking_cost_per_space:,.0f}/space), "
@@ -125,8 +201,6 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         *([f"- Rates by class: " + ", ".join(f"{k} {v:.2f}" for k, v in t.class_millage.items())]
           if t.class_millage else []),
         f"- Levies outside the cap: {t.outside_cap_millage:.2f}",
-        f"- New buildings assessed at {result.assessed_to_cost:.2f} x development cost"
-        + (" (measured from recent buildings)" if config.assessed_to_cost is None else ""),
         "",
         "## Inputs",
         "",
@@ -144,7 +218,8 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
             lines.append(f"| {name} | {s.value:,.4g} | {s.source} |")
     lines += [
         "",
-        f"Sliders: θ = {a.theta}, feasibility threshold = {a.roc_threshold:.1%} return on cost.",
+        f"Sliders: θ = {a.theta}, responsiveness = {a.responsiveness:g}. "
+        f"Feasibility threshold (for reporting) = {a.roc_threshold:.1%} return on cost.",
         "",
     ]
     return "\n".join(lines)
@@ -153,6 +228,13 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
 def _units_chart(result, config, path):
     h = headline(result)
     fig, ax = plt.subplots(figsize=(6, 2.4))
+    if not math.isfinite(h["annual"]):
+        ax.text(0.5, 0.5, "Headline not computed: no record of recent building",
+                ha="center", va="center", transform=ax.transAxes)
+        ax.set_axis_off()
+        fig.savefig(path, dpi=150)
+        plt.close(fig)
+        return
     ax.errorbar([h["annual"]], [0], xerr=[[h["annual"] - h["low"]], [h["high"] - h["annual"]]],
                 fmt="o", capsize=6, markersize=9)
     ax.set_yticks([])
@@ -164,17 +246,19 @@ def _units_chart(result, config, path):
     plt.close(fig)
 
 
-def _breakdown_chart(newly, col, config, path):
+def _breakdown_chart(parcels, col, config, path):
     fig, ax = plt.subplots(figsize=(7, 4))
-    if col in newly and newly[col].notna().any() and len(newly):
-        s = newly.groupby(newly[col].astype(str))["units"].sum().sort_values()
+    has = "extra_units_per_year" in parcels and parcels["extra_units_per_year"].notna().any()
+    if has and col in parcels and parcels[col].notna().any():
+        s = (parcels.groupby(parcels[col].astype(str))["extra_units_per_year"].sum()
+             .sort_values().tail(15))
         ax.barh(s.index, s.values)
-        ax.set_xlabel("Newly feasible units (base costs)")
+        ax.set_xlabel("Extra units per year, uncapped (base costs)")
     else:
-        ax.text(0.5, 0.5, "No newly feasible units" if not len(newly) else f"No {col} data",
+        ax.text(0.5, 0.5, "No headline computed" if not has else f"No {col} data",
                 ha="center", va="center", transform=ax.transAxes)
         ax.set_axis_off()
-    ax.set_title(f"{config.name}: newly feasible units by {col.replace('_', ' ')}")
+    ax.set_title(f"{config.name}: extra units per year by {col.replace('_', ' ')}")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)

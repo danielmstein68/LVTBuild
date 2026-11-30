@@ -18,8 +18,8 @@ Produces `cities/<city>/` with `config.yaml`, `model.ipynb` and `outputs/` (resu
    - any levies outside a cap (e.g. Indiana school referendum levies)
    - any cap on the bill as a % of value (e.g. Indiana 2% for rentals)
    (Propose what you found, with sources; the user confirms.)
-3. Sliders: theta (capitalization share, default 0.5) and the feasibility
-   threshold (default 6% return on cost). Keep the defaults unless told otherwise.
+3. Sliders: theta (capitalization share, default 0.5) and responsiveness
+   (scales the conversion slope, default 1). Keep the defaults unless told otherwise.
 ```
 
 **Check the tax rate; never copy it from LVTShift blindly.** LVTShift notebooks often model one levy or fund. South Bend's uses 3.3 per $1,000, which is one school fund, about 7% of the full bill (see `data/defaults/inputs_research.md`). The pro forma needs the full effective rate on a new apartment building, including caps.
@@ -42,8 +42,8 @@ Produces `cities/<city>/` with `config.yaml`, `model.ipynb` and `outputs/` (resu
 
 ### 3b. Block groups and rents
 - Give each parcel its 12-digit block-group GEOID (`block_group`) with LVTShift's `lvt.census_utils.match_to_census_blockgroups`.
-- Fetch rents with `lvtbuild.rents.fetch_block_group_rents(state_county_fips, year)` (needs `CENSUS_API_KEY` in `.env`). Pass them to `run_city(..., bg_rents=...)`.
-- Each parcel's rent is the city new-build rent scaled by its block group's median gross rent relative to the city, clipped to 0.7–1.5×. Parcels with no estimate get the city rent.
+- Fetch rents with `zip_rents = lvtbuild.rents.fetch_zip_rents()` (Zillow ZORI by ZIP plus the Census tract-to-ZIP file; no key, cached in `data/cache/`). Pass them to `run_city(..., zip_rents=zip_rents)` and `backtest(..., zip_rents=zip_rents)`. If the parcel data has a situs ZIP, map it to `zip_code`; otherwise each parcel gets the ZIP covering most of its tract (from `block_group`).
+- Each parcel's rent is the city new-build rent scaled by its ZIP's ZORI relative to the city's home-weighted average ZORI, clipped to 0.75–1.5×. Parcels with no ZIP estimate get the city rent. Only if Zillow has no ZIP rents for the city, fall back to ACS block-group rents (`fetch_block_group_rents`, `bg_rents=`) and say so in the notes.
 
 ### 4. Config
 Write `cities/<city>/config.yaml` (schema in `lvtbuild/config.py`). **Every value needs a source.**
@@ -77,8 +77,20 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 ### 6. Check before reporting
 - The screen counts make sense: most parcels are excluded as single-family zones or not underbuilt. A huge `no_lot_area` or `zone_not_in_rules` count means a data problem.
 - Spot-check 3 newly feasible parcels: zone, lot size, prototype, units, ROC before and after.
+- Check the calibration block in `summary.md`: units built per year should be close to Census permits for 5+ unit buildings; the largest recent project should be a real building, not a data error (it caps every model project).
+- Check the rent level line: a factor far from 1 (below 0.8 or above 1.25), or one at its bound, means costs, the cap rate or the project data are off, or recent projects had abatements or subsidies the data doesn't show. Investigate before reporting; set a sourced `market.rent_factor` in config only with a reason.
+- If the headline wasn't computed (no record of recent building), say so prominently and check `year_built` and `existing_units`.
 - If the units per year look out of line with the city's recent permits, say so.
 - Report the headline, its range, whether the cap binds, and the land release facts, with every caveat from `summary.md`.
+
+### 7. Backtest over time (when an earlier roll exists)
+Tests the model rather than the city: run it as of an earlier year and see what got built afterwards (`lvtbuild.timetest`).
+- Find the assessment roll as of a start year 5–7 years back (e.g. 2019): county assessor or GIS archives, state geospatial portals with yearly parcel snapshots, or the same ArcGIS service with a historical layer. Best is a full roll with the same fields as today's, including `year_built` and `existing_units`. Most counties publish only older land and building values; then build the earlier roll with `roll_from_earlier_values(parcels, values_then, start_year)`, which takes building data from today's roll and blanks it for buildings finished since. Print its report: earlier parcel IDs that no longer exist (merged or split lots) are dropped. If no older values can be found, say so and skip.
+- Standardize it with the same mapping, join zoning (today's map unless an earlier one exists; say which), and add block groups.
+- `tt = time_backtest(parcels_then, parcels, rules, config, costs, start_year=..., end_year=config.year - 1, zip_rents=zip_rents)`, then `write_time_test(tt, OUT / "time_test", title=config.name)`.
+- Check the city's zoning history from the start year to today. If a citywide or broad rezoning took effect since then that changed where apartment buildings (5+ units) are allowed by right or how big they can be, and you used today's map and rules: if it touched some zones, pass their codes as `zones_changed=["H1", "RMF*"]` (those parcels and projects are left out); if it touched most of the city, pass `zoning_changed="<change, ordinance, effective date>"` (the test still runs, but its slope is left out of the shared pool). ADU-only, parking-only, fee or small site rezonings don't count. Better still, build a rules table for the start year and pass that instead.
+- If the time test fits the city's own slope, add `conversion_slope` and `conversion_slope_se` (top level of `config.yaml`, each `{value, source}`) as `time_test.md` shows; the model blends it with the shared slope by precision. Then re-run.
+- Report the three answers from `time_test.md`: share of new building on parcels called feasible, how much more often feasible parcels were built, and the barely-feasible rate relative to all feasible parcels (the headline assumes about 1).
 
 ---
 
@@ -95,7 +107,7 @@ Sections, one markdown cell each, explaining in plain words:
    from lvtbuild.zoning import load_rules, join_zoning, match_report
    from lvtbuild.parcels import standardize, coverage
    from lvtbuild.inputs import load_base_costs
-   from lvtbuild.rents import fetch_block_group_rents
+   from lvtbuild.rents import fetch_zip_rents
    from lvtbuild.run import run_city
    from lvtbuild.report import write_outputs, headline
    CITY = '<city>'
@@ -104,6 +116,6 @@ Sections, one markdown cell each, explaining in plain words:
 2. **Load parcels**: the LVTShift data cells, with a cache in `data/`.
 3. **Standardize**: `parcels = standardize(raw, FIELDS)`; print `coverage(parcels)`.
 4. **Zoning**: `join_zoning`, then print `match_report`.
-5. **Block groups and rents**: `match_to_census_blockgroups`, then `bg_rents = fetch_block_group_rents(FIPS, YEAR)`.
-6. **Run**: `result = run_city(parcels, rules, config, costs, bg_rents=bg_rents)`; show `result.screen_counts`, `result.stock`, `result.units_per_year`.
+5. **Block groups and rents**: `match_to_census_blockgroups`, then `zip_rents = fetch_zip_rents()`.
+6. **Run**: `result = run_city(parcels, rules, config, costs, zip_rents=zip_rents)`; show `result.screen_counts`, `result.stock`, `result.units_per_year`.
 7. **Outputs**: `write_outputs(result, config, Path('outputs'))`; display `summary.md` and the charts.

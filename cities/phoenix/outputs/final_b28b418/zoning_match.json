@@ -1,0 +1,46 @@
+{
+  "all": {
+    "parcels": 526074,
+    "matched": 470694,
+    "matched_share": 0.8947296387960629
+  },
+  "residential_commercial": {
+    "parcels": 508818,
+    "matched": 459627,
+    "matched_share": 0.9033229956487389
+  },
+  "top_unmatched": {
+    "A-1": 6605,
+    "PCD": 6207,
+    "PUD": 5508,
+    "R-4A": 3969,
+    "PAD-14": 3916,
+    "A-2": 3295,
+    "PAD-10": 2854,
+    "PAD-9": 2747,
+    "PAD-8": 1904,
+    "PAD-7": 1742
+  },
+  "special_districts": {
+    "PUD": {
+      "parcels": 5508,
+      "share": 0.0105
+    },
+    "PAD-n": {
+      "parcels": 20556,
+      "share": 0.0391
+    },
+    "PCD": {
+      "parcels": 6207,
+      "share": 0.0118
+    },
+    "Walkable Urban (WU)": {
+      "parcels": 432,
+      "share": 0.0008
+    },
+    "Downtown Code (DTC)": {
+      "parcels": 2952,
+      "share": 0.0056
+    }
+  }
+}

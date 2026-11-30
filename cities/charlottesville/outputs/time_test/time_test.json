@@ -1,0 +1,162 @@
+{
+  "start_year": 2021,
+  "end_year": 2025,
+  "q1": {
+    "under_construction_at_start": 0,
+    "projects": 5,
+    "units": 298.0,
+    "matched": 5,
+    "share_on_feasible": 0.2,
+    "units_share_on_feasible": 0.06040268456375839,
+    "share_on_candidates": 0.6,
+    "not_candidate_reasons": {
+      "not_underbuilt": 2
+    }
+  },
+  "q2": {
+    "candidates": 3283,
+    "feasible": 375,
+    "share_built_feasible": 0.0026666666666666666,
+    "share_built_infeasible": 0.000687757909215956,
+    "ratio": 3.877333333333333
+  },
+  "q3": {
+    "all_feasible": {
+      "parcels": 375,
+      "built": 1,
+      "share_built": 0.0026666666666666666,
+      "model_units": 16213.0,
+      "built_units": 18.0,
+      "units_per_year_per_100": 0.0222044038734349
+    },
+    "by_margin": {
+      "barely (0-1 pt)": {
+        "parcels": 375,
+        "built": 1,
+        "share_built": 0.0026666666666666666,
+        "model_units": 16213.0,
+        "built_units": 18.0,
+        "units_per_year_per_100": 0.0222044038734349
+      },
+      "infeasible": {
+        "parcels": 2908,
+        "built": 2,
+        "share_built": 0.000687757909215956,
+        "model_units": 63482.0,
+        "built_units": 78.0,
+        "units_per_year_per_100": 0.024573894962351534
+      }
+    },
+    "by_site": {
+      "has a building": {
+        "parcels": 298,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 13336.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "vacant": {
+        "parcels": 77,
+        "built": 1,
+        "share_built": 0.012987012987012988,
+        "model_units": 2877.0,
+        "built_units": 18.0,
+        "units_per_year_per_100": 0.1251303441084463
+      }
+    },
+    "by_zone": {
+      "CM": {
+        "parcels": 1,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 32.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "CX-3": {
+        "parcels": 40,
+        "built": 1,
+        "share_built": 0.025,
+        "model_units": 1901.0,
+        "built_units": 18.0,
+        "units_per_year_per_100": 0.1893740136770121
+      },
+      "CX-5": {
+        "parcels": 94,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 3586.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "CX-8": {
+        "parcels": 10,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 1471.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NX-10": {
+        "parcels": 7,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 804.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NX-3": {
+        "parcels": 30,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 1840.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NX-5": {
+        "parcels": 7,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 883.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "R-B": {
+        "parcels": 25,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 143.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "R-C": {
+        "parcels": 18,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 126.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "RX-3": {
+        "parcels": 101,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 3605.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "RX-5": {
+        "parcels": 42,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 1822.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      }
+    },
+    "barely_vs_all": 1.0,
+    "built_projects_on_candidates": 3,
+    "slope_fit": null
+  }
+}

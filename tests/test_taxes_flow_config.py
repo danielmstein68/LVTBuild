@@ -30,26 +30,32 @@ def test_revenue_neutral_rates():
 # --- units per year ----------------------------------------------------
 
 def test_flow_uncapped_when_effect_unset():
-    u = units_per_year(1_000, 50_000, 4, Assumptions(split_rate_effect_pp_per_decade=None))
+    u = units_per_year(100, 1_000, 50_000, 4, Assumptions(split_rate_effect_pp_per_decade=None))
     assert u.annual == 100 and u.cap is None and u.cap_binds is None
 
 
 def test_flow_cap_at_reference_ratio_not_binding():
-    # 4:1 -> 5 pp; cap = 5 / 100 x 50,000 / 10 = 250; uncapped 1,000 / 10 = 100
-    u = units_per_year(1_000, 50_000, 4)
+    # 4:1 -> 5 pp; cap = 5 / 100 x 50,000 / 10 = 250
+    u = units_per_year(100, 1_000, 50_000, 4)
     assert u.cap == pytest.approx(250) and u.annual == pytest.approx(100) and not u.cap_binds
 
 
 def test_flow_cap_binds():
-    u = units_per_year(5_000, 50_000, 4)
+    u = units_per_year(500, 5_000, 50_000, 4)
     assert u.annual == pytest.approx(250) and u.cap_binds
 
 
 def test_flow_cap_scales_with_ratio():
     # 2:1 -> 5 x (2 - 1) / 3 = 1.667 pp; cap = 0.01667 x 50,000 / 10 = 83.3
-    assert units_per_year(1_000, 50_000, 2).cap == pytest.approx(250 / 3)
+    assert units_per_year(100, 1_000, 50_000, 2).cap == pytest.approx(250 / 3)
     # 1:1 is no reform
-    assert units_per_year(1_000, 50_000, 1).annual == 0
+    assert units_per_year(100, 1_000, 50_000, 1).annual == 0
+
+
+def test_flow_without_a_pace_is_not_computed():
+    import math
+    u = units_per_year(None, 1_000, 50_000, 4)
+    assert u.method == "no pace" and math.isnan(u.annual) and u.cap_binds is None
 
 
 # --- config ------------------------------------------------------------
@@ -128,14 +134,17 @@ def test_revenue_neutral_after_caps():
 
 # --- threshold and cost index -------------------------------------------
 
-def test_threshold_is_cap_rate_plus_spread_unless_set():
+def test_threshold_is_cap_rate_plus_spread_and_not_a_slider():
     import copy
     from lvtbuild.run import assumptions_for
     c = parse_config(VALID)  # cap rate 0.06
     assert assumptions_for(c).roc_threshold == pytest.approx(0.07)
     d = copy.deepcopy(VALID)
+    d["sliders"] = {"responsiveness": 1.5}
+    assert assumptions_for(parse_config(d)).responsiveness == 1.5
     d["sliders"] = {"roc_threshold": 0.055}
-    assert assumptions_for(parse_config(d)).roc_threshold == 0.055
+    with pytest.raises(ValueError, match="unknown sliders"):
+        parse_config(d)
 
 
 def test_cost_index_walkup_vs_elevator():
@@ -151,3 +160,6 @@ def test_cost_index_walkup_vs_elevator():
     assert hard_cost(200, "concrete", c, a) == pytest.approx(220)
     # without an index, the labor share scales with wages (index 1.0 here)
     assert hard_cost(200, "concrete", parse_config(VALID), a) == pytest.approx(200)
+
+
+

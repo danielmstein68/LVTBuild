@@ -1,0 +1,116 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+SF-6,Single-Family 6,17307,True,in rules: no
+SF-4,Single-Family 4,10521,True,in rules: no
+SF-6-MH,Single-Family 6-MH,8056,True,in rules: no
+SF-2,Single-Family 2,6593,True,in rules: no
+SF-4-MH,Single-Family 4-MH,4954,True,in rules: no
+RMX-T,Residential Mixed-T,4082,True,in rules: no
+SF-6-T,Single-Family 6-T,4057,True,in rules: no
+SF-2-MH,Single-Family 2-MH,4056,True,in rules: no
+SF-4-T,Single-Family 4-T,3991,True,in rules: no
+RM-1.2-T,Residential Multi-Family 1.2 - Transportation Corridor,3736,True,in rules: by-right
+SF-2-T,Single-Family 2-T,3518,True,in rules: no
+RM-2.0,Residential Multi-Family 2.0,3004,True,in rules: by-right
+RMX-MH,Residential Mixed-MH,2858,True,in rules: no
+PD,Planned Development,2808,True,in rules: conditional
+SF-10,Single-Family 10,2781,True,in rules: no
+RMX,Residential Mixed,2671,True,in rules: no
+SF-20,Single-Family 20,2425,True,in rules: no
+MG,Manufacturing General,2419,True,in rules: no
+DD,,2229,False,"Downtown Development: height and FAR come from overlay maps 1411-09/1411-13, not obtained; left out"
+CC-P-T,Commercial Community - Pedestrian - Transportation Corridor,2032,True,in rules: by-right
+RM-1.2-MH,Residential Multi-Family 1.2 - Middle Housing,1546,True,in rules: by-right
+RM-1.2,Residential Multi-Family 1.2,1476,True,in rules: by-right
+PR,Parks and Recreation,1434,True,in rules: no
+MG-T,Manufacturing General-T,1411,True,in rules: no
+RM-2.0-MH,Residential Multi-Family 2.0 - Middle Housing,1226,True,in rules: by-right
+RM-2.0-T,Residential Multi-Family 2.0 - Transportation Corridor,1154,True,in rules: by-right
+RM-0.7-T,Residential Multi-Family 0.7 - Transportation Corridor,1140,True,in rules: by-right
+IR,Institutional-Residential,1075,True,in rules: by-right
+SF-10-MH,Single-Family 10-MH,1001,True,in rules: no
+MG-MH,Manufacturing General-MH,992,True,in rules: no
+CC-M-T,Commercial Community - Mixed - Transportation Corridor,838,True,in rules: by-right
+SF-10-T,Single-Family 10-T,732,True,in rules: no
+T3N,,665,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+SF-20-T,Single-Family 20-T,650,True,in rules: no
+RM-0.7,Residential Multi-Family 0.7,650,True,in rules: by-right
+CC-A-T,Commercial Community - Auto-Oriented - Transportation Corridor,625,True,in rules: by-right
+RF-R,Riverfront Residential/Recreational,603,True,in rules: by-right
+CC-A,Commercial Community - Auto-Oriented,577,True,in rules: by-right
+CG-A,Commercial General - Auto-Oriented,552,True,in rules: no
+CG-A-T,Commercial General - Auto-Oriented-T,502,True,in rules: no
+RM-0.7-MH,Residential Multi-Family 0.7 - Middle Housing,489,True,in rules: by-right
+CN-P-T,Commercial Neighborhood - Pedestrian - Transportation Corridor,488,True,in rules: by-right
+T4N.SF,,483,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+ML-T,Manufacturing Limited-T,450,True,in rules: conditional
+CC-M-B,Commercial Community - Mixed - Neighborhood Business District,408,True,in rules: by-right
+OG-T,Office General-T,377,True,in rules: conditional
+ML,Manufacturing Limited,362,True,in rules: conditional
+SF-20-MH,Single-Family 20-MH,339,True,in rules: no
+OL-T,Office Limited - Transportation Corridor,337,True,in rules: by-right
+ML-MH,Manufacturing Limited-MH,334,True,in rules: conditional
+CC-M,Commercial Community - Mixed,282,True,in rules: by-right
+RF-R-MH,Riverfront Residential/Recreational - Middle Housing,272,True,in rules: by-right
+CN-M-T,Commercial Neighborhood - Mixed - Transportation Corridor,260,True,in rules: by-right
+CN-P-B,Commercial Neighborhood - Pedestrian - Neighborhood Business District,255,True,in rules: by-right
+OL,Office Limited,249,True,in rules: by-right
+CN-M-B,Commercial Neighborhood - Mixed - Neighborhood Business District,228,True,in rules: by-right
+T4N.MF-P,,210,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+CC-A-MH,Commercial Community - Auto-Oriented - Middle Housing,209,True,in rules: by-right
+T5N.SS-O,,205,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+UM,Urban Mix,204,True,in rules: by-right
+UM-T,Urban Mix - Transportation Corridor,194,True,in rules: by-right
+RF-C,Riverfront Commercial,189,True,in rules: no
+CN-P,Commercial Neighborhood - Pedestrian,178,True,in rules: by-right
+OG-MH,Office General-MH,177,True,in rules: conditional
+CC-P-B,Commercial Community - Pedestrian - Neighborhood Business District,176,True,in rules: by-right
+CN-M-MH,Commercial Neighborhood - Mixed - Middle Housing,174,True,in rules: by-right
+CG-A-MH,Commercial General - Auto-Oriented-MH,166,True,in rules: no
+CC-P,Commercial Community - Pedestrian,132,True,in rules: by-right
+OG,Office General,129,True,in rules: conditional
+CC-A-B,Commercial Community - Auto-Oriented - Neighborhood Business District,128,True,in rules: by-right
+T3E-P,,127,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+CN-M,Commercial Neighborhood - Mixed,125,True,in rules: by-right
+CN-P-MH,Commercial Neighborhood - Pedestrian - Middle Housing,124,True,in rules: by-right
+OL-MH,Office Limited - Middle Housing,104,True,in rules: by-right
+T5MS-P,,104,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+RF-M,Riverfront Manufacturing,102,True,in rules: no
+T3N-P,,79,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T4N.MF-O,,74,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+MA,Manufacturing Agricultural,69,True,in rules: no
+ME,Manufacturing Exclusive,66,True,in rules: no
+T4N.SF-O,,52,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T5MS-O-P,,51,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+UM-MH,Urban Mix - Middle Housing,49,True,in rules: by-right
+CC-P-MH,Commercial Community - Pedestrian - Middle Housing,48,True,in rules: by-right
+T4N.MF-O-P,,46,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T4N.SF-P,,44,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T4N.MF,,44,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T5MS-O,,40,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+RF-C-MH,Riverfront Commercial-MH,40,True,in rules: no
+T5N.SS-O-P,,39,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+CC-M-MH,Commercial Community - Mixed - Middle Housing,33,True,in rules: by-right
+T5MS,,33,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+OL-B,Office Limited - Neighborhood Business District,33,True,in rules: by-right
+T5F,,30,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+UM-B,Urban Mix - Neighborhood Business District,29,True,in rules: by-right
+T5N.LS-P,,28,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T5N.LS-O,,27,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T4N.SF-O-P,,26,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T5N.LS,,22,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+T5F-P,,19,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+RMX-B,Residential Mixed-B,19,True,in rules: no
+ML-B,Manufacturing Limited-B,14,True,in rules: conditional
+SF-4-B,Single-Family 4 - Neighborhood Business District,9,True,in rules: by-right
+T5N.SS-P,,8,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+MG-B,Manufacturing General-B,8,True,in rules: no
+SF-2-B,Single-Family 2 - Neighborhood Business District,7,True,in rules: by-right
+RM-0.7-B,Residential Multi-Family 0.7 - Neighborhood Business District,7,True,in rules: by-right
+RF-M-T,Riverfront Manufacturing-T,6,True,in rules: no
+SF-6-B,Single-Family 6 - Neighborhood Business District,6,True,in rules: by-right
+RM-1.2-B,Residential Multi-Family 1.2 - Neighborhood Business District,5,True,in rules: by-right
+T5N.LS-O-P,,4,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"
+RF-M-MH,Riverfront Manufacturing-MH,3,True,in rules: no
+ME-T,Manufacturing Exclusive-T,3,True,in rules: no
+RM-2.0-B,Residential Multi-Family 2.0 - Neighborhood Business District,3,True,in rules: by-right
+T3E,,1,False,"Form-based code district (Chapter 1703, not in the Zoneomics copy used); left out"

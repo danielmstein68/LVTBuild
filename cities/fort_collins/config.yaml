@@ -1,0 +1,90 @@
+city: fort_collins
+name: Fort Collins, CO
+lvtshift_city: fort_collins
+year: 2026
+taxes:
+  current_millage:
+    value: 6.44
+    source: >-
+      UNREVIEWED: Larimer County Assessor public exports (assessor-public-account.csv and
+      assessor-public-value-detail.csv, tax year 2026, run 2026-08-24), tax area 1100 (City of
+      Fort Collins / Poudre R-1, where 192 of 234 in-city 9+ unit apartment parcels sit).
+      Local levies 38.638 mills on the local-government assessed value (6.80% of actual value
+      for multifamily) plus school 54.090 mills on the school assessed value (7.05%):
+      0.068 x 38.638 + 0.0705 x 54.090 = 6.44 per $1,000 of actual (market) value. This is the
+      median effective rate on all in-city 9+ unit apartment parcels and on those built
+      2016-2025 (value-weighted mean 6.72 all / 7.06 new, higher where metro districts levy).
+      Includes every levy on the bill (TOTALMILLLEVY 92.728). No per-parcel cap in Colorado.
+      Mill levies in the file are as published for tax year 2026 and may change at
+      December certification.
+  reform_ratio:
+    value: 2
+    source: >-
+      UNREVIEWED: LVTShift cities/fort_collins/model.ipynb exports model_type 'split_rate:2.0'
+      (Split-rate 2:1 scenario).
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: Colorado and Fort Collins have no routine property tax abatement for new
+      market-rate apartments. Measured check: in-city 9+ unit apartment parcels built 2016-2025
+      pay a median effective rate of 6.44 per $1,000 of actual value (the full tax area 1100
+      rate; see current_millage), so no abatement shows in the bills.
+  new_building_class: residential
+  class_millage:
+    nonresidential_25:
+      value: 23.182
+      source: >-
+        UNREVIEWED: parcels whose largest-value classification in the Larimer County value-detail
+        export (tax year 2026) is Commercial (C) or Agricultural (A). Measured assessed/actual in
+        Fort Collins = 0.2500 on both local and school values (Colorado 2026 nonresidential rate
+        25%). Rate = 0.25 x tax area 1100 total levy 92.728 mills (38.638 local + 54.090 school)
+        = 23.182 per $1,000 of actual value.
+    nonresidential_26:
+      value: 24.109
+      source: >-
+        UNREVIEWED: parcels whose largest-value classification is Industrial (I) or Vacant land (V).
+        Measured assessed/actual in Fort Collins = 0.2600 on local and school values. Rate =
+        0.26 x 92.728 mills = 24.109 per $1,000 of actual value (tax area 1100 levies).
+market:
+  rent_per_unit_month:
+    value: 2107
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (City_zori_uc_sfrcondomfr_sm_month.csv, downloaded
+      2026-11-24), Fort Collins, CO, October 2026 (latest month): $1,915.17, x 1.10
+      new-construction premium (Census SOMA Q4 2025 new-apartment median / US ZORI all homes
+      Q4 2025; data/defaults/fix_round_research.md section 4) = $2,107. Round 1 used ACS B25111
+      built-2020+ median gross rent $1,713.
+  wage_index:
+    value: 0.9644
+    source: >-
+      UNREVIEWED: not used when cost_index is set (kept because the schema requires it). BLS OEWS May 2025 annual mean wage, SOC 47-0000. Fort Collins-Loveland MSA
+      $63,030 (series OEUM002266000000047000004) / U.S. $65,360 (OEUN000000000000047000004),
+      BLS public API v1, retrieved 2026-11-23.
+  cap_rate:
+    value: 0.050
+    source: >-
+      UNREVIEWED: rule 1 (Northmarq), state fallback. Northmarq publishes no Fort Collins or
+      Northern Colorado report; its only Colorado report is Denver. The latest Denver reports
+      (Q1, Q2, Q3 2026) state no cap rate. The most recent one that does, Northmarq Market
+      Insights Q4 2025 Denver Multifamily (NMMarketInsights-Q42025-Denver.pdf, Investment Trends section): "The average
+      cap rate tightened by 20 basis points year-over-year, finishing 2025 at approximately 5.0%".
+      No Class A figure and no range are stated, so the single stated figure is used. Round 1
+      used Matthews Denver Q3 2026 all-class 5.38%.
+  cost_index:
+    value: 0.961
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Fort Collins locality p.77, walkup 2-BR HCC
+      $153,267 / median of 388 localities = 0.961 (data/defaults/hud_cost_index.csv).
+  cost_index_elevator:
+    value: 0.973
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Fort Collins locality p.77, elevator 2-BR HCC
+      $183,440 / median = 0.973 (data/defaults/hud_cost_index.csv).
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: no prevailing wage requirement on private market-rate housing in Colorado."
+housing_units:
+  value: 77858
+  source: >-
+    UNREVIEWED: ACS 2024 1-year, B25001 total housing units, Fort Collins city (place 0827425):
+    77,858 (MOE +/-2,106). ACS 2024 5-year: 74,558.

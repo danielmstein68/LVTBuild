@@ -34,21 +34,23 @@ def S(v):
     return {"value": v, "source": "hand-built test"}
 
 
-CONFIG = parse_config({
+RAW_CONFIG = {
     "city": "testville", "name": "Testville", "lvtshift_city": "testville", "year": 2026,
     "taxes": {"current_millage": S(20), "reform_ratio": S(4),
               "land_millage": S(60), "improvement_millage": S(10),
               "assessed_to_cost": S(1.0)},
     "market": {"rent_per_unit_month": S(2_800), "wage_index": S(1.0), "cap_rate": S(0.06)},
     "housing_units": S(1_000),
-    "sliders": {"theta": 0.5, "roc_threshold": 0.06},
-})
+    "sliders": {"theta": 0.5},
+}
+CONFIG = parse_config(RAW_CONFIG)
 
 COSTS = {"wood walk-up": 200, "wood frame": 200, "wood over concrete podium": 300, "concrete": 400}
 
 # The worked numbers above use 35% operating costs and no other income; pin them
 # so the arithmetic stays checkable as the shipped defaults change.
-BASE = Assumptions(opex_share=0.35, other_income_share=0.0)
+BASE = Assumptions(opex_share=0.35, other_income_share=0.0, roc_spread=0.0,
+                   conversion_slope=0.31)  # threshold = cap rate 6% + 0 spread
 
 
 def parcels():
@@ -90,12 +92,57 @@ def test_hand_checked_returns(result):
     assert not a["newly_feasible_low_cost"] and not a["newly_feasible_high_cost"]
 
 
-def test_units_per_year(result):
+def test_no_recent_building_means_no_headline(result):
+    import math
     assert result.stock == {"low": 0.0, "base": 30.0, "high": 0.0}
     base = result.units_per_year["base"]
-    # rates 60:10 = 6:1 -> 5 x 5 / 3 = 8.33 pp; cap = 0.0833 x 1,000 / 10 = 8.33
-    assert base.annual == pytest.approx(3.0)
-    assert base.cap == pytest.approx(25 / 3) and not base.cap_binds
+    assert base.method == "no pace" and math.isnan(base.annual)
+    # rates 60:10 = 6:1 -> 5 x 5 / 3 = 8.33 pp; cap = 0.0833 x 1,000 / 10 = 8.33 (not yet applied)
+    assert result.calibration.conversion_level is None
+
+
+def test_units_per_year_from_the_conversion_curve():
+    """With G (40 units, 2020) on record: 40 / 10 years = 4 units built a year.
+    A is the only candidate: 30 units both ways; margins (points over 6%):
+      today  454,440 / 8,400,000 = 5.41% -> -0.59
+      reform 523,440 / 8,300,000 = 6.3065% -> +0.30651
+    Level: 30 x exp(level - 0.31 x 0.59) = 4, so today's rate adds up to the pace.
+    Reform: 30 x exp(level + 0.31 x 0.30651) = 4 x exp(0.31 x 0.89651) = 4 x 1.32037 = 5.2815
+    Extra 1.2815 a year; cap 8.33 does not bind."""
+    import math
+    r = run_city(with_recent_project(), RULES, CONFIG, COSTS, base=BASE)
+    cal = r.calibration
+    assert cal.built_per_year == pytest.approx(4)
+    assert cal.conversion_slope == pytest.approx(0.31) and cal.conversion_weight_own == 0
+    # A is vacant with 30 model units: site offset = vacant term + size term x ln 30,
+    # which the level absorbs (one candidate, so the headline doesn't depend on it).
+    offset = BASE.conversion_vacant + BASE.conversion_log_size * math.log(30)
+    assert cal.conversion_level == pytest.approx(math.log(4 / 30) + 0.31 * 0.59 - offset)
+    base = r.units_per_year["base"]
+    assert base.uncapped == pytest.approx(4 * (math.exp(0.31 * (0.59 + 0.306506)) - 1), rel=1e-4)
+    assert base.annual == pytest.approx(1.2815, abs=1e-3) and not base.cap_binds
+    a = r.parcels.set_index("parcel_id").loc["A"]
+    assert a["units_per_year_today"] == pytest.approx(4)
+    assert a["extra_units_per_year"] == pytest.approx(base.uncapped)
+
+
+def test_responsiveness_slider_scales_the_slope():
+    import math
+    raw = {**RAW_CONFIG, "sliders": {"theta": 0.5, "responsiveness": 2.0}}
+    r = run_city(with_recent_project(), RULES, parse_config(raw), COSTS, base=BASE)
+    assert r.calibration.conversion_slope == pytest.approx(0.62)
+    assert r.units_per_year["base"].uncapped == pytest.approx(
+        4 * (math.exp(0.62 * (0.59 + 0.306506)) - 1), rel=1e-4)
+
+
+def test_city_own_slope_is_blended():
+    # own 0.7 (se 0.15), shared 0.31, between-city sd 0.15: weight 0.0225 / 0.045 = 0.5
+    import dataclasses
+    raw = {**RAW_CONFIG, "conversion_slope": S(0.7), "conversion_slope_se": S(0.15)}
+    base = dataclasses.replace(BASE, conversion_slope_between_city_sd=0.15)
+    r = run_city(with_recent_project(), RULES, parse_config(raw), COSTS, base=base)
+    assert r.calibration.conversion_weight_own == pytest.approx(0.5)
+    assert r.calibration.conversion_slope == pytest.approx(0.505)
 
 
 def test_land_release(result):
@@ -119,7 +166,11 @@ def test_outputs_written(result, tmp_path):
                  "units_by_category.png", "units_by_zone.png"):
         assert (tmp_path / name).exists()
     summary = (tmp_path / "summary.md").read_text(encoding="utf-8")
-    assert "about 3 extra units per year" in summary
+    assert "Headline not computed" in summary  # no recent building in this city
+    r = run_city(with_recent_project(), RULES, CONFIG, COSTS, base=BASE)
+    write_outputs(r, CONFIG, tmp_path)
+    summary = (tmp_path / "summary.md").read_text(encoding="utf-8")
+    assert "about 1 extra units per year" in summary
     assert "Evidence ceiling: 8 units/year (does not bind)" in summary
 
 
@@ -133,3 +184,71 @@ def test_best_option_maximizes_value_among_feasible():
     assert best_option([small, big], "baseline", 0.06)[0] == "big"
     # nothing clears 8%: report the best return
     assert best_option([small, big], "baseline", 0.08)[0] == "small"
+
+
+def test_net_units():
+    from lvtbuild.run import _net
+    assert _net(30, 5) == 25
+    assert _net(30, pd.NA) == 30
+    assert _net(3, 5) == 0
+
+
+# --- Rent level calibrated from recent building ------------------------------
+# G is a 40-unit project built in 2020 on a lot like A. Re-run as a vacant lot it
+# fits the same options as A (the 40-unit size cap doesn't bind). Today, per option:
+#   mid-rise 30 units: NOI 222.3 x rent = 0.06 x 8,400,000 + 168,000 -> rent 3,022.94
+#   walk-up 18 units:  NOI 133.38 x rent = 0.06 x 5,160,000 + 103,200 -> rent 3,094.92
+#   low-rise 12 units: NOI 88.92 x rent = 0.06 x 3,540,000 + 70,800  -> rent 3,184.88
+# The cheapest is the mid-rise: factor 3,022.94 / 2,800 = 1.07962, rounded up to 1.080.
+
+def with_recent_project():
+    df = parcels()
+    g = pd.DataFrame([{"parcel_id": "G", "land_value": 300_000, "improvement_value": 4_000_000,
+                       "zone_code": "MF", "is_exempt": False, "lot_area_sqft": 10_000.0,
+                       "year_built": 2020, "existing_units": 40, "is_condo": False}])
+    df = pd.concat([df, g], ignore_index=True)
+    df["is_exempt"] = df["is_exempt"].astype("boolean")
+    df["zone_code"] = df["zone_code"].astype("string")
+    return df
+
+
+def test_rent_level_calibrated_so_recent_project_just_pencils():
+    import dataclasses
+    base = dataclasses.replace(BASE, rent_calibration_min_projects=1)
+    r = run_city(with_recent_project(), RULES, CONFIG, COSTS, base=base)
+    cal = r.calibration
+    assert (cal.rent_factor, cal.rent_source, cal.rent_projects) == (1.080, "measured", 1)
+    a = r.parcels.set_index("parcel_id").loc["A"]
+    assert a["rent_per_unit_month"] == pytest.approx(3_024)
+    # (222.3 x 3,024 - 168,000) / 8,400,000 = 6.003%: A now pencils today
+    assert a["roc_baseline"] == pytest.approx(0.060028, abs=1e-6)
+    assert a["feasible_baseline"] and not a["newly_feasible"]
+
+
+def test_rent_level_needs_enough_projects_or_config():
+    r = run_city(with_recent_project(), RULES, CONFIG, COSTS, base=BASE)  # 1 < 5 projects
+    assert (r.calibration.rent_factor, r.calibration.rent_source) == (1.0, "none")
+    raw = {**RAW_CONFIG, "market": {**RAW_CONFIG["market"], "rent_factor": S(1.2)}}
+    r = run_city(with_recent_project(), RULES, parse_config(raw), COSTS, base=BASE)
+    assert (r.calibration.rent_factor, r.calibration.rent_source) == (1.2, "config")
+    assert r.parcels.set_index("parcel_id").loc["A", "rent_per_unit_month"] == pytest.approx(3_360)
+
+
+def test_slope_uncertainty_cases():
+    """Shared slope 0.31 +/- 0.20 (no city estimate): slopes 0.11 and 0.51 at base costs,
+    level re-set each time so today's rate is still 4 a year:
+      extra = 4 x (exp(s x 0.896506) - 1) -> 0.4067 and 2.3236."""
+    import dataclasses
+    import math
+    from lvtbuild.conversion import blended_se
+    no_spread = dataclasses.replace(BASE, conversion_slope_se=0.20, conversion_slope_between_city_sd=0.0)
+    r = run_city(with_recent_project(), RULES, CONFIG, COSTS, base=no_spread)
+    assert r.calibration.conversion_slope_se == pytest.approx(0.20)
+    u = r.units_per_year
+    for case, s in (("slope_low", 0.11), ("slope_high", 0.51)):
+        assert u[case].uncapped == pytest.approx(4 * (math.exp(s * 0.896506) - 1), rel=1e-4)
+    assert u["slope_low"].annual < u["base"].annual < u["slope_high"].annual
+    # No own estimate: sqrt(tau^2 + se^2) = sqrt(0.36^2 + 0.21^2)
+    assert blended_se(0.21, 0.0, 0.36) == pytest.approx(math.sqrt(0.1296 + 0.0441))
+    # w = 0.5, tau 0.15, shared se 0.20: sqrt(0.5 x 0.0225 + 0.25 x 0.04)
+    assert blended_se(0.20, 0.5, 0.15) == pytest.approx(math.sqrt(0.01125 + 0.01))

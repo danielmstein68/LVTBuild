@@ -1,0 +1,16 @@
+{
+  "roc_A_model": {
+    "median": 0.012300038022485174,
+    "share_ge_threshold": 0.0
+  },
+  "roc_B_density_gross": {
+    "median": 0.032254366629408684,
+    "share_ge_threshold": 0.0
+  },
+  "roc_C_B_no_parking": {
+    "median": 0.03652340447858314,
+    "share_ge_threshold": 0.012195121951219513
+  },
+  "median_land_per_unit": 30625.42491878933,
+  "median_gross_ratio_fix": 0.46490087377487266
+}

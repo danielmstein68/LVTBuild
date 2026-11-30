@@ -15,13 +15,13 @@ The tax shift raises construction through two channels, reported separately beca
 - **Property tax in NOI:** the building is taxed at the lower improvement rate, the land at the higher land rate. Caps on the bill (such as Indiana's 2% circuit breaker) and levies outside them are applied in both runs.
 - **Acquisition cost:** the developer pays land plus any existing building, and the price changes by θ times the present value of the change in the parcel's tax: `land + building − θ × Δtax / r`.
 
-Projects that cross the feasibility threshold (6% return on cost by default) are newly feasible. Rents stay at today's market level in both runs, and vary by neighborhood: the city's new-build rent is scaled by each block group's ACS median rent. Zoning parking minimums are priced as structured parking.
+Each parcel's margin is its best project's return on cost minus the threshold (the local cap rate plus 1 point). Rents stay at today's market level in both runs, and vary by neighborhood: the city's new-build rent is scaled by each ZIP code's Zillow rent index (ZORI) relative to the city average. The citywide level is then calibrated so that half of the city's recent market-rate projects, re-run as vacant lots, pencil today: they were built, so they penciled. That factor soaks up errors in rent, cost and cap rate together, and the summary prints it next to Zillow's rent. Zoning parking minimums are priced as structured parking.
 
 **Land release channel.** A higher land tax raises the cost of holding vacant or underused land. v1 reports who is squeezed and by how much, with no unit estimate, because there is no empirical anchor for how fast squeezed owners act.
 
-**Headline: units per year.** Newly feasible units are a stock. The model spreads them over a 10-year build-out and caps the result at the effect observed in split-rate cities (Banzhaf & Lavery: about 5 points of extra housing growth per decade at a 4:1 ratio, scaled by ratio), with a range from hard costs ±15%.
+**Headline: units per year.** Feasibility is a gradient, not a line: parcels that pencil by more get built more often. Each candidate gets a yearly chance of being built that rises with its margin (the conversion curve), and is higher for vacant lots and for lots that hold bigger projects. Those site terms matter: without them, the curve mistakes the effect of vacancy and size for the effect of margin. The reform moves only the margin. The curve's level is set so today's chances add up to the city's actual pace of market-rate building over the last decade. Its slope is shared across cities, estimated from backtests over time (run the model on an older assessment roll, see what got built since), and blended with a city's own estimate where one exists. The headline is how much the reform raises those chances, times the units, net of homes replaced; no model project is larger than the city's largest recent project. It is capped at the effect observed in split-rate cities (Banzhaf & Lavery: about 5 points of extra housing growth per decade at a 4:1 ratio, scaled by ratio), with a range from hard costs ±15%. Cities with no record of recent building get no headline.
 
-**Three sliders, maximum:** capitalization share θ, the feasibility threshold, and the land release scenario. Everything else is a fixed assumption with a source (`lvtbuild/assumptions.py`).
+**Three sliders, maximum:** capitalization share θ, responsiveness (how sharply building responds to margin), and the land release scenario. Everything else is a fixed assumption with a source (`lvtbuild/assumptions.py`).
 
 ---
 
@@ -30,7 +30,7 @@ Projects that cross the feasibility threshold (6% return on cost by default) are
 | Command | What it does | Status |
 |---|---|---|
 | `/lvt-zoning <city>` | Builds the city's zoning setup: map joined to parcels plus a sourced rules table, approved by you. | Ready |
-| `/lvt-build <city>` | Full pipeline from a city's parcels to units per year, with a summary and charts. Builds zoning first if needed. | Built; not yet run on a real city |
+| `/lvt-build <city>` | Full pipeline from a city's parcels to units per year, with a summary and charts. Builds zoning first if needed. | Built; backtested in 10 cities, still being calibrated |
 
 ---
 
@@ -62,9 +62,12 @@ lvtbuild/
   prototypes.py    Walk-up, mid-rise, podium, high-rise; fitting them to a zoning envelope
   proforma.py      Hard cost, acquisition, NOI, return on cost; baseline vs reform
   taxes.py         Current and split-rate tax, caps, levies outside caps
-  flow.py          Newly feasible stock to units per year, with the evidence cap
+  conversion.py    Conversion curve: chance of building by margin; slope fit and blend
+  flow.py          The evidence cap on units per year
+  timetest.py      Backtest over time: model on an older roll vs what got built since
+  history.py       The city's recent building: projects, pace, largest project
   land_release.py  Land release facts (descriptive)
-  rents.py         Rent by neighborhood from ACS block-group rents
+  rents.py         Rent by neighborhood from Zillow ZIP-code rents (ACS block groups as fallback)
   inputs.py        National base hard costs
   report.py        results.csv, summary.md, charts
   lvtshift.py      Read-only bridge to an LVTShift checkout

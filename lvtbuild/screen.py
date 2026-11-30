@@ -9,6 +9,7 @@ prices each and keeps the most profitable.
 import pandas as pd
 
 from .assumptions import DEFAULT, Assumptions
+from .parcels import NOT_HOUSING
 from .prototypes import fit_options
 
 REASONS = (
@@ -16,6 +17,8 @@ REASONS = (
     "zone_not_in_rules",        # zone code has no rules row
     "no_by_right_multifamily",  # zone doesn't allow multifamily by right
     "exempt",
+    "subsidized",               # flagged is_subsidized (tax credit, public housing)
+    "not_housing",              # hotels, nursing homes and similar (property_category)
     "condo",
     "recent_construction",
     "no_lot_area",
@@ -26,7 +29,7 @@ REASONS = (
 
 
 def screen(parcels: pd.DataFrame, rules: pd.DataFrame, year: int,
-           a: Assumptions = DEFAULT) -> pd.DataFrame:
+           a: Assumptions = DEFAULT, max_project_units=None) -> pd.DataFrame:
     """Adds `exclude_reason` (NA for candidates), `candidate`, `fits` (list of
     `prototypes.Fit`), `capacity_units` (most units any option holds) and the
     zone's `parking_per_unit` (blank in the rules = no minimum = 0)."""
@@ -35,7 +38,7 @@ def screen(parcels: pd.DataFrame, rules: pd.DataFrame, year: int,
     reasons, fits, capacity, parking = [], [], [], []
 
     for _, p in out.iterrows():
-        reason, options, ppu = _check(p, rules_by_zone, year, a)
+        reason, options, ppu = _check(p, rules_by_zone, year, a, max_project_units)
         reasons.append(reason)
         fits.append(options if reason is pd.NA else [])
         capacity.append(max((f.units for f in options), default=pd.NA) if options else pd.NA)
@@ -55,7 +58,7 @@ def _parking(rules) -> float:
     return 0.0 if pd.isna(v) else float(v)
 
 
-def _check(p, rules_by_zone, year, a):
+def _check(p, rules_by_zone, year, a, max_project_units=None):
     zone = p["zone_code"]
     if pd.isna(zone):
         return "no_zone", [], pd.NA
@@ -66,6 +69,11 @@ def _check(p, rules_by_zone, year, a):
         return "no_by_right_multifamily", [], pd.NA
     if _is_true(p.get("is_exempt")):
         return "exempt", [], pd.NA
+    if _is_true(p.get("is_subsidized")):
+        return "subsidized", [], pd.NA
+    cat = p.get("property_category")
+    if isinstance(cat, str) and any(w in cat.lower() for w in NOT_HOUSING):
+        return "not_housing", [], pd.NA
     if _is_true(p.get("is_condo")):
         return "condo", [], pd.NA
     yb = p.get("year_built")
@@ -79,7 +87,8 @@ def _check(p, rules_by_zone, year, a):
     ppu = _parking(rules)
     options = fit_options(rules, float(lot), parking_per_unit=ppu,
                           surface_sqft_per_space=a.surface_parking_sqft_per_space,
-                          efficiency=a.efficiency, unit_size_sqft=a.unit_size_sqft)
+                          efficiency=a.efficiency, unit_size_sqft=a.unit_size_sqft,
+                          max_units=max_project_units)
     if not options:
         return "no_fit", [], ppu
     capacity = max(f.units for f in options)

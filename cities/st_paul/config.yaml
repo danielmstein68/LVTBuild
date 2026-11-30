@@ -1,0 +1,132 @@
+city: st_paul
+name: Saint Paul, MN
+lvtshift_city: st_paul
+year: 2026
+
+taxes:
+  # Per $1,000 of market value on a new market-rate apartment building (Minnesota class 4a).
+  #   class 4a rate: 1.25% of market value = net tax capacity
+  #   St. Paul (C) total local tax rate, payable 2026: 145.464938% of tax capacity
+  #     (city 54.00 + county 46.26 + ISD 625 32.10 + misc 13.11, incl. Met Council,
+  #      mosquito control, regional rail, county HRA, St. Paul HRA and Port Authority, CRWD)
+  #   ISD 625 market (referendum) rate: 0.279092% of referendum market value
+  #   0.0125 x 1.45464938 + 0.00279092 = 0.020974  ->  20.97 per $1,000
+  # Class 4a pays no state general tax and is outside fiscal disparities; Minnesota has
+  # no cap on the bill for rental property.
+  current_millage:
+    value: 20.97
+    source: >-
+      UNREVIEWED: Ramsey County 'Payable 2026 Final Tax Rates' (03/02/2026,
+      https://assets.ramseycountymn.gov/files/2026-03/Pay%202026%20Final%20Tax%20Rates.pdf),
+      St. Paul 625 (C) code 151: total local tax rate 145.464938% of tax capacity and ISD 625
+      market rate 0.279092%; times the Minnesota class 4a apartment class rate 1.25% (Minn. Stat.
+      273.13 subd. 25). 1.25% x 1.45465 + 0.279% = 2.097% of market value. Cross-check: the
+      median TotalTax1 / EMVTotal1 for 5,891 taxable class 'apartment' parcels (2+ unit
+      rental, non-homestead, no 4d units) in the Ramsey County parcel layer (pay 2026) is
+      20.97 per $1,000 (IQR 20.97-20.98). Watershed variants
+      (codes 152-156) run 142.68-145.21%, i.e. 20.6-20.9 per $1,000. Excludes special
+      assessments. Class 4d(1) affordable buildings are a separate class (low_income_rental); TIF is not modeled.
+  new_building_class: apartment
+  abatement_share:
+    value: 0
+    source: >-
+      UNREVIEWED: St. Paul has no routine property tax abatement for market-rate apartments (no
+      MFTE/CRA-type program); public help comes through TIF (which redirects the tax but does not
+      reduce the owner's bill) and class 4d(1) affordable rates. Measured: non-TIF, non-4d
+      apartment parcels pay a median 20.97 per $1,000 of pay-2026 market value, the full class 4a
+      rate (Ramsey County parcel layer, TotalTax1 / EMVTotal1). Buildings with 4d units or in a TIF
+      district are flagged is_subsidized and left out of the backtest.
+  class_millage:
+    residential_homestead:
+      value: 16.31
+      source: >-
+        UNREVIEWED: median pay-2026 TotalTax1 / EMVTotal1 x 1000 for 56,291 taxable homestead
+        (HomesteadYN Y or P) residential parcels in the Ramsey County parcel layer (IQR
+        15.81-16.93). Class 1a: 1.00% to $500k, 1.25% above, less the homestead market value
+        exclusion (Minn. Stat. 273.13 subd. 22). Measured in cities/st_paul/stp_classes.py.
+    residential_single:
+      value: 17.34
+      source: >-
+        UNREVIEWED: median pay-2026 bill / market value for 12,929 non-homestead single-unit
+        homes, condos, townhomes and condo garages (IQR 17.31-17.34). Class 4bb: 1.00% (Minn.
+        Stat. 273.13 subd. 25(e)); 1.00% x 145.465% local rate + 0.279% referendum = 17.33.
+    commercial:
+      value: 34.55
+      source: >-
+        UNREVIEWED: median pay-2026 bill / market value for 3,365 taxable commercial, industrial,
+        commercial/industrial vacant land and other non-residential parcels (IQR 31.07-36.31).
+        Class 3a: 1.50% on the first $150k, 2.00% above, plus the state general levy and fiscal
+        disparities (Minn. Stat. 273.13 subd. 24; 275.025).
+    mixed_use:
+      value: 24.52
+      source: >-
+        UNREVIEWED: median pay-2026 bill / market value for 511 'MIXED RESID/COMMERCIAL' parcels
+        (IQR 21.74-27.10); market value split between class 4a and 3a.
+    low_income_rental:
+      value: 4.37
+      source: >-
+        UNREVIEWED: median pay-2026 bill / market value for 667 rental parcels whose class rate
+        (TaxCapacity / EMVTotal) is below 1.2%, i.e. with class 4d(1) affordable units at 0.25%
+        (Minn. Stat. 273.13 subd. 25(d)); IQR 4.33-12.65 (buildings that are partly 4d).
+    cooperative:
+      value: 17.33
+      source: >-
+        UNREVIEWED: median pay-2026 bill / market value for 54 non-homestead RESIDENTIAL CO-OP
+        parcels (IQR 12.64-17.34). Homestead co-op parcels are in residential_homestead.
+  reform_ratio:
+    value: 4
+    source: >-
+      UNREVIEWED: LVTShift cities/st_paul/model.ipynb, tc_land_improvement_ratio = 4 (full-bill
+      split of tax capacity under HF 1342). LVTBuild applies the ratio to market value within
+      each tax class (class_millage), keeping today's differences between classes, with one
+      revenue-neutral factor across all taxable parcels.
+
+market:
+  rent_per_unit_month:
+    value: 1669
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (smoothed), Saint Paul MN city series, October 2026 =
+      $1,517.52 (files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv,
+      downloaded 2026-11-24) x 1.10 new-construction premium (Census SOMA Q4 2025 median asking
+      rent of new apartments / US ZORI all homes; data/defaults/fix_round_research.md) = $1,669.
+      Round 1 used ACS B25111 built-2020+ median gross rent ($1,626), which includes subsidized units.
+  wage_index:
+    value: 1.2037
+    source: >-
+      UNREVIEWED: fallback only (cost_index is set, so wage scaling is not used). BLS
+      'Occupational Employment and Wages in Minneapolis-St. Paul-Bloomington - May 2025', Table A,
+      construction and extraction mean hourly wage: metro $37.82 / U.S. $31.42 = 1.2037
+      (https://www.bls.gov/regions/midwest/news-release/2026/occupationalemploymentandwages_minneapolis_20260729.htm).
+  cost_index:
+    value: 1.160
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, walk-up 2-BR
+      housing cost cap $184,987 / median of 388 localities = 1.160
+      (data/defaults/hud_cost_index.csv, HUD TDC file page 53).
+  cost_index_elevator:
+    value: 1.161
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, elevator 2-BR
+      housing cost cap $218,893 / median of 388 localities = 1.161
+      (data/defaults/hud_cost_index.csv, page 53).
+  union_factor:
+    value: 1.0
+    source: >-
+      UNREVIEWED: no prevailing wage on private market-rate housing assumed. St. Paul applies
+      prevailing wage to projects with city financial assistance, which the model does not price.
+  cap_rate:
+    value: 0.0475
+    source: >-
+      UNREVIEWED: rule 1 (Northmarq, Class A figure; stated as a range, so its low end).
+      Northmarq Market Insights Q2 2026, Minneapolis-St. Paul multifamily (latest; no Q3 2026
+      report found on 2026-11-24), p.4: 'The average cap rate in 2026 is 5.3%, with Class A
+      assets trading in the high-4% to mid-5% range' (p.1: 'Class A acquisitions in the high-4%
+      to mid-5% range'). Low end 'high-4%' read as 4.75%
+      (https://www.northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Minneapolis.pdf).
+      Round 1 used the 5.3% all-class average.
+
+housing_units:
+  value: 133051
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, St. Paul city, MN
+    (place 2758000): 133,051 (MOE +/-991), from Census summary file acsdt5y2024-b25001.dat.

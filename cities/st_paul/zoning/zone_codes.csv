@@ -1,0 +1,36 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+H1,Residential,42447,yes,multifamily: by-right
+H2,Residential,21497,yes,multifamily: by-right
+RM2,Medium-Density Multiple-Family Residential,5912,yes,multifamily: by-right
+T2,Traditional Neighborhood,2265,yes,multifamily: by-right
+B4,Central Business,1517,yes,multifamily: by-right
+RM1,Low-Density Multiple-Family Residential,1444,yes,multifamily: by-right
+B5,Central Business Service,1293,yes,multifamily: by-right
+I1,Light Industrial,1164,yes,multifamily: by-right
+B2,Community Business,949,yes,multifamily: by-right
+T3,Traditional Neighborhood,772,yes,multifamily: by-right
+T3M,T3 with Master Plan,707,yes,multifamily: by-right
+RM3,High-Rise Multiple-Family Residential,661,yes,multifamily: by-right
+CA,Capitol Area Jurisdiction,494,no,"Capitol Area: zoned under CAAPB rules, not the city code; no rules row"
+I2,General Industrial,471,yes,multifamily: conditional
+B3,General Business,254,yes,multifamily: by-right
+RL,One-Family Large Lot Residential,252,yes,multifamily: no
+T4,Traditional Neighborhood,244,yes,multifamily: by-right
+T1,Traditional Neighborhood,230,yes,multifamily: by-right
+B1,Local Business,97,yes,multifamily: by-right
+T1M,T1 with Master Plan,90,yes,multifamily: by-right
+IT,Transitional Industrial,88,yes,multifamily: by-right
+F3,Ford Residential Mixed Mid District,81,yes,multifamily: by-right
+F2,Ford Residential Mixed Low District,75,yes,multifamily: by-right
+BC,Community Business (Converted),70,yes,multifamily: by-right
+F1,Ford River Residential,68,yes,multifamily: by-right
+PD,Planned Development,66,no,Planned development: site-specific; no rules row
+OS,Office-Service,60,yes,multifamily: by-right
+VP,Vehicular Parking,59,yes,multifamily: no
+ITM,IT with Master Plan,36,yes,multifamily: by-right
+T4M,T4 with Master Plan,19,yes,multifamily: by-right
+F5,Ford Business Mixed District,15,yes,multifamily: by-right
+F6,Ford Gateway District,13,yes,multifamily: by-right
+F4,Ford Residential Mixed High District,6,yes,multifamily: by-right
+I3,Restricted Industrial,3,yes,multifamily: no
+(none),,1,no,parcel point outside every zoning polygon

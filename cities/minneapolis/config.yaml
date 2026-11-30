@@ -1,0 +1,117 @@
+city: minneapolis
+name: Minneapolis, MN
+lvtshift_city: minneapolis
+year: 2026
+
+taxes:
+  current_millage:
+    value: 18.99
+    source: >-
+      UNREVIEWED: 18.99 = median observed full bill (TOT_NET_TAX, all jurisdictions, excl. special
+      assessments) / county market value (MKT_VAL_TOT) for 257 non-exempt APARTMENT parcels built
+      2016-2023 (Hennepin County parcel layer; IQR 18.92-18.99; lower values are 4d affordable
+      class or TIF-era parcels). Matches the statutory build-up: effective rate on a new market-rate apartment (Minnesota class 4a, class rate
+      1.25% of market value, Minn. Stat. 273.13 subd. 25). Full bill = 1.25% x total local NTC
+      rate 138.070% (Minneapolis, school district 001, watershed 0; county 38.988%, city
+      70.682%, schools 22.843%, metro 2.019%, other special districts 3.538%) + school
+      referendum market-value rate 0.14357% = 1.7259% + 0.1436% = 1.8695% of market value =
+      18.69 per $1,000. Source: Hennepin County 2025-2026 (payable 2026) tax rate card, page 1
+      (hennepin.us .../taxing-district-information/2026-tax-rates-card.pdf; marked "Proposed",
+      10/20/2025). Other Minneapolis watershed columns give 18.86-18.95. Apartments do not pay
+      the state general levy or fiscal-disparities area-wide rate (commercial/industrial only).
+      The observed median sits slightly above the proposed-card figure (final rates and watershed
+      columns). Not copied from LVTShift (which models net tax capacity,
+      not a market-value rate).
+  new_building_class: apartment
+  abatement_share:
+    value: 0
+    source: >-
+      UNREVIEWED: Minneapolis has no routine abatement for market-rate apartments (no MFTE/CRA-type
+      program). Measured: recent market-rate APARTMENT parcels pay a median 18.99 per $1,000 of
+      market value, the full class 4a rate (see current_millage). Affordable buildings get the
+      4d class rate instead; they are flagged is_subsidized and left out of the backtest. TIF
+      redirects the tax but does not reduce the owner's bill.
+  class_millage:
+    residential_homestead:
+      value: 14.80
+      source: >-
+        UNREVIEWED: median TOT_NET_TAX / MKT_VAL_TOT x 1000 for 78,986 non-exempt homestead
+        single-unit, condo, townhouse, duplex and triplex parcels (Hennepin County parcel layer,
+        HOMESTEAD = Y from the city assessor; IQR 14.22-15.28). Class 1a: 1.00% to $500k, 1.25%
+        above, less the homestead market value exclusion (Minn. Stat. 273.13 subd. 22).
+    residential_single:
+      value: 15.48
+      source: >-
+        UNREVIEWED: median observed bill / market value for 26,245 non-homestead single-unit homes,
+        condos and townhouses (IQR 15.42-15.48). Class 4bb: 1.00% to $500k (Minn. Stat. 273.13
+        subd. 25(e)); 1.00% x 138.070% local NTC rate + 0.144% referendum rate = 15.2 (2026 rate card).
+    commercial:
+      value: 33.72
+      source: >-
+        UNREVIEWED: median observed bill / market value for 5,364 non-exempt commercial,
+        industrial, commercial/industrial land, railroad and utility parcels (IQR 31.43-34.64).
+        Class 3a: 1.50% on the first $150k, 2.00% above, plus the state general levy and the
+        fiscal disparities area-wide rate (Minn. Stat. 273.13 subd. 24; 275.025).
+    low_income_rental:
+      value: 3.87
+      source: >-
+        UNREVIEWED: median observed bill / market value for 985 LOW INCOME RENTAL parcels (IQR
+        3.86-3.87). Class 4d(1) affordable rental, 0.25% class rate (Minn. Stat. 273.13 subd. 25(d)).
+    cooperative:
+      value: 12.17
+      source: >-
+        UNREVIEWED: median observed bill / market value for 1,558 COOPERATIVE HOUSING parcels (IQR
+        10.81-14.01); co-ops mix homestead and non-homestead class rates.
+  reform_ratio:
+    value: 4
+    source: >-
+      UNREVIEWED: LVTShift cities/minneapolis/model.ipynb, MODEL_TYPE 'split_rate:4.0'
+      (tc_land_improvement_ratio = 4). LVTShift applies the split to net tax capacity
+      components; here it is applied to market value at the effective apartment rate.
+
+market:
+  rent_per_unit_month:
+    value: 1924
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (smoothed), Minneapolis MN city series, October 2026 =
+      $1,748.97 (files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv,
+      downloaded 2026-11-23) x 1.10 new-construction premium (Census SOMA Q4 2025 median asking
+      rent of new apartments $2,034 / US ZORI all homes $1,856; data/defaults/fix_round_research.md)
+      = $1,924. Round 1 used ACS B25111 built-2020+ gross rent ($1,709), which includes subsidized units.
+  wage_index:
+    value: 1.2035
+    source: >-
+      UNREVIEWED: fallback only (cost_index is set, so wage scaling is not used). BLS OEWS May 2025, SOC 47-0000 annual mean wage, Minneapolis-St. Paul-
+      Bloomington MN-WI MSA (33460) $78,660 / U.S. $65,360 = 1.2035. BLS public API v1, series
+      OEUM003346000000047000004 and OEUN000000000000047000004.
+  cost_index:
+    value: 1.177
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, walk-up 2-BR
+      housing cost cap $187,845 / median of 388 localities $159,532 = 1.177
+      (data/defaults/hud_cost_index.csv, HUD TDC file page 53).
+  cost_index_elevator:
+    value: 1.171
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, elevator 2-BR
+      housing cost cap $220,722 / median $188,497 = 1.171 (data/defaults/hud_cost_index.csv, page 53).
+  union_factor:
+    value: 1.0
+    source: >-
+      UNREVIEWED: default; Minneapolis applies prevailing wage to city-financed projects, not to
+      private market-rate housing as a rule.
+  cap_rate:
+    value: 0.0475
+    source: >-
+      UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq, low end of the stated Class A range).
+      Northmarq Market Insights Q2 2026, Minneapolis-St. Paul multifamily, p.4: "The average cap
+      rate in 2026 is 5.3%, with Class A assets trading in the high-4% to mid-5% range" (same
+      range on p.1). No single Class A figure is stated, so the low end of the range is used:
+      "high-4%" read as 4.75%. (northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Minneapolis.pdf;
+      copy in data/code/northmarq_q22026_mpls.pdf). Round 3 used the range midpoint (5.1%).
+
+housing_units:
+  value: 216155
+  source: >-
+    UNREVIEWED: ACS 2024 1-year, table B25001 total housing units, Minneapolis city (place
+    2743000) = 216,155 (MOE +/-5,422). The 2024 5-year estimate is 209,080.

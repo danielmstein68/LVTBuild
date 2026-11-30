@@ -1,15 +1,17 @@
-"""Turn the newly feasible stock into the headline: units per year.
+"""Cap the headline by the split-rate evidence.
 
-    uncapped = newly feasible units / build-out years
+The uncapped extra units per year come from the conversion curve (conversion.py,
+applied in run.run_city). The result is capped by the split-rate evidence:
+
     effect   = effect at 4:1 x (ratio - 1) / (4 - 1)        percentage points per decade
     cap      = effect / 100 x existing housing units / 10
     annual   = min(uncapped, cap)
 
-The cap keeps any city from showing more extra building than split-rate cities
-have seen (Banzhaf & Lavery; see `assumptions.py`). A ratio of 1:1 is no reform,
-so its cap is zero.
+When the city has no record of recent building, the curve's level can't be set and
+the headline is not computed (annual is NaN).
 """
 
+import math
 from dataclasses import dataclass
 from typing import Optional
 
@@ -18,14 +20,17 @@ from .assumptions import DEFAULT, Assumptions
 
 @dataclass(frozen=True)
 class UnitsPerYear:
-    stock: float
+    stock: float                # newly feasible units (descriptive; not the headline)
     uncapped: float
     cap: Optional[float]
     annual: float
+    method: str = "conversion curve"   # conversion curve / no pace
 
     @property
     def cap_binds(self) -> Optional[bool]:
-        return None if self.cap is None else self.uncapped > self.cap
+        if self.cap is None or math.isnan(self.uncapped):
+            return None
+        return self.uncapped > self.cap
 
 
 def effect_pp_per_decade(ratio: float, a: Assumptions = DEFAULT) -> Optional[float]:
@@ -36,11 +41,11 @@ def effect_pp_per_decade(ratio: float, a: Assumptions = DEFAULT) -> Optional[flo
     return a.split_rate_effect_pp_per_decade * scale
 
 
-def units_per_year(stock: float, housing_units: float, ratio: float,
-                   a: Assumptions = DEFAULT) -> UnitsPerYear:
-    if a.build_out_years <= 0:
-        raise ValueError("build_out_years must be positive")
-    uncapped = stock / a.build_out_years
+def units_per_year(uncapped: Optional[float], stock: float, housing_units: float,
+                   ratio: float, a: Assumptions = DEFAULT) -> UnitsPerYear:
+    if uncapped is None:
+        nan = float("nan")
+        return UnitsPerYear(stock, nan, None, nan, "no pace")
     effect = effect_pp_per_decade(ratio, a)
     if effect is None:
         return UnitsPerYear(stock, uncapped, None, uncapped)

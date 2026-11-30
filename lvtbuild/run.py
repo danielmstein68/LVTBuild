@@ -9,10 +9,21 @@ For each candidate parcel every fitting option (prototype x parking) is priced.
 A parcel is feasible under a tax regime if any option clears the threshold; the
 developer then builds the feasible option creating the most value (`best_option`).
 A parcel is newly feasible if some option clears the threshold under the reform
-and none does today; its units are those of the reform's chosen option.
+and none does today; its units are those of the reform's chosen option, net of
+any homes already on the parcel.
+
+Each city is first calibrated from its own recent building (`calibrate_city`): the
+assessed-to-cost ratio of new buildings, the largest recent project (no model
+project may be bigger), the units built per year, and the rent level: the
+Zillow-based new-build rent is scaled so that the typical recent market-rate
+project, re-run as a vacant lot under today's taxes, just pencils
+(`measure_rent_factor`). Neighborhood rents vary around that level. The headline turns newly
+feasible units into units per year in proportion to today's feasible stock and
+the city's actual pace of building (`flow.units_per_year`).
 """
 
 import dataclasses
+import math
 from dataclasses import dataclass
 from typing import Optional
 
@@ -21,35 +32,68 @@ import pandas as pd
 from . import land_release
 from .assumptions import DEFAULT, Assumptions
 from .config import CityConfig
+from .conversion import (blend_slope, blended_se, level_for, margin_points, rate,
+                         site_covariates, site_offset)
 from .flow import UnitsPerYear, units_per_year
+from .history import city_history, vacant_sites
 from .proforma import evaluate_project, hard_cost_per_sqft
-from .rents import parcel_rents
+from .rents import ZipRents, parcel_rents
 from .screen import screen, summarize
 from .taxes import TaxSystem, revenue_neutral_rates
 
 COST_CASES = {"low": -1, "base": 0, "high": 1}
+SLOPE_CASES = {"slope_low": -1, "slope_high": 1}
+"""Conversion slope -/+ one standard error, at base costs: the headline's main uncertainty."""
 """Hard cost multipliers: base x (1 + sign x cost_band). Low costs = more feasible."""
+
+REFERENCE_CONSTRUCTION = "wood frame"
+"""Assessed-to-cost is measured against a 5-story wood mid-rise at the city's costs."""
+
+
+@dataclass
+class CityCalibration:
+    """What the city's own recent building says (see `lvtbuild.history`)."""
+    assessed_to_cost: float
+    assessed_source: str      # config / measured / default
+    assessed_projects: int
+    max_project_units: Optional[int]
+    max_project_source: str   # config / measured / none
+    built_per_year: Optional[float]
+    left_out: dict
+    rent_factor: Optional[float] = None  # None = not yet measured (see calibrate_city)
+    rent_source: str = "none"            # config / measured / none (too few projects)
+    rent_projects: int = 0
+    rent_at_bound: bool = False
+    conversion_slope: Optional[float] = None   # after blending and the responsiveness slider
+    conversion_weight_own: float = 0.0         # weight on the city's own slope estimate
+    conversion_level: Optional[float] = None   # set so today's rates match built_per_year
+    conversion_slope_se: Optional[float] = None
+    base_rent: Optional[float] = None    # the config (Zillow-based) city rent
 
 
 @dataclass
 class CityResult:
     parcels: pd.DataFrame
     taxes: TaxSystem
-    assessed_to_cost: float
+    calibration: CityCalibration
     assumptions: Assumptions
     screen_counts: dict
     stock: dict
+    baseline_stock: dict
     units_per_year: dict[str, UnitsPerYear]
     land_release: dict
 
+    @property
+    def assessed_to_cost(self) -> float:
+        return self.calibration.assessed_to_cost
+
 
 def assumptions_for(config: CityConfig, base: Assumptions = DEFAULT) -> Assumptions:
-    """City assumptions: its cap rate, a threshold of cap rate + spread (unless the
-    user set the threshold slider), and any other sliders."""
-    sliders = dict(config.sliders)
-    threshold = sliders.pop("roc_threshold", config.cap_rate.value + base.roc_spread)
+    """City assumptions: its cap rate, a threshold of cap rate + spread, and the sliders
+    (theta, responsiveness)."""
     return dataclasses.replace(base, cap_rate=config.cap_rate.value,
-                               roc_threshold=threshold, **sliders)
+                               roc_threshold=config.cap_rate.value + base.roc_spread,
+                               **config.sliders)
 
 
 def tax_system(parcels: pd.DataFrame, config: CityConfig) -> TaxSystem:
@@ -88,46 +132,130 @@ def hard_cost(base_psf: float, construction: str, config: CityConfig, a: Assumpt
     return hard_cost_per_sqft(base_psf, config.wage_index.value, config.union_factor.value, a)
 
 
-REFERENCE_CONSTRUCTION = "wood frame"
-"""Assessed-to-cost is measured against a 5-story wood mid-rise at the city's costs."""
-
-
-def measure_assessed_to_cost(parcels: pd.DataFrame, config: CityConfig,
-                             base_costs: dict[str, float], a: Assumptions,
-                             window_years: int = 10, min_units: int = 5):
-    """Median assessed building value per unit of recent market-rate apartment
-    buildings, divided by the model's development cost per unit for the reference
-    building (unit size / efficiency x hard cost x (1 + soft costs)). Returns
-    (ratio, buildings), or (None, 0) when year built or unit counts are missing."""
-    from .parcels import NOT_HOUSING
-    if "year_built" not in parcels or "existing_units" not in parcels:
+def measure_assessed_to_cost(projects: pd.DataFrame, config: CityConfig,
+                             base_costs: dict[str, float], a: Assumptions):
+    """Median assessed building value per unit of recent market-rate projects,
+    divided by the model's development cost per unit for the reference building
+    (unit size / efficiency x hard cost x (1 + soft costs)). Projects finished in
+    the last year are skipped, since assessors often value them only partly.
+    Returns (ratio, projects used), or (None, 0)."""
+    if not len(projects):
         return None, 0
-    yb = pd.to_numeric(parcels["year_built"], errors="coerce")
-    units = pd.to_numeric(parcels["existing_units"], errors="coerce")
-    sel = (yb >= config.year - window_years) & (yb < config.year) & (units >= min_units)
-    sel &= parcels["improvement_value"] > 0
-    for flag in ("is_exempt", "is_subsidized"):
-        if flag in parcels:
-            sel &= ~parcels[flag].astype("boolean").fillna(False).astype(bool)
-    if "property_category" in parcels:
-        cat = parcels["property_category"].astype("string").str.lower()
-        sel &= ~cat.str.contains("|".join(NOT_HOUSING), na=False).astype(bool)
-    sel = sel.fillna(False).astype(bool)
+    yb = pd.to_numeric(projects["year_built"], errors="coerce")
+    units = pd.to_numeric(projects["existing_units"], errors="coerce")
+    sel = ((yb < config.year - 1) & (units > 0) & (projects["improvement_value"] > 0)).fillna(False)
     if not sel.any():
         return None, 0
-    per_unit = parcels.loc[sel, "improvement_value"] / units[sel]
+    per_unit = projects.loc[sel, "improvement_value"] / units[sel]
     hard = hard_cost(base_costs[REFERENCE_CONSTRUCTION], REFERENCE_CONSTRUCTION, config, a)
     cost_per_unit = a.unit_size_sqft / a.efficiency * hard * (1 + a.soft_cost_share)
     return float(per_unit.median() / cost_per_unit), int(sel.sum())
 
 
-def resolve_assessed_to_cost(parcels, config, base_costs, a) -> float:
-    """The config's sourced value if set, else measured from the city's own recent
-    buildings, else 1.0 (assessed at full cost)."""
+def calibrate(parcels: pd.DataFrame, config: CityConfig, base_costs: dict[str, float],
+              a: Assumptions) -> CityCalibration:
+    """Calibrate a city from its own parcels; config values with sources override."""
+    hist = city_history(parcels, config.year)
     if config.assessed_to_cost is not None:
-        return config.assessed_to_cost.value
-    ratio, _ = measure_assessed_to_cost(parcels, config, base_costs, a)
-    return ratio if ratio is not None else 1.0
+        ratio, src, n = config.assessed_to_cost.value, "config", 0
+    else:
+        ratio, n = measure_assessed_to_cost(hist.projects, config, base_costs, a)
+        src = "measured" if ratio is not None else "default"
+        ratio = ratio if ratio is not None else 1.0
+    if config.max_project_units is not None:
+        cap, cap_src = int(config.max_project_units.value), "config"
+    else:
+        cap = hist.max_project_units
+        cap_src = "measured" if cap is not None else "none"
+    built = hist.built_per_year if len(hist.projects) else None
+    cal = CityCalibration(ratio, src, n, cap, cap_src, built, hist.left_out,
+                          base_rent=config.rent_per_unit_month.value)
+    if config.rent_factor is not None:
+        cal.rent_factor, cal.rent_source = config.rent_factor.value, "config"
+    return cal
+
+
+def calibrate_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
+                   base_costs: dict[str, float], a: Assumptions, taxes: TaxSystem,
+                   zip_rents: Optional[ZipRents] = None,
+                   bg_rents: Optional[pd.Series] = None) -> CityCalibration:
+    """`calibrate`, plus the rent level (needs the zoning rules, taxes and rents)."""
+    cal = calibrate(parcels, config, base_costs, a)
+    if cal.rent_factor is None:
+        if zip_rents is not None and zip_rents.reference is None:
+            zip_rents = zip_rents.for_city(parcels)
+        f, n, at_bound = measure_rent_factor(parcels, rules, config, base_costs, a, taxes,
+                                             cal, zip_rents, bg_rents)
+        cal.rent_factor, cal.rent_projects, cal.rent_at_bound = f, n, at_bound
+        cal.rent_source = "measured" if n else "none"
+    return cal
+
+
+def area_rents(out: pd.DataFrame, city_rent: float, a: Assumptions,
+               zip_rents: Optional[ZipRents] = None,
+               bg_rents: Optional[pd.Series] = None) -> tuple[pd.Series, pd.Series]:
+    """Each parcel's rent before the rent-level factor, and its source."""
+    if zip_rents is not None:
+        zips = zip_rents.parcel_zips(out)
+        return parcel_rents(zips, zip_rents.rents, city_rent, reference_rent=zip_rents.reference,
+                            a=a, bounds=a.zip_rent_index_bounds, source_name="zip")
+    if bg_rents is not None and "block_group" in out:
+        return parcel_rents(out["block_group"], bg_rents, city_rent, a=a)
+    return (pd.Series(city_rent, index=out.index, dtype="float64"),
+            pd.Series("city", index=out.index, dtype="string"))
+
+
+def measure_rent_factor(parcels, rules, config, base_costs, a, taxes, calibration,
+                        zip_rents=None, bg_rents=None) -> tuple[float, int, bool]:
+    """Factor on the city rent at which `a.rent_calibration_share` of recent market-rate
+    projects, re-run as vacant lots at base cost under today's taxes, clear the
+    threshold. Returns (factor, projects used, hit a bound); (1.0, 0, False) when
+    fewer than `a.rent_calibration_min_projects` projects fit the zoning rules.
+
+    Each option's return rises with rent, so the share feasible does too and the
+    smallest factor reaching the target share is found by bisection (to 0.001)."""
+    sites = vacant_sites(city_history(parcels, config.year).projects)
+    if not len(sites):
+        return 1.0, 0, False
+    s = screen(sites, rules, config.year, a, max_project_units=calibration.max_project_units)
+    s = s[s["candidate"]]
+    if len(s) < a.rent_calibration_min_projects:
+        return 1.0, 0, False
+    s = s.copy()
+    s["rent_per_unit_month"], _ = area_rents(s, config.rent_per_unit_month.value, a,
+                                             zip_rents, bg_rents)
+    ratio = calibration.assessed_to_cost
+
+    # Per site, per option: ROC is (k x rent - tax) / TDC, linear in rent. Price each
+    # option once at rent 1 and 2 per unit-month-factor to get the line exactly.
+    lines = []
+    for _, p in s.iterrows():
+        opts = []
+        for fit in p["fits"]:
+            p1 = p.copy()
+            r1 = _price(p1, fit, 1.0, config, base_costs, taxes, a, ratio).roc_baseline
+            p1["rent_per_unit_month"] = 2 * p["rent_per_unit_month"]
+            r2 = _price(p1, fit, 1.0, config, base_costs, taxes, a, ratio).roc_baseline
+            opts.append((r1, r2 - r1))  # ROC at factor f = r1 + (f - 1) x slope
+        lines.append(opts)
+
+    def share(f):
+        ok = [any(r1 + (f - 1) * sl >= a.roc_threshold for r1, sl in opts) for opts in lines]
+        return sum(ok) / len(ok)
+
+    lo, hi = a.rent_factor_bounds
+    target = a.rent_calibration_share
+    if share(lo) >= target:
+        return lo, len(s), True
+    if share(hi) < target:
+        return hi, len(s), True
+    while hi - lo > 1e-4:
+        mid = (lo + hi) / 2
+        if share(mid) >= target:
+            hi = mid
+        else:
+            lo = mid
+    return round(math.ceil(hi * 1000) / 1000, 3), len(s), False
 
 
 def _price(p, fit, mult, config, base_costs, taxes, a, assessed_to_cost):
@@ -174,31 +302,54 @@ def best_option(priced, regime: str, threshold: float):
     return max(feasible, key=value) if feasible else max(priced, key=roc)
 
 
+def _net(units, existing) -> float:
+    """New units net of homes already on the parcel (unknown = none)."""
+    e = 0.0 if pd.isna(existing) else float(existing)
+    return max(0.0, float(units) - e)
+
+
 def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
              base_costs: dict[str, float], bg_rents: Optional[pd.Series] = None,
              base: Assumptions = DEFAULT, taxes: Optional[TaxSystem] = None,
-             assessed_to_cost: Optional[float] = None) -> CityResult:
-    """`bg_rents`: ACS median gross rent by block group (`lvtbuild.rents`). Without it,
-    or for parcels with no block group, every parcel gets the city rent.
-    `taxes`: the city's tax system; computed from `parcels` when not given (pass it
-    when `parcels` is a subset of the city, so reform rates stay citywide).
-    `assessed_to_cost`: overrides the config or measured ratio (same reason)."""
+             calibration: Optional[CityCalibration] = None,
+             zip_rents: Optional[ZipRents] = None) -> CityResult:
+    """`zip_rents`: Zillow ZORI by ZIP (`lvtbuild.rents.fetch_zip_rents`), the preferred
+    neighborhood rent. `bg_rents`: ACS median gross rent by block group, used only
+    when `zip_rents` is not given. Without either, or for parcels with no area
+    estimate, every parcel gets the city rent.
+    `taxes`, `calibration`: computed from `parcels` when not given. Pass them when
+    `parcels` is a subset of the city, so rates and calibration stay citywide."""
     a = assumptions_for(config, base)
     if taxes is None:
         taxes = tax_system(parcels, config)
-    ratio = (assessed_to_cost if assessed_to_cost is not None
-             else resolve_assessed_to_cost(parcels, config, base_costs, a))
-    out = screen(parcels, rules, config.year, a)
+    if zip_rents is not None and zip_rents.reference is None:
+        zip_rents = zip_rents.for_city(parcels)
+    if calibration is None:
+        calibration = calibrate_city(parcels, rules, config, base_costs, a, taxes,
+                                     zip_rents=zip_rents, bg_rents=bg_rents)
+    elif calibration.rent_factor is None:
+        calibration = dataclasses.replace(calibration)
+        f, n, at_bound = measure_rent_factor(parcels, rules, config, base_costs, a, taxes,
+                                             calibration, zip_rents, bg_rents)
+        calibration.rent_factor, calibration.rent_projects = f, n
+        calibration.rent_at_bound, calibration.rent_source = at_bound, ("measured" if n else "none")
+    ratio = calibration.assessed_to_cost
+    out = screen(parcels, rules, config.year, a, max_project_units=calibration.max_project_units)
 
-    city_rent = config.rent_per_unit_month.value
-    if bg_rents is not None and "block_group" in out:
-        out["rent_per_unit_month"], out["rent_source"] = parcel_rents(
-            out["block_group"], bg_rents, city_rent, a=a)
-    else:
-        out["rent_per_unit_month"] = city_rent
-        out["rent_source"] = pd.Series("city", index=out.index, dtype="string")
+    if zip_rents is not None:
+        out["zip_code"] = zip_rents.parcel_zips(out)
+    rent, out["rent_source"] = area_rents(out, config.rent_per_unit_month.value, a,
+                                          zip_rents, bg_rents)
+    out["rent_per_unit_month"] = rent * calibration.rent_factor
 
+    existing = (out["existing_units"] if "existing_units" in out
+                else pd.Series(pd.NA, index=out.index))
     cands = out.index[out["candidate"]]
+    all_cols = ["roc_baseline", "roc_policy", "newly_feasible", "feasible_baseline", "units",
+                "units_net", "units_baseline", "units_baseline_net", "prototype",
+                "construction", "gross_sqft", "parking_type", "parking_spaces",
+                "prototype_baseline"]
+    stock, baseline_stock, priced_cases = {}, {}, {}
     for case, sign in COST_CASES.items():
         mult = 1 + sign * a.cost_band
         rows = {}
@@ -208,42 +359,96 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
                       for fit in p["fits"]]
             fb, rb = best_option(priced, "baseline", a.roc_threshold)
             fp, rp = best_option(priced, "policy", a.roc_threshold)
-            newly = rp.roc_policy >= a.roc_threshold and rb.roc_baseline < a.roc_threshold
+            feasible_base = rb.roc_baseline >= a.roc_threshold
             rows[i] = dict(roc_baseline=rb.roc_baseline, roc_policy=rp.roc_policy,
-                           newly_feasible=newly, units=fp.units, units_baseline=fb.units,
+                           newly_feasible=rp.roc_policy >= a.roc_threshold and not feasible_base,
+                           feasible_baseline=feasible_base,
+                           units=fp.units, units_net=_net(fp.units, existing[i]),
+                           units_baseline=fb.units,
+                           units_baseline_net=_net(fb.units, existing[i]),
                            prototype=fp.prototype.name, construction=fp.prototype.construction,
                            gross_sqft=fp.gross_sqft, parking_type=fp.parking_type,
                            parking_spaces=fp.parking_spaces,
                            prototype_baseline=fb.prototype.name)
-        res = pd.DataFrame.from_dict(rows, orient="index")
-        cols = (["roc_baseline", "roc_policy", "newly_feasible", "units"] if case != "base"
-                else list(res.columns) or ["roc_baseline", "roc_policy", "newly_feasible", "units",
-                                           "units_baseline", "prototype", "construction",
-                                           "gross_sqft", "parking_type", "parking_spaces",
-                                           "prototype_baseline"])
+        res = pd.DataFrame.from_dict(rows, orient="index", columns=all_cols)
+        priced_cases[case] = res
+        cols = all_cols if case == "base" else ["roc_baseline", "roc_policy", "newly_feasible",
+                                                "feasible_baseline", "units", "units_net"]
         suffix = "" if case == "base" else f"_{case}_cost"
         for c in cols:
-            out[f"{c}{suffix}"] = res[c] if c in res else pd.NA
-        out[f"newly_feasible{suffix}"] = (out[f"newly_feasible{suffix}"]
-                                          .astype("boolean").fillna(False))
+            out[f"{c}{suffix}"] = res[c]
+        for c in ("newly_feasible", "feasible_baseline"):
+            out[f"{c}{suffix}"] = out[f"{c}{suffix}"].astype("boolean").fillna(False)
         out[f"units{suffix}"] = pd.to_numeric(out[f"units{suffix}"], errors="coerce").astype("Int64")
-        for c in ("roc_baseline", "roc_policy"):
+        for c in ("roc_baseline", "roc_policy", "units_net"):
             out[f"{c}{suffix}"] = pd.to_numeric(out[f"{c}{suffix}"], errors="coerce").astype("float64")
+        newly = out[f"newly_feasible{suffix}"].astype(bool)
+        stock[case] = float(out.loc[newly, f"units_net{suffix}"].sum())
+        base_ok = res["feasible_baseline"].astype("boolean").fillna(False).astype(bool)
+        baseline_stock[case] = float(pd.to_numeric(res.loc[base_ok, "units_baseline_net"]).sum())
 
-    stock = {}
-    for case in COST_CASES:
-        sfx = "" if case == "base" else f"_{case}_cost"
-        stock[case] = float(out.loc[out[f"newly_feasible{sfx}"].astype(bool), f"units{sfx}"].sum())
-    upy = {case: units_per_year(stock[case], config.housing_units.value, taxes.ratio, a)
-           for case in stock}
+    # Conversion curve: slope blended and scaled, level set at base costs so today's
+    # rates add up to the city's actual pace; the same curve applies to every cost case.
+    own = config.conversion_slope
+    slope, w_own = blend_slope(a.conversion_slope, own.value if own else None,
+                               config.conversion_slope_se.value if own else None,
+                               a.conversion_slope_between_city_sd)
+    slope_se = blended_se(a.conversion_slope_se, w_own, a.conversion_slope_between_city_sd)
+    slope, slope_se = slope * a.responsiveness, slope_se * a.responsiveness
+    base_res = priced_cases["base"]
+    m_base = margin_points(base_res["roc_baseline"], a.roc_threshold, a)
+    # Site terms (vacant lot, size of today's model project at base costs) are traits
+    # of the parcel: the same for every case and both tax regimes.
+    offset_all = pd.Series(site_offset(site_covariates(
+        out.loc[base_res.index, "improvement_value"], base_res["units_baseline_net"]), a),
+        index=base_res.index)
+
+    def curve(res, s, lvl):
+        """(today, reform) units per year per parcel under slope s and level lvl."""
+        off = offset_all.reindex(res.index).fillna(0).to_numpy("float64")
+        mb = margin_points(res["roc_baseline"], a.roc_threshold, a)
+        mp = margin_points(res["roc_policy"], a.roc_threshold, a)
+        today = pd.to_numeric(res["units_baseline_net"]).to_numpy("float64") * rate(mb, lvl, s, off)
+        reform = pd.to_numeric(res["units_net"]).to_numpy("float64") * rate(mp, lvl, s, off)
+        return today, reform
+
+    def headline_for(res, s, lvl):
+        if lvl is None:
+            return None
+        if not len(res):
+            return 0.0
+        today, reform = curve(res, s, lvl)
+        return float((reform - today).sum())
+
+    level = level_for(base_res["units_baseline_net"], m_base, slope, calibration.built_per_year,
+                      offset_all.to_numpy("float64"))
+    calibration = dataclasses.replace(calibration, conversion_slope=slope, conversion_slope_se=slope_se,
+                                      conversion_weight_own=w_own, conversion_level=level)
+    upy = {}
+    for case, res in priced_cases.items():
+        suffix = "" if case == "base" else f"_{case}_cost"
+        if level is not None and len(res):
+            today, reform = curve(res, slope, level)
+            out.loc[res.index, f"units_per_year_today{suffix}"] = today
+            out.loc[res.index, f"extra_units_per_year{suffix}"] = reform - today
+        upy[case] = units_per_year(headline_for(res, slope, level), stock[case],
+                                   config.housing_units.value, taxes.ratio, a)
+    # Slope -/+ 1 s.e. at base costs; the level is re-set so today's pace still holds.
+    for case, sign in SLOPE_CASES.items():
+        s = max(0.0, slope + sign * slope_se)
+        lvl = level_for(base_res["units_baseline_net"], m_base, s, calibration.built_per_year,
+                        offset_all.to_numpy("float64"))
+        upy[case] = units_per_year(headline_for(base_res, s, lvl), stock["base"],
+                                   config.housing_units.value, taxes.ratio, a)
 
     return CityResult(
         parcels=out,
         taxes=taxes,
-        assessed_to_cost=ratio,
+        calibration=calibration,
         assumptions=a,
         screen_counts=summarize(out),
         stock=stock,
+        baseline_stock=baseline_stock,
         units_per_year=upy,
         land_release=land_release.describe(parcels, rules, taxes, a),
     )

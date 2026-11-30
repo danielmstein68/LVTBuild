@@ -1,0 +1,46 @@
+project,year_built,units,zone_code,then_parcels,candidate,feasible,matched_by,reason,matched
+1102 W SUMMIT PKWY,2021.0,12.0,CB-150,,False,False,,,False
+1128 W SUMMIT PKWY,2021.0,38.0,CB-150,1.0,True,False,parcel_id,,True
+115 W MISSION AVE,2025.0,37.0,OR-150,,False,False,,,False
+1411 E IRON BRIDGE WAY,2023.0,97.0,LI,,False,False,,,False
+1449 N MADELIA ST,2023.0,28.0,RMF,,False,False,,,False
+15 N GRANT ST,2021.0,134.0,DTU,,False,False,,,False
+1520 S RUSTLE ST,2022.0,25.0,CB-55,1.0,False,False,parcel_id,not_underbuilt,True
+1606 N FISKE ST,2022.0,15.0,CB-55,1.0,True,False,parcel_id,,True
+1608 E MISSION AVE,2023.0,33.0,RMF,,False,False,,,False
+1614 E SHARP AVE,2021.0,5.0,RMF,,False,False,,,False
+1620 N RIVER RIDGE BLVD,2022.0,48.0,CB-55,,False,False,,,False
+2002 N MONROE ST,2022.0,40.0,CC2-DC,,False,False,,,False
+206 W RIVERSIDE AVE,2022.0,117.0,DTG,,False,False,,,False
+2288 E 30TH AVE,2024.0,20.0,R1,,False,False,,,False
+2296 E 30TH AVE,2024.0,18.0,R1,,False,False,,,False
+2303 W NORTHWEST BLVD,2025.0,15.0,CB-55,,False,False,,,False
+2324 E 30TH AVE,2024.0,8.0,R1,,False,False,,,False
+2336 E 30TH AVE,2024.0,18.0,R1,,False,False,,,False
+2386 E 30TH AVE,2024.0,26.0,R1,,False,False,,,False
+2528 N REGAL ST,2022.0,7.0,RMF,,False,False,,,False
+2814 E 31ST AVE,2023.0,7.0,O-35,1.0,True,True,parcel_id,,True
+3001 E LIBERTY AVE,2021.0,24.0,GC-70,,False,False,,,False
+3013 N LEE ST,2021.0,6.0,GC-70,1.0,True,False,parcel_id,,True
+3018 E EVERETT AVE,2021.0,11.0,CC1-DC,1.0,False,False,parcel_id,not_underbuilt,True
+3024 E JACKSON AVE,2023.0,19.0,RMF,,False,False,,,False
+3027 E LIBERTY AVE,2021.0,24.0,GC-70,1.0,False,False,parcel_id,not_underbuilt,True
+3250 S SOUTHEAST BLVD,2024.0,66.0,CC4-DC,1.0,True,True,parcel_id,,True
+35053.3610,2024.0,13.0,RMF,,False,False,,,False
+3909 N WALL ST,2023.0,47.0,CC1-NC,,False,False,,,False
+4415 E LONGFELLOW AVE,2024.0,128.0,R1,,False,False,,,False
+4747 N HAVEN ST,2024.0,21.0,CC2-DC,,False,False,,,False
+4980 S REGAL ST,2024.0,187.0,CC2-DC,,False,False,,,False
+509 S SCOTT ST,2021.0,10.0,RMF,,False,False,,,False
+514 S CONKLIN ST,2021.0,25.0,RMF,,False,False,,,False
+515 S CONKLIN ST,2021.0,38.0,RMF,,False,False,,,False
+519 E NORTH FOOTHILLS DR,2022.0,54.0,GC-70,1.0,True,False,parcel_id,,True
+6020 N ASTOR ST,2023.0,12.0,CC4-EC,1.0,False,False,parcel_id,not_underbuilt,True
+618 S DENVER ST,2021.0,6.0,RMF,,False,False,,,False
+6515 N AUSTIN RD,2021.0,26.0,OR-55,1.0,True,True,parcel_id,,True
+6980 N NEVADA ST,2024.0,31.0,O-35,,False,False,,,False
+714 S HATCH ST,2023.0,12.0,RMF,,False,False,,,False
+717 E 29TH AVE,2024.0,16.0,CC4-DC,,False,False,,,False
+803 E SHARP AVE,2024.0,14.0,CA1,1.0,False,False,parcel_id,zone_not_in_rules,True
+849 E MAGNESIUM RD,2023.0,420.0,O-35,,False,False,,,False
+951 W WALTON AVE,2024.0,26.0,CC1-NC,,False,False,,,False

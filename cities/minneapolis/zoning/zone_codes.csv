@@ -1,0 +1,117 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+UN1_BFI1,Urban Neighborhood 1 / Interior 1,40294,True,multifamily no
+UN2_BFI2,Urban Neighborhood 2 / Interior 2,33624,True,multifamily by-right
+UN2_BFI3,Urban Neighborhood 2 / Interior 3,10004,True,multifamily by-right
+UN3_BFC4,Urban Neighborhood 3 / Corridor 4,6334,True,multifamily by-right
+DT1_BFT20,Downtown Center / Transit 20,2979,True,multifamily by-right
+RM1_BFC4,Residence Goods and Services / Corridor 4,2938,True,multifamily by-right
+CM3_BFT10,Community Mixed Use / Transit 10,2414,True,multifamily by-right
+CM2_BFC6,Corridor Mixed Use / Corridor 6,2320,True,multifamily by-right
+CM2_BFC4,Corridor Mixed Use / Corridor 4,1998,True,multifamily by-right
+DT1_BFT30B,Downtown Center / Transit 30B,1956,True,multifamily by-right
+UN3_BFC3,Urban Neighborhood 3 / Corridor 3,1938,True,multifamily by-right
+DT1_BFC6,Downtown Center / Corridor 6,1869,True,multifamily by-right
+UN3_BFC6,Urban Neighborhood 3 / Corridor 6,1865,True,multifamily by-right
+DT1_BFT10,Downtown Center / Transit 10,1613,True,multifamily by-right
+DT1_BFC50,Downtown Center / Core 50,1382,True,multifamily by-right
+RM1_BFC3,Residence Goods and Services / Corridor 3,1366,True,multifamily by-right
+DT2_BFT20,Downtown Destination / Transit 20,1133,True,multifamily by-right
+CM3_BFC6,Community Mixed Use / Corridor 6,1097,True,multifamily by-right
+CM3_BFT30A,Community Mixed Use / Transit 30A,1010,True,multifamily by-right
+UN3_BFT10,Urban Neighborhood 3 / Transit 10,1008,True,multifamily by-right
+DT2_BFC50,Downtown Destination / Core 50,984,True,multifamily by-right
+CM1_BFC4,Neighborhood Mixed Use / Corridor 4,810,True,multifamily by-right
+PR2_BFPR,Production and Processing / Production,808,True,multifamily no
+RM2_BFC4,Residence Office and Services / Corridor 4,793,True,multifamily by-right
+RM1_BFC6,Residence Goods and Services / Corridor 6,776,True,multifamily by-right
+DT2_BFT10,Downtown Destination / Transit 10,699,True,multifamily by-right
+RM3_BFC6,Residence and Institutional / Corridor 6,559,True,multifamily by-right
+UN1_BFPA,Urban Neighborhood 1 / Parks,474,True,multifamily no
+CM3_BFT30B,Community Mixed Use / Transit 30B,369,True,multifamily by-right
+RM3_BFT30B,Residence and Institutional / Transit 30B,339,True,multifamily by-right
+UN2_BFPA,Urban Neighborhood 2 / Parks,324,True,multifamily by-right
+PR1_BFC6,Production Mixed Use / Corridor 6,243,True,multifamily conditional
+RM1_BFI3,Residence Goods and Services / Interior 3,235,True,multifamily by-right
+CM2_BFT10,Corridor Mixed Use / Transit 10,225,True,multifamily by-right
+CM3_BFT15,Community Mixed Use / Transit 15,210,True,multifamily by-right
+CM1_BFC6,Neighborhood Mixed Use / Corridor 6,209,True,multifamily by-right
+RM2_BFC6,Residence Office and Services / Corridor 6,190,True,multifamily by-right
+CM4_BFT10,Destination Mixed Use / Transit 10,165,True,multifamily by-right
+PR2_BFC6,Production and Processing / Corridor 6,152,True,multifamily no
+RM3_BFI3,Residence and Institutional / Interior 3,152,True,multifamily by-right
+CM3_BFT20,Community Mixed Use / Transit 20,152,True,multifamily by-right
+PR1_BFC4,Production Mixed Use / Corridor 4,151,True,multifamily conditional
+CM2_BFC3,Corridor Mixed Use / Corridor 3,149,True,multifamily by-right
+CM4_BFC6,Destination Mixed Use / Corridor 6,142,True,multifamily by-right
+CM3_BFC4,Community Mixed Use / Corridor 4,141,True,multifamily by-right
+PR2_BFT10,Production and Processing / Transit 10,130,True,multifamily no
+DT2_BFC6,Downtown Destination / Corridor 6,130,True,multifamily by-right
+PR1_BFT10,Production Mixed Use / Transit 10,128,True,multifamily conditional
+RM1_BFI2,Residence Goods and Services / Interior 2,120,True,multifamily by-right
+DT2_BFT30B,Downtown Destination / Transit 30B,118,True,multifamily by-right
+CM4_BFT15,Destination Mixed Use / Transit 15,115,True,multifamily by-right
+RM3_BFC4,Residence and Institutional / Corridor 4,109,True,multifamily by-right
+CM1_BFI2,Neighborhood Mixed Use / Interior 2,107,True,multifamily by-right
+RM3_BFT10,Residence and Institutional / Transit 10,102,True,multifamily by-right
+UN3_BFPA,Urban Neighborhood 3 / Parks,101,True,multifamily by-right
+CM2_BFI2,Corridor Mixed Use / Interior 2,89,True,multifamily by-right
+CM4_BFC4,Destination Mixed Use / Corridor 4,79,True,multifamily by-right
+CM1_BFI3,Neighborhood Mixed Use / Interior 3,73,True,multifamily by-right
+RM3_BFPA,Residence and Institutional / Parks,70,True,multifamily by-right
+TR1_BFPR,Transportation / Production,67,True,multifamily no
+PR1_BFPA,Production Mixed Use / Parks,64,True,multifamily conditional
+TR1_BFC6,Transportation / Corridor 6,58,True,multifamily no
+CM3_BFPA,Community Mixed Use / Parks,53,True,multifamily by-right
+PR2_BFPA,Production and Processing / Parks,50,True,multifamily no
+DT1_BFPA,Downtown Center / Parks,49,True,multifamily by-right
+UN3_BFT15,Urban Neighborhood 3 / Transit 15,48,True,multifamily by-right
+PR1_BFI3,Production Mixed Use / Interior 3,45,True,multifamily conditional
+CM2_BFI3,Corridor Mixed Use / Interior 3,44,True,multifamily by-right
+PR2_BFT15,Production and Processing / Transit 15,41,True,multifamily no
+CM4_BFT30A,Destination Mixed Use / Transit 30A,40,True,multifamily by-right
+CM2_BFPA,Corridor Mixed Use / Parks,39,True,multifamily by-right
+UN3_BFT30A,Urban Neighborhood 3 / Transit 30A,35,True,multifamily by-right
+TR1_BFPA,Transportation / Parks,34,True,multifamily no
+PR2_BFC4,Production and Processing / Corridor 4,27,True,multifamily no
+CM1_BFC3,Neighborhood Mixed Use / Corridor 3,24,True,multifamily by-right
+TR1_BFC4,Transportation / Corridor 4,21,True,multifamily no
+TR1_BFT30B,Transportation / Transit 30B,19,True,multifamily no
+CM2_BFT20,Corridor Mixed Use / Transit 20,18,True,multifamily by-right
+PR1_BFT30B,Production Mixed Use / Transit 30B,17,True,multifamily conditional
+TR1_BFI2,Transportation / Interior 2,16,True,multifamily no
+RM3_BFT15,Residence and Institutional / Transit 15,16,True,multifamily by-right
+RM3_BFT20,Residence and Institutional / Transit 20,15,True,multifamily by-right
+DT1_BFC4,Downtown Center / Corridor 4,15,True,multifamily by-right
+(none),,14,False,"parcel point outside both zoning layers (water, right-of-way slivers)"
+UN2_BFC4,Urban Neighborhood 2 / Corridor 4,12,True,multifamily by-right
+RM1_BFT15,Residence Goods and Services / Transit 15,12,True,multifamily by-right
+PR1_BFT30A,Production Mixed Use / Transit 30A,10,True,multifamily conditional
+TR1_BFI1,Transportation / Interior 1,8,True,multifamily no
+TR1_BFT30A,Transportation / Transit 30A,8,True,multifamily no
+UN1_BFC3,Urban Neighborhood 1 / Corridor 3,7,True,multifamily no
+RM2_BFI3,Residence Office and Services / Interior 3,7,True,multifamily by-right
+PR2_BFI3,Production and Processing / Interior 3,7,True,multifamily no
+CM1_BFI1,Neighborhood Mixed Use / Interior 1,6,True,multifamily by-right
+CM3_BFC3,Community Mixed Use / Corridor 3,6,True,multifamily by-right
+TR1_BFT10,Transportation / Transit 10,6,True,multifamily no
+UN3_BFI2,Urban Neighborhood 3 / Interior 2,5,True,multifamily by-right
+TR1_BFT20,Transportation / Transit 20,5,True,multifamily no
+PR1_BFT15,Production Mixed Use / Transit 15,5,True,multifamily conditional
+CM1_BFPA,Neighborhood Mixed Use / Parks,4,True,multifamily by-right
+TR1_BFT15,Transportation / Transit 15,4,True,multifamily no
+RM3_BFT30A,Residence and Institutional / Transit 30A,4,True,multifamily by-right
+CM4_BFT20,Destination Mixed Use / Transit 20,4,True,multifamily by-right
+RM1_BFI1,Residence Goods and Services / Interior 1,3,True,multifamily by-right
+PR2_BFI2,Production and Processing / Interior 2,2,True,multifamily no
+CM4_BFC3,Destination Mixed Use / Corridor 3,2,True,multifamily by-right
+CM2_BFI1,Corridor Mixed Use / Interior 1,2,True,multifamily by-right
+TR1_BFI3,Transportation / Interior 3,2,True,multifamily no
+DT1_BFT30A,Downtown Center / Transit 30A,2,True,multifamily by-right
+PR1_BFI2,Production Mixed Use / Interior 2,2,True,multifamily conditional
+UN1_BFC4,Urban Neighborhood 1 / Corridor 4,1,True,multifamily no
+UN2_BFI1,Urban Neighborhood 2 / Interior 1,1,True,multifamily by-right
+UN1_BFT10,Urban Neighborhood 1 / Transit 10,1,True,multifamily no
+UN1_BFI2,Urban Neighborhood 1 / Interior 2,1,True,multifamily no
+DT1_BFI3,Downtown Center / Interior 3,1,True,multifamily by-right
+RM3_BFI2,Residence and Institutional / Interior 2,1,True,multifamily by-right
+RM1_BFT10,Residence Goods and Services / Transit 10,1,True,multifamily by-right

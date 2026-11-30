@@ -42,10 +42,12 @@ class Assumptions:
     unit_size_sqft: float = 800.0
     """Average net unit size. Standard practice, range 700-900."""
 
-    # Feasibility (slider)
+    # Feasibility
     roc_threshold: float = 0.06
     """Return on cost needed to build when no cap rate is known. Each city's threshold is
-    its cap rate + `roc_spread` unless the user sets this slider explicitly."""
+    its cap rate + `roc_spread`. Not a slider: the headline uses the conversion curve,
+    where moving the threshold only shifts every margin, which the level absorbs. It
+    still marks "feasible" in reports and picks among options (best_option)."""
 
     roc_spread: float = 0.01
     """Development spread over the local cap rate. Terner Center Making It Pencil 2019
@@ -86,20 +88,86 @@ class Assumptions:
     surface_parking_sqft_per_space: float = 330.0
     """Lot area per surface space including aisles. VTPI (Apr 2026) p.15 (range 250-350)."""
 
-    rent_index_bounds: tuple[float, float] = (0.9, 1.5)
+    rent_index_bounds: tuple[float, float] = (0.9, 1.25)
     """Neighborhood rent = city new-build rent x (block-group median / city median),
     clipped to these bounds. The lower bound is 0.9 because a new building's rent is
     set mostly by new-building competition, not by the older stock around it; the
     backtest (round 2, tuning cities) showed 0.7 underpriced new buildings in
-    lower-rent neighborhoods. Chosen value."""
+    lower-rent neighborhoods. The upper bound is 1.25 because the city figure is
+    already a new-build rent (ZORI x 1.10); at 1.5, high-rent and student areas drove
+    most newly feasible parcels (final run: 68% in St. Paul). Chosen value."""
+
+    zip_rent_index_bounds: tuple[float, float] = (0.75, 1.5)
+    """Neighborhood rent = city new-build rent x (ZIP ZORI / city average ZORI),
+    clipped to these bounds. Wider than the block-group bounds because ZORI is
+    already a rent on listed units, close to what a new building competes with.
+    The clip only guards against thin-sample ZIPs: across the ten backtest cities
+    (Oct 2026 ZORI) candidate parcels' index ran 0.75-1.25 (10th-90th percentile);
+    the top clip touched 0-6% of candidates per city, the bottom 0-11%. Chosen value."""
+
+    rent_calibration_share: float = 0.5
+    """Rent level calibration: the city's new-build rent is scaled so that this share
+    of its recent market-rate projects, re-run as vacant lots at base cost under
+    today's taxes, clear the threshold. They were built, so they penciled; 0.5 puts
+    the typical recent project at the margin, leaving room for projects that
+    needed land bought cheaply years ago or other advantages the model can't see.
+    The factor absorbs errors in rent, cost and cap rate together, so today's
+    margin matches the city's revealed building; the reform's effect still comes
+    from the tax change alone. Chosen value."""
+
+    rent_calibration_min_projects: int = 5
+    """Fewest recent projects (that fit the zoning rules) needed to calibrate the
+    rent level; with fewer, the Zillow-based rent is used as is. Chosen value."""
+
+    rent_factor_bounds: tuple[float, float] = (0.5, 2.0)
+    """Calibrated rent factor is kept within these bounds; hitting one is flagged in
+    the summary, since it means costs, cap rate or the project data are badly off.
+    Chosen value."""
 
     demolition_cost: float = 0.0
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""
 
-    # Units per year
-    build_out_years: int = 10
-    """Years over which the newly feasible stock is built. Chosen value; matches the
-    per-decade framing of the split-rate evidence."""
+    # Units per year: conversion curve (see conversion.py)
+    conversion_slope: float = 0.17
+    """Shared slope of the conversion curve: log change in a parcel's yearly chance of
+    being built per percentage point of margin, holding vacancy and project size fixed
+    (0.17: each extra point makes building about 1.19x as likely). Random-effects pool
+    (conversion.pool_from_time_tests) of backtests over time, model on the 2021 roll vs
+    market-rate building 2021-2025, fitted per parcel with project-clustered errors:
+    Denver 0.15 (se 0.14, 138 built parcels), St. Paul 0.47 (0.50, 21; H1/H2 zones left
+    out, rezoned 2023). Left out: Minneapolis (citywide rezoning 2023, test used today's
+    zoning); Spokane, Charlottesville, Cincinnati, Fort Collins (under 10 built projects
+    on candidate parcels outside rezoned zones). Re-pool with `python -m lvtbuild.conversion`."""
+
+    conversion_slope_se: float = 0.13
+    """Standard error of the pooled shared slope (same pool, 2 cities)."""
+
+    conversion_slope_between_city_sd: float = 0.15
+    """How much the true slope varies between cities (per point of margin). The pool's
+    own estimate is 0 with two cities, which only means two cities can't measure it;
+    0.15 is a chosen floor until at least five cities qualify (the earlier four-city
+    pool, including tests on rezoned land, gave 0.29-0.36). Sets how far a city's own
+    estimate pulls away from the shared slope and most of the uncertainty for a city
+    without one (conversion.blended_se)."""
+
+    conversion_vacant: float = 0.76
+    """Shared conversion-curve term for vacant lots: log chance, vacant vs with a building
+    (0.76: about 2.1x as likely). Same pool: Denver 0.74 (0.28), St. Paul 0.85 (0.61)."""
+
+    conversion_log_size: float = 0.28
+    """Shared conversion-curve term per log of the units the model fits on the lot (a lot
+    holding twice the units is about 1.2x as likely to be built). Same pool: Denver
+    0.28 (0.07), St. Paul 0.28 (0.30)."""
+
+    conversion_margin_bounds: tuple[float, float] = (-6.0, 4.0)
+    """Margins (points of return on cost above the threshold) are clipped to these
+    bounds before the curve is applied, so the exponential curve isn't extrapolated
+    far beyond where building was observed. Chosen value."""
+
+    responsiveness: float = 1.0
+    """User slider: multiplies the conversion slope. Above 1, building responds more
+    sharply to how well projects pencil (so the reform's effect is larger); below 1,
+    less. The level is re-set after scaling, so today's pace is unchanged."""
 
     split_rate_effect_pp_per_decade: float | None = 5.0
     """Ceiling on extra housing-unit growth at a 4:1 land:building ratio, in percentage

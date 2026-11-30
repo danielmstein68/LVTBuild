@@ -1,0 +1,25 @@
+{
+  "recall": {
+    "projects": 246,
+    "units": 43180.0,
+    "share_in_by_right_zone": 0.6341463414634146,
+    "share_fit": 0.3333333333333333,
+    "share_feasible": 0.0,
+    "share_feasible_low_cost": 0.0,
+    "median_model_to_actual_units": 1.1679454390451833,
+    "exclude_reasons": {
+      "zone_not_in_rules": 85,
+      "candidate": 82,
+      "no_fit": 74,
+      "no_by_right_multifamily": 5
+    }
+  },
+  "calibration": {
+    "candidates": 6155,
+    "baseline_feasible_parcels": 0,
+    "baseline_feasible_units": 0.0,
+    "actual_units_per_year": 4318.0,
+    "annual_conversion": null,
+    "implied_build_out_years": null
+  }
+}

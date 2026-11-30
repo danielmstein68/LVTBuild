@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 cities/*/data/
 data/cache/
+# Per-parcel model output: large (up to ~160 MB) and rebuilt by each city notebook
+cities/*/outputs/**/results.csv

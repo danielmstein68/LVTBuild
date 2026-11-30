@@ -9,8 +9,8 @@ Recall: 2 projects, 52 units; 1/2 in a by-right zone; 1/2 fit; 0 feasible at bas
   1/2 at low cost; model/actual units 30/40 = 0.75.
 
 Calibration (today's parcels): J is a vacant MF lot in a block group with rent
-  index 1.5 -> rent 4,200; NOI before tax 222.3 x 4,200 = 933,660;
-  ROC (933,660 - 168,000) / 8,400,000 = 9.1% -> feasible, 30 units.
+  index 1.5, clipped to 1.25 -> rent 3,500; NOI before tax 222.3 x 3,500 = 778,050;
+  ROC (778,050 - 168,000) / 8,400,000 = 7.3% -> feasible, 30 units.
   A (rent 2,800) is not feasible. Feasible stock 30; built 52 / 10 = 5.2 a year;
   conversion 5.2 / 30 = 0.1733; implied build-out 5.77 years.
 """
@@ -120,7 +120,44 @@ def test_assessed_to_cost_measured_from_recent_buildings():
     """Recent market-rate buildings: G (2020) 5,000,000 / 40 = 125,000 per unit and
     H (2018) 1,000,000 / 12 = 83,333; median 104,167. I (2010) is outside the window.
     Reference cost per unit: 800 / 0.82 x 200 x 1.35 = 263,415. Ratio 0.3955."""
+    from lvtbuild.history import city_history
     from lvtbuild.run import measure_assessed_to_cost
-    ratio, n = measure_assessed_to_cost(city(), CONFIG, COSTS, BASE)
+    projects = city_history(city(), 2026).projects
+    ratio, n = measure_assessed_to_cost(projects, CONFIG, COSTS, BASE)
     assert n == 2
     assert ratio == pytest.approx(((125_000 + 1_000_000 / 12) / 2) / (800 / 0.82 * 200 * 1.35))
+
+
+def test_city_history_counts_and_largest_project():
+    """Market-rate projects 2016-2025: G (40 units, 2020) and H (12, 2018); I (2010) is
+    outside the window. Built per year (40 + 12) / 10 = 5.2; largest project 40."""
+    from lvtbuild.history import city_history
+    h = city_history(city(), 2026)
+    assert h.built_per_year == pytest.approx(5.2)
+    assert h.max_project_units == 40
+    assert h.left_out == {"not_housing": 0, "exempt": 0, "subsidized": 0}
+
+
+def test_exempt_project_without_units_still_counted_as_left_out():
+    from lvtbuild.history import city_history
+    df = city()
+    extra = df[df["parcel_id"] == "G"].copy()
+    extra["parcel_id"] = "K"
+    extra["existing_units"] = pd.NA
+    extra["is_exempt"] = True
+    h = city_history(pd.concat([df, extra], ignore_index=True), 2026)
+    assert h.left_out["exempt"] == 1
+
+
+def test_config_overrides_largest_project():
+    import copy
+    from lvtbuild.config import parse_config
+    from lvtbuild.run import assumptions_for, calibrate
+    import test_run_city as T
+    d = copy.deepcopy(T.RAW_CONFIG)
+    d["max_project_units"] = {"value": 25, "source": "test"}
+    c = parse_config(d)
+    cal = calibrate(city(), c, COSTS, assumptions_for(c, BASE))
+    assert (cal.max_project_units, cal.max_project_source) == (25, "config")
+    cal2 = calibrate(city(), CONFIG, COSTS, assumptions_for(CONFIG, BASE))
+    assert (cal2.max_project_units, cal2.max_project_source) == (40, "measured")

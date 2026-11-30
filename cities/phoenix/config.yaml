@@ -1,0 +1,103 @@
+city: phoenix
+name: Phoenix, AZ
+lvtshift_city: phoenix
+year: 2026
+
+taxes:
+  # Per $1,000 of MARKET value on a new market-rate apartment building (Arizona legal class 4.2,
+  # rental residential). Arizona taxes both primary and secondary levies on the Limited Property
+  # Value (LPV, Prop 117) times the class assessment ratio (10% for class 4), so:
+  #   tax / FCV = (primary + secondary rate per $100 of assessed LPV) / 100 x AssessedLPV / FCV
+  # Over the 240 parcels of 5+ unit apartments built 2016-2025 inside Phoenix (Assessor Secured
+  # Master, tax year 2027 values) joined to each parcel's 2026 tax-area-code rates:
+  #   nominal rate median 12.82 per $100 assessed; AssessedLPV/FCV median 0.064
+  #   effective rate median 8.446 per $1,000 FCV
+  # FCV is ~81% of sale price (median FCV / price, 23,871 single-family sales since Jan 2025),
+  # so per $1,000 of market value: 8.446 x 0.81 = 6.84.
+  current_millage:
+    value: 6.84
+    source: >-
+      UNREVIEWED: Maricopa County '2026 Tax Rates' by tax area code (maricopa.gov/DocumentCenter/View/123385,
+      non-residential primary rate, which per its footnote includes county, community college,
+      city, school, education equalization, special health care and EVIT/WESTMEC, plus the
+      secondary rate for bonds, overrides and special districts) applied to AssessedLPV/FCV of 5+ unit apartments built 2016-2025 (Maricopa Assessor
+      Secured Master, TY2027): median 8.446 per $1,000 FCV; times median FCV/sale price 0.81
+      (Phoenix single-family sales 2025-2026, same file) = 6.84 per $1,000 market value. All
+      overlapping levies are in the tax-area rate; no cap applies to class 4 (the 1% primary
+      cap is for owner-occupied class 3 only). LVTShift's phoenix model uses the city primary
+      levy only (1.2658 per $100 assessed), about 10% of the bill. Computed in model.ipynb.
+  reform_ratio:
+    value: 4
+    source: >-
+      UNREVIEWED: LVTShift cities/phoenix/model.ipynb, LAND_IMPROVEMENT_RATIO = 4.0 (4:1 split
+      rate, revenue neutral). LVTShift splits only the city primary levy; LVTBuild splits the
+      full rate above.
+  # assessed_to_cost: not set; run_city measures it from the city's recent 5+ unit market-rate buildings.
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: Phoenix has no routine abatement for new market-rate apartments. The one tool used
+      downtown (GPLET, A.R.S. 42-6201 ff.) moves title to the city, so those parcels show as
+      government-owned and exempt (PUC 90-99) and are left out of the backtest as exempt.
+  # Arizona taxes legal classes at different assessment ratios (A.R.S. 42-12001 ff.: class 1
+  # commercial/industrial ~16%, class 2 vacant/ag/non-profit 15%, classes 3 and 4 residential 10%),
+  # and owner-occupied class 3 pays the lower residential primary rate (state Additional Assistance).
+  # Measured per class from the roll: value-weighted (primary + secondary) / 100 x AssessedLPV over
+  # FCV, x 0.810, per $1,000 of market value; class 3 uses the 'Approx Residential Primary Rate'.
+  # Class = first legal class in LandClass. The new building (and any parcel without a class)
+  # uses current_millage (new 5+ unit apartments, class 4.2). The 1%-of-LPV constitutional cap
+  # on owner-occupied primary taxes does not bind at these rates (about 0.5% of LPV), so no cap.
+  class_millage:
+    '1': {value: 8.06, source: "UNREVIEWED: Maricopa 2026 tax rates by tax area code x Secured Master TY2027 AssessedLPV/FCV, legal class 1 (21,867 parcels), value-weighted, per $1,000 market value; computed in model.ipynb"}
+    '2': {value: 5.75, source: "UNREVIEWED: same method, legal class 2 (14,191 parcels)"}
+    '3': {value: 4.37, source: "UNREVIEWED: same method with the residential primary rate, legal class 3 owner-occupied (308,620 parcels)"}
+    '4': {value: 4.83, source: "UNREVIEWED: same method, legal class 4 rental residential, all ages (157,341 parcels); lower than new apartments because older parcels' LPV lags FCV"}
+    '5': {value: 6.05, source: "UNREVIEWED: same method, legal class 5 (309 parcels)"}
+    '6': {value: 2.47, source: "UNREVIEWED: same method, legal class 6 (3,711 parcels)"}
+
+market:
+  rent_per_unit_month:
+    value: 1725
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes, Phoenix city (City_zori_uc_sfrcondomfr_sm_month.csv,
+      files.zillowstatic.com/research/public_csvs/zori/), October 2026 (latest month): $1,568,
+      x 1.10 new-construction premium (Census SOMA Q4 2025 national median asking rent for newly
+      completed apartments $2,034 / US ZORI all homes Q4 2025 $1,856; data/defaults/fix_round_research.md
+      section 4) = $1,725. Round 1 used ACS 2020-2024 B25111 built 2020+ ($2,105, includes gross-rent
+      utilities and subsidized units).
+  wage_index:
+    value: 0.9362
+    source: >-
+      UNREVIEWED: Fallback only; cost_index below replaces wage scaling. BLS OEWS May 2025 annual mean wage, SOC 47-0000: Phoenix-Mesa-Chandler MSA
+      (38060) $61,190 / U.S. $65,360 = 0.9362 (BLS API series OEUM003806000000047000004 and
+      OEUN000000000000047000004).
+  cost_index:
+    value: 0.951
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Phoenix locality, walk-up 2-BR Housing
+      Construction Cost $151,701 / median of 388 localities $159,532 = 0.951
+      (data/defaults/hud_cost_index.csv, HUD TDC file p.38). Used for wood frame.
+  cost_index_elevator:
+    value: 0.940
+    source: >-
+      UNREVIEWED: HUD 2024 Total Development Cost limits, Phoenix locality, elevator 2-BR HCC
+      $177,142 / 388-locality median $188,497 = 0.940 (data/defaults/hud_cost_index.csv, p.38).
+      Used for podium and concrete.
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: Arizona has no state prevailing wage law; none assumed for private market-rate housing"
+  cap_rate:
+    value: 0.060
+    source: >-
+      UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq, latest metro report). The latest Northmarq
+      Phoenix multifamily report is Market Insights Q3 2026 (published Nov 13 2026; saved as
+      data/sources/northmarq_q3_2026_phoenix.pdf). It states no Class A figure and no cap-rate range,
+      only that 'cap rates have averaged approximately 6%' in 2026 closings, so that single figure is
+      used (it is both ends of the stated range). The Q1 2026 report's Class A ~5.0% (used in round 3)
+      is not the latest report. Feasibility threshold = cap rate + 1 point = 7.0% (shared default spread).
+
+housing_units:
+  value: 653065
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, Phoenix city, AZ (place
+    0455000), from Census summary file acsdt5y2024-b25001.dat (2024 1-year: 678,852).

@@ -1,0 +1,78 @@
+# Minneapolis, MN: construction from a land value tax shift
+
+**Cost channel: about 180 extra units per year** (range 33–369 across hard costs ±15% and the conversion slope ±1 standard error).
+
+Evidence ceiling: 1,081 units/year (does not bind).
+
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.19x as likely), set so that today the chances add up to the city's actual pace of 2,156 units a year. The headline is how much the reform raises those chances, times the units.
+
+The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
+
+## By cost case (units net of homes replaced)
+
+| Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
+| --- | --- | --- | --- | --- |
+| hard costs -15% | 173,476 | 24,391 | 220.5 | 220.5 |
+| base costs | 93,071 | 27,648 | 179.9 | 179.9 |
+| hard costs +15% | 37,299 | 16,932 | 138.4 | 138.4 |
+| conversion slope -1 s.e. | 93,071 | 27,648 | 33.2 | 33.2 |
+| conversion slope +1 s.e. | 93,071 | 27,648 | 369.0 | 369.0 |
+
+## Calibration from the city's own recent building
+
+- Market-rate units built per year (last 10 years): 2,156
+- Largest recent project: 605 units (measured); no model project is larger
+- New buildings assessed at 0.49 x development cost (measured, 200 projects)
+- Rent level: 1.23 x the Zillow-based new-build rent ($1,924 -> $2,357), so that 50% of 190 recent market-rate projects, re-run as vacant lots, pencil today
+- Conversion curve: slope 0.17 ± 0.20 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Recent projects left out as not market-rate: 58 not housing, 65 exempt, 40 subsidized
+
+## Parcels screened
+
+| Result | Parcels |
+| --- | --- |
+| candidate | 19,074 |
+| no_zone | 14 |
+| zone_not_in_rules | 0 |
+| no_by_right_multifamily | 42,908 |
+| exempt | 4,635 |
+| subsidized | 881 |
+| not_housing | 408 |
+| condo | 25,289 |
+| recent_construction | 1,487 |
+| no_lot_area | 1 |
+| no_land_value | 188 |
+| no_fit | 32,861 |
+| not_underbuilt | 3,329 |
+
+## Rents and parking (candidate parcels)
+
+- Rent: 100% by ZIP-code rent (Zillow ZORI), 0% by the city rent; median $2,350 per unit per month.
+- Parking: 0% of candidates' best projects need parking; 0 park on the surface ($10,000/space), 0 in structures ($33,300/space).
+
+## Land release channel (descriptive, no unit estimate)
+
+10,403 vacant or underused parcels sit in zones that allow housing (2,077 vacant). The reform raises the tax on 10,403 of them, by a median 1.17% of land value per year.
+
+## Taxes (per $1,000 of value)
+
+- Current: 18.99; reform: land 39.78, buildings 9.94
+- Cap: none
+- Rates by class: residential_homestead 14.80, residential_single 15.48, commercial 33.72, low_income_rental 3.87, cooperative 12.17
+- Levies outside the cap: 0.00
+
+## Inputs
+
+| Input | Value | Source |
+| --- | --- | --- |
+| current_millage | 18.99 | UNREVIEWED: 18.99 = median observed full bill (TOT_NET_TAX, all jurisdictions, excl. special assessments) / county market value (MKT_VAL_TOT) for 257 non-exempt APARTMENT parcels built 2016-2023 (Hennepin County parcel layer; IQR 18.92-18.99; lower values are 4d affordable class or TIF-era parcels). Matches the statutory build-up: effective rate on a new market-rate apartment (Minnesota class 4a, class rate 1.25% of market value, Minn. Stat. 273.13 subd. 25). Full bill = 1.25% x total local NTC rate 138.070% (Minneapolis, school district 001, watershed 0; county 38.988%, city 70.682%, schools 22.843%, metro 2.019%, other special districts 3.538%) + school referendum market-value rate 0.14357% = 1.7259% + 0.1436% = 1.8695% of market value = 18.69 per $1,000. Source: Hennepin County 2025-2026 (payable 2026) tax rate card, page 1 (hennepin.us .../taxing-district-information/2026-tax-rates-card.pdf; marked "Proposed", 10/20/2025). Other Minneapolis watershed columns give 18.86-18.95. Apartments do not pay the state general levy or fiscal-disparities area-wide rate (commercial/industrial only). The observed median sits slightly above the proposed-card figure (final rates and watershed columns). Not copied from LVTShift (which models net tax capacity, not a market-value rate). |
+| reform_ratio | 4 | UNREVIEWED: LVTShift cities/minneapolis/model.ipynb, MODEL_TYPE 'split_rate:4.0' (tc_land_improvement_ratio = 4). LVTShift applies the split to net tax capacity components; here it is applied to market value at the effective apartment rate. |
+| abatement_share | 0 | UNREVIEWED: Minneapolis has no routine abatement for market-rate apartments (no MFTE/CRA-type program). Measured: recent market-rate APARTMENT parcels pay a median 18.99 per $1,000 of market value, the full class 4a rate (see current_millage). Affordable buildings get the 4d class rate instead; they are flagged is_subsidized and left out of the backtest. TIF redirects the tax but does not reduce the owner's bill. |
+| rent_per_unit_month | 1,924 | UNREVIEWED: Zillow ZORI all homes (smoothed), Minneapolis MN city series, October 2026 = $1,748.97 (files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv, downloaded 2026-11-23) x 1.10 new-construction premium (Census SOMA Q4 2025 median asking rent of new apartments $2,034 / US ZORI all homes $1,856; data/defaults/fix_round_research.md) = $1,924. Round 1 used ACS B25111 built-2020+ gross rent ($1,709), which includes subsidized units. |
+| cost_index | 1.177 | UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, walk-up 2-BR housing cost cap $187,845 / median of 388 localities $159,532 = 1.177 (data/defaults/hud_cost_index.csv, HUD TDC file page 53). |
+| cost_index_elevator | 1.171 | UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, elevator 2-BR housing cost cap $220,722 / median $188,497 = 1.171 (data/defaults/hud_cost_index.csv, page 53). |
+| union_factor | 1 | UNREVIEWED: default; Minneapolis applies prevailing wage to city-financed projects, not to private market-rate housing as a rule. |
+| cap_rate | 0.0475 | UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq, low end of the stated Class A range). Northmarq Market Insights Q2 2026, Minneapolis-St. Paul multifamily, p.4: "The average cap rate in 2026 is 5.3%, with Class A assets trading in the high-4% to mid-5% range" (same range on p.1). No single Class A figure is stated, so the low end of the range is used: "high-4%" read as 4.75%. (northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Minneapolis.pdf; copy in data/code/northmarq_q22026_mpls.pdf). Round 3 used the range midpoint (5.1%). |
+| housing_units | 2.162e+05 | UNREVIEWED: ACS 2024 1-year, table B25001 total housing units, Minneapolis city (place 2743000) = 216,155 (MOE +/-5,422). The 2024 5-year estimate is 209,080. |
+
+Sliders: θ = 0.5, responsiveness = 1. Feasibility threshold (for reporting) = 5.8% return on cost.

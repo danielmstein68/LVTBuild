@@ -79,3 +79,18 @@ def test_tall_buildings_park_structured_only():
 def test_no_parking_minimum_means_no_spaces():
     fit = tallest_fit(RULES, 10_000)
     assert with_parking(fit, 10_000, 0.0, 350) == [fit]
+
+
+
+def test_project_size_cap_shrinks_the_building():
+    fit = fit_prototype(PROTOTYPES[2], RULES, 10_000, max_units=10)  # mid-rise, envelope 30 units
+    assert fit.units == 10
+    assert fit.gross_sqft == pytest.approx(10 * 800 / 0.82)
+
+
+def test_density_can_apply_only_above_a_site_size():
+    # 10 du/acre only on sites over 2 acres (87,120 sq ft)
+    rules = {**RULES, "max_density_du_per_acre": 10, "density_applies_above_sqft": 87_120}
+    assert tallest_fit(rules, 10_000).units == 30  # small lot: no density limit
+    # 100,000 sq ft: 10 x 100,000 / 43,560 = 22.96 -> 22 units
+    assert tallest_fit(rules, 100_000).units == 22

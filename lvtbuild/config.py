@@ -67,6 +67,10 @@ class CityConfig:
     abatement_share: Sourced = Sourced(0.0, "default: no abatement")
     cost_index: Optional[Sourced] = None
     cost_index_elevator: Optional[Sourced] = None
+    max_project_units: Optional[Sourced] = None  # None = the largest recent project
+    rent_factor: Optional[Sourced] = None  # None = calibrated from recent projects
+    conversion_slope: Optional[Sourced] = None     # the city's own, from a backtest over time
+    conversion_slope_se: Optional[Sourced] = None
     new_building_class: Optional[str] = None
     class_millage: dict = field(default_factory=dict)
     class_cap_pct: dict = field(default_factory=dict)
@@ -80,10 +84,10 @@ REQUIRED = {
 OPTIONAL = {
     "taxes": ("outside_cap_millage", "cap_pct", "land_millage", "improvement_millage",
               "assessed_to_cost", "abatement_share"),
-    "market": ("union_factor", "cost_index", "cost_index_elevator"),
+    "market": ("union_factor", "cost_index", "cost_index_elevator", "rent_factor"),
 }
 CLASS_MAPS = ("class_millage", "class_cap_pct")
-ALLOWED_SLIDERS = {"theta", "roc_threshold"}
+ALLOWED_SLIDERS = {"theta", "responsiveness"}
 
 
 def _sourced(raw, where: str, problems: list) -> Optional[Sourced]:
@@ -119,6 +123,15 @@ def parse_config(data: dict) -> CityConfig:
         for key in OPTIONAL[section]:
             if key in block and block[key] is not None:
                 vals[key] = _sourced(block[key], f"{section}.{key}", problems)
+
+    for key in ("conversion_slope", "conversion_slope_se"):
+        if data.get(key) is not None:
+            vals[key] = _sourced(data[key], key, problems)
+    if ("conversion_slope" in vals) != ("conversion_slope_se" in vals):
+        problems.append("conversion_slope and conversion_slope_se go together")
+
+    if data.get("max_project_units") is not None:
+        vals["max_project_units"] = _sourced(data["max_project_units"], "max_project_units", problems)
 
     if "housing_units" not in data:
         problems.append("housing_units is required")

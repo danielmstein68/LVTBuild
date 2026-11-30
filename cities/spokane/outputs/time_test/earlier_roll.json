@@ -1,0 +1,22 @@
+{
+ "source": "https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ValueComparison/FeatureServer/0",
+ "start_year": 2021,
+ "end_year": 2025,
+ "values": {
+  "bbox_records": 99161,
+  "tax_year": {
+   "2021": 99161
+  },
+  "asmt_year": {
+   "2022": 99161
+  },
+  "in_city": 75720,
+  "tax_code_area_0010": 67676
+ },
+ "roll_from_earlier_values": {
+  "earlier_parcels": 75720,
+  "matched_today": 74825,
+  "earlier_ids_gone": 895,
+  "built_since_start": 737
+ }
+}

@@ -16,9 +16,9 @@ from test_run_city import BASE, CONFIG, COSTS, RULES, parcels
 def test_parcel_rents_scale_and_clip():
     bg = pd.Series({"A": 1000, "B": 2000, "C": 400, "D": -666666666})
     # Reference = median of valid block groups (1000, 2000, 400) = 1000.
-    # A: 1.0; B: 2.0 clipped to 1.5; C: 0.4 clipped to 0.9; D and missing: city rent.
+    # A: 1.0; B: 2.0 clipped to 1.25; C: 0.4 clipped to 0.9; D and missing: city rent.
     rent, source = parcel_rents(pd.Series(["A", "B", "C", "D", None]), bg, 1_500)
-    assert list(rent) == pytest.approx([1_500, 2_250, 1_350, 1_500, 1_500])
+    assert list(rent) == pytest.approx([1_500, 1_875, 1_350, 1_500, 1_500])
     assert list(source) == ["block_group", "block_group", "block_group", "city", "city"]
 
 
@@ -91,3 +91,60 @@ def test_match_report_is_json_safe():
     rep = match_report(pd.Series(["A", None]), pd.DataFrame({"zone_code": ["A"]}))
     json.dumps(rep)
     assert rep["top_unmatched"] == {"<missing>": 1}
+
+
+# --- ZIP-code rents (Zillow ZORI) ---------------------------------------------
+
+def zip_city():
+    """A sits in tract 01001000100 (mostly ZIP 11111); B carries its own ZIP 22222;
+    D (30 homes) is in tract 01001000200, ZIP 11111."""
+    from lvtbuild.rents import ZipRents
+    df = parcels()
+    df["block_group"] = ["010010001001", None, None, "010010002001", None, None]
+    df["zip_code"] = [None, "22222-1234", None, None, None, None]
+    df["existing_units"] = pd.array([pd.NA, 10, pd.NA, 30, pd.NA, pd.NA], dtype="Int64")
+    zr = ZipRents(rents=pd.Series({"11111": 1000.0, "22222": 2000.0}), month="2026-10-31",
+                  tract_zip=pd.Series({"01001000100": "11111", "01001000200": "11111"}))
+    return df, zr
+
+
+def test_zip_reference_is_home_weighted():
+    df, zr = zip_city()
+    # B: 10 homes at 2,000; D: 30 homes at 1,000 -> (20,000 + 30,000) / 40 = 1,250
+    assert zr.for_city(df).reference == pytest.approx(1_250)
+    assert list(zr.parcel_zips(df)) == ["11111", "22222", pd.NA, "11111", pd.NA, pd.NA]
+
+
+def test_zip_rents_scale_the_city_rent():
+    df, zr = zip_city()
+    r = run_city(df, RULES, CONFIG, COSTS, base=BASE, zip_rents=zr).parcels.set_index("parcel_id")
+    # A: 1,000 / 1,250 = 0.8 -> 2,800 x 0.8 = 2,240
+    assert r.loc["A", "rent_per_unit_month"] == pytest.approx(2_240)
+    assert r.loc["A", "rent_source"] == "zip"
+    assert r.loc["E", "rent_source"] == "city"  # no tract, no ZIP
+
+
+def test_zip_rents_clip_and_keep_city_reference_on_a_subset():
+    df, zr = zip_city()
+    zr = zr.for_city(df)  # reference 1,250 from the whole city
+    sub = df[df["parcel_id"] == "A"].copy()
+    sub["block_group"] = None
+    sub["zip_code"] = "22222"
+    r = run_city(sub, RULES, CONFIG, COSTS, base=BASE, zip_rents=zr).parcels
+    # 2,000 / 1,250 = 1.6, clipped to 1.5 -> 4,200 (not 1.0 from a subset-only reference)
+    assert r["rent_per_unit_month"].iloc[0] == pytest.approx(4_200)
+
+
+def test_parse_zori_and_tract_zip(tmp_path):
+    from lvtbuild.rents import parse_tract_zip, parse_zori
+    z = tmp_path / "zori.csv"
+    z.write_text("RegionID,SizeRank,RegionName,RegionType,2026-09-30,2026-10-31\n"
+                 "1,1,1234,zip,900,950\n2,2,22222,zip,1500,\n")
+    s, month = parse_zori(z)
+    assert month == "2026-10-31" and s.to_dict() == {"01234": 950.0}
+    assert parse_zori(z, "2026-09-30")[0].to_dict() == {"01234": 900.0, "22222": 1500.0}
+    t = tmp_path / "rel.txt"
+    t.write_text("﻿GEOID_ZCTA5_20|GEOID_TRACT_20|AREALAND_PART\n"
+                 "|01001000100|5\n11111|01001000100|10\n22222|01001000100|30\n"
+                 "33333|01001000200|7\n", encoding="utf-8")
+    assert parse_tract_zip(t).to_dict() == {"01001000100": "22222", "01001000200": "33333"}

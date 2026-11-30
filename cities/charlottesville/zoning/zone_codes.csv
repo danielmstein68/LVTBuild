@@ -1,0 +1,19 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+R-A,Residential A,7648,yes,multifamily: no
+R-B,Residential B,1694,yes,multifamily: by-right
+RN-A,Residential Core Neighborhood A,1378,yes,multifamily: no
+R-C,Residential C,1038,yes,multifamily: by-right
+RX-5,Residential Mixed Use 5,846,yes,multifamily: by-right
+CX-5,Corridor Mixed Use 5,639,yes,multifamily: by-right
+RX-3,Residential Mixed Use 3,529,yes,multifamily: by-right
+CX-3,Corridor Mixed Use 3,411,yes,multifamily: by-right
+DX,Downtown Mixed Use,408,yes,multifamily: by-right
+NX-10,Node Mixed Use 10,306,yes,multifamily: by-right
+CX-8,Corridor Mixed Use 8,235,yes,multifamily: by-right
+NX-3,Node Mixed Use 3,139,yes,multifamily: by-right
+CV,Civic,127,yes,multifamily: no
+NX-8,Node Mixed Use 8,121,yes,multifamily: by-right
+NX-5,Node Mixed Use 5,114,yes,multifamily: by-right
+CM,Campus,107,yes,multifamily: by-right
+IX-5,Industrial Flex 5,60,yes,multifamily: by-right
+IX-8,Industrial Flex 8,16,yes,multifamily: by-right

@@ -1,0 +1,48 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+R1,Residential 1,64869,True,rules row; multifamily by-right
+RMF,Residential Multifamily,3206,True,rules row; multifamily by-right
+R2,Residential 2,3101,True,rules row; multifamily by-right
+LI,Light Industrial,1525,True,rules row; multifamily conditional
+GC-70,General Commercial,1109,True,rules row; multifamily by-right
+RHD-35,Residential High Density,1007,True,rules row; multifamily by-right
+HI,Heavy Industrial,613,True,rules row; multifamily conditional
+O-35,Office,537,True,rules row; multifamily by-right
+CB-55,Community Business,506,True,rules row; multifamily by-right
+DTG,Downtown General,466,True,rules row; multifamily by-right
+CC2-DC,Center and Corridor Type 2,384,True,rules row; multifamily by-right
+CC2-EC,Center and Corridor Type 2,315,True,rules row; multifamily by-right
+RHD-55,Residential High Density,286,True,rules row; multifamily by-right
+NR-35,Neighborhood Retail,282,True,rules row; multifamily by-right
+GC-150,General Commercial,273,True,rules row; multifamily by-right
+OR-150,Office Retail,261,True,rules row; multifamily by-right
+CB-150,Community Business,240,True,rules row; multifamily by-right
+CC1-NC,Center and Corridor Type 1,224,True,rules row; multifamily by-right
+CC1-EC,Center and Corridor Type 1,203,True,rules row; multifamily by-right
+RMF-40,Residential Multifamily,191,True,rules row; multifamily by-right
+DTU,Downtown University,188,True,rules row; multifamily by-right
+RHD-75,Residential High Density,184,True,rules row; multifamily by-right
+CC1-DC,Center and Corridor Type 1,176,True,rules row; multifamily by-right
+OR-55,Office Retail,168,True,rules row; multifamily by-right
+DTC,Downtown Core,160,True,rules row; multifamily by-right
+DTS,Downtown South,147,True,rules row; multifamily by-right
+CC4-DC,Mixed Use Transition,146,True,rules row; multifamily by-right
+CA1,Context Area 1,126,False,Context Area 1 (South Logan TOD plan area); standards not extracted
+RHD-70,Residential High Density,124,True,rules row; multifamily by-right
+DTG-70,Downtown General,90,True,rules row; multifamily by-right
+CC4-EC,Mixed Use Transition,58,True,rules row; multifamily by-right
+OR-35,Office Retail,56,True,rules row; multifamily by-right
+RA,Residential Agricultural,55,True,rules row; multifamily no
+GC-75,General Commercial,18,True,rules row; multifamily by-right
+CC2-NC,Center and Corridor Type 2,17,True,rules row; multifamily by-right
+DTC-100,Downtown Core,13,True,rules row; multifamily by-right
+CC4-NC,Mixed Use Transition,9,True,rules row; multifamily by-right
+O-55,Office,5,True,rules row; multifamily by-right
+OR-40,Office Retail,4,True,rules row; multifamily by-right
+CB-70,Community Business,3,True,rules row; multifamily by-right
+O-150,Office,3,True,rules row; multifamily by-right
+DTG-150,Downtown General,2,True,rules row; multifamily by-right
+DTG-100,Downtown General,2,True,rules row; multifamily by-right
+OR-70,Office Retail,2,True,rules row; multifamily by-right
+NR-55,Neighborhood Retail,1,True,rules row; multifamily by-right
+NR-40,Neighborhood Retail,1,True,rules row; multifamily by-right
+,,1,False,"parcel point not inside any zoning polygon (right-of-way, river, or boundary slivers)"

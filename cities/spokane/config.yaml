@@ -1,0 +1,74 @@
+city: spokane
+name: Spokane, WA
+lvtshift_city: spokane
+year: 2026
+
+taxes:
+  current_millage:
+    value: 10.144
+    source: >-
+      UNREVIEWED: Spokane County Assessor parcel data file 'millage_info' (ArcGIS item b25b823c4bba48b49666251a50efdecd),
+      tax_year 2026 total levy rate for tax code area 0010 (City of Spokane / Spokane SD 81), 10.144223 per $1,000 of
+      assessed value; this is the consolidated rate of all levies (state school, county, city, SD81, library, EMS, etc.).
+      Washington assesses at 100% of true and fair value (RCW 84.40.030), so it is also per $1,000 of market value.
+      Checked against 2026 ad valorem charges in the Assessor 'charge_info' file: Five-Plus Unit parcels pay an
+      aggregate 10.34 per $1,000 of taxable value (see backtest_notes.md). No per-parcel cap or class rates in WA
+      (the 1% limit applies to levy totals). The MFTE exemption is entered separately as abatement_share.
+  reform_ratio:
+    value: 4
+    source: >-
+      UNREVIEWED: brief default of 4. The LVTShift Spokane model states no split-rate ratio; it models a 60% improvement
+      exemption with a $100,000 floor on four levies (SD081 B&I, SD081 General, Spokane General, Spokane General Senior Lift).
+  abatement_share:
+    value: 0.50
+    source: >-
+      UNREVIEWED: measured. Spokane Multiple-Family Tax Exemption (MFTE, RCW 84.14, SMC 08.15; 8-, 12- and 20-year
+      exemptions of the residential improvement value in designated target areas). In the Assessor 2026 parcel layer,
+      87 taxable, market-rate (no DOR/GOVT exemption, not institutional or senior-care lodging) apartment parcels with
+      5+ finished units built 2016-2025: 47 (54%) carry exemption code MFUH; mean exempt share of building value
+      (exmp_amt / (assessed_amt - land_value), clipped to 0-1) over all 87 = 0.504 (median 0.82; value-weighted 0.60).
+      Land stays taxed under MFTE, matching how the model applies the abatement to the building's tax only.
+
+market:
+  rent_per_unit_month:
+    value: 1591
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (City_zori_uc_sfrcondomfr_sm_month.csv, downloaded 2026-11-24), Spokane city,
+      October 2026 (latest month): $1,446.69, x 1.10 new-construction premium (Census SOMA Q4 2025 new-apartment
+      median $2,034 / US ZORI all homes Q4 2025 $1,856; data/defaults/fix_round_research.md section 4) = $1,591.
+      Round 1 used ACS B25111 built-2020+ median gross rent $1,637.
+  wage_index:
+    value: 1.098
+    source: >-
+      UNREVIEWED: not used when cost_index is set (kept because the schema requires it). BLS OEWS May 2025 annual
+      mean wage, SOC 47-0000: Spokane-Spokane Valley WA MSA (44060) $71,760 / U.S. $65,360 = 1.098 (BLS API series
+      OEUM004406000000047000004 and OEUN000000000000047000004).
+  cost_index:
+    value: 1.018
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits (11/5/2024), Spokane locality p.88, walkup 2-BR HCC $162,420 /
+      median of 388 localities $159,532 = 1.018 (data/defaults/hud_cost_index.csv).
+  cost_index_elevator:
+    value: 1.020
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Spokane locality p.88, elevator 2-BR HCC $192,268 / median $188,497
+      = 1.020 (data/defaults/hud_cost_index.csv).
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: no prevailing wage requirement for private market-rate housing in Washington (RCW 39.12 covers public works)."
+  cap_rate:
+    value: 0.057
+    source: >-
+      UNREVIEWED: rule 2 (Northmarq publishes no free Spokane or Washington multifamily report: none found on
+      northmarq.com/insights/research or by search, 2026-11-24). Kidder Mathews Simon|Anderson Multifamily Team,
+      '2026 Q4 Market Dynamics', Eastern Washington multifamily market study (published 2026-11-18), p.6 'Sales
+      velocity': cap rate for 50+ unit buildings built 2010-current, 2026 YTD = 5.7% (the newest, largest class shown;
+      used as the Class A figure). Method stated on p.12: sales of all market-rate apartment buildings with 5+ units in
+      20 Eastern WA counties; sources CoStar, SCOUT (Spokane County), Real Capital Analytics, team research. Same
+      report: Eastern WA all-ages 6.2% (Q3 2026); Spokane County all-ages Q3 2026 6.3%.
+      https://kidder.com/wp-content/uploads/trend_article/4Q2026-Eastern-WA-Multifamily-Market-Study.pdf
+      Round 1 used the Spokane County all-ages 6.0% (Q3 2025).
+
+housing_units:
+  value: 102834
+  source: "UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, Spokane city (place 5367000): 102,834 +/- 1,015."

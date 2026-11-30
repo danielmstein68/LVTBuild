@@ -69,12 +69,17 @@ def allows_multifamily(rules: Mapping) -> bool:
 
 
 def density_cap_units(rules: Mapping, lot_area_sqft: float) -> Optional[int]:
+    """Fewest units allowed by density (units per acre, lot area per unit) and units
+    per lot. With `density_applies_above_sqft`, the two density limits apply only
+    on lots larger than that (some codes exempt small sites from density)."""
     caps = []
+    above = _num(rules, "density_applies_above_sqft")
+    density_applies = above is None or lot_area_sqft > above
     du_acre = _num(rules, "max_density_du_per_acre")
-    if du_acre:
+    if du_acre and density_applies:
         caps.append(math.floor(du_acre * lot_area_sqft / 43_560))
     per_unit = _num(rules, "min_lot_area_per_unit_sqft")
-    if per_unit:
+    if per_unit and density_applies:
         caps.append(math.floor(lot_area_sqft / per_unit))
     per_lot = _num(rules, "max_units_per_lot")
     if per_lot:
@@ -90,8 +95,13 @@ def fit_prototype(
     lot_depth_ft: Optional[float] = None,
     efficiency: float = 0.82,
     unit_size_sqft: float = 800.0,
+    max_units: Optional[int] = None,
 ) -> Optional[Fit]:
-    """Fit one prototype to one parcel within zoning, before parking, or None."""
+    """Fit one prototype to one parcel within zoning, before parking, or None.
+
+    `max_units`: no project larger than this (the city's largest recent project),
+    since what the market absorbs, not only zoning, limits project size.
+    """
     if not allows_multifamily(rules) or lot_area_sqft <= 0:
         return None
 
@@ -127,6 +137,8 @@ def fit_prototype(
 
     units = math.floor(gross * efficiency / unit_size_sqft)
     cap = density_cap_units(rules, lot_area_sqft)
+    if max_units is not None:
+        cap = max_units if cap is None else min(cap, max_units)
     if cap is not None and cap < units:
         # Build only what the cap allows; a smaller building, not a half-empty one.
         units = cap
@@ -176,12 +188,13 @@ def fit_options(
     unit_size_sqft: float = 800.0,
     lot_width_ft: Optional[float] = None,
     lot_depth_ft: Optional[float] = None,
+    max_units: Optional[int] = None,
 ) -> list[Fit]:
     """Every prototype that fits, with each way to park it."""
     out = []
     for proto in PROTOTYPES:
         fit = fit_prototype(proto, rules, lot_area_sqft, lot_width_ft, lot_depth_ft,
-                            efficiency, unit_size_sqft)
+                            efficiency, unit_size_sqft, max_units)
         if fit is not None:
             out.extend(with_parking(fit, lot_area_sqft, parking_per_unit,
                                     surface_sqft_per_space, efficiency, unit_size_sqft))

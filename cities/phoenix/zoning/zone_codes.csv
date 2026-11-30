@@ -1,0 +1,86 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+R1-6,SF Residential,195452,True,rules row
+R1-8,SF Residential,64432,True,rules row
+R1-10,SF Residential,48719,True,rules row
+R-3,MF Residential,42570,True,rules row
+R-2,MF Residential,32765,True,rules row
+R-4,MF Residential,13278,True,rules row
+C-2,Commercial,11724,True,rules row
+R-3A,MF Residential,11340,True,rules row
+R-5,MF Residential,10771,True,rules row
+S-1,SF Residential,9939,True,rules row
+R1-18,SF Residential,7749,True,rules row
+A-1,Industrial,6605,False,not in rules table (no residential rules extracted)
+RE-35,SF Residential,6553,True,rules row
+PCD,SF Residential,6207,False,planned development: standards set per case narrative; not modeled
+PUD,PUD,5508,False,planned development: standards set per case narrative; not modeled
+R1-14,SF Residential,5042,True,rules row
+R-4A,MF Residential,3969,False,not in rules table (no residential rules extracted)
+PAD-14,MF Residential,3916,False,planned development: standards set per case narrative; not modeled
+C-3,Commercial,3563,True,rules row
+A-2,Industrial,3295,False,not in rules table (no residential rules extracted)
+PAD-10,MF Residential,2854,False,planned development: standards set per case narrative; not modeled
+PAD-9,MF Residential,2747,False,planned development: standards set per case narrative; not modeled
+C-1,Commercial,2573,True,rules row
+RE-24,SF Residential,2382,True,rules row
+PAD-8,SF Residential,1904,False,planned development: standards set per case narrative; not modeled
+PAD-7,SF Residential,1742,False,planned development: standards set per case narrative; not modeled
+PAD-11,MF Residential,1520,False,planned development: standards set per case narrative; not modeled
+IND.PK.,Industrial,1464,False,not in rules table (no residential rules extracted)
+RE-43,SF Residential,1410,True,rules row
+PAD-13,MF Residential,1308,False,planned development: standards set per case narrative; not modeled
+PAD-6,SF Residential,1300,False,planned development: standards set per case narrative; not modeled
+PAD-12,MF Residential,1220,False,planned development: standards set per case narrative; not modeled
+C-O,Commercial,986,False,not in rules table (no residential rules extracted)
+PAD-15,MF Residential,908,False,planned development: standards set per case narrative; not modeled
+RH,Commercial,825,False,not in rules table (no residential rules extracted)
+CP/GCP,Industrial,605,False,not in rules table (no residential rules extracted)
+DTC-BCORE,Downtown Code,565,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+PAD-2,SF Residential,469,False,planned development: standards set per case narrative; not modeled
+PAD-5,SF Residential,392,False,planned development: standards set per case narrative; not modeled
+P-1,Commercial,389,False,not in rules table (no residential rules extracted)
+CP/BP,Industrial,369,False,not in rules table (no residential rules extracted)
+PSC,Commercial,336,False,not in rules table (no residential rules extracted)
+UR,MF Residential,324,False,not in rules table (no residential rules extracted)
+DTC-E-ROO,Downtown Code,298,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-S-ROO,Downtown Code,290,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-WARE,Downtown Code,273,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+C-O/G-O,Commercial,263,False,not in rules table (no residential rules extracted)
+DTC-ROOS,Downtown Code,257,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-W-EV,Downtown Code,253,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+R-O,Commercial,241,False,not in rules table (no residential rules extracted)
+DTC-GTWY,Downtown Code,208,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-E-EV,Downtown Code,189,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+PAD-4,SF Residential,168,False,planned development: standards set per case narrative; not modeled
+DTC-VANB,Downtown Code,145,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+MUA,Commercial,142,False,not in rules table (no residential rules extracted)
+WU T5:6,Commercial,123,True,rules row
+DTC-CENTP,Downtown Code,118,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+PAD-3,SF Residential,108,False,planned development: standards set per case narrative; not modeled
+WU T4:3,Commercial,102,True,rules row
+C-O/M-O,Commercial,95,False,not in rules table (no residential rules extracted)
+DTC-COM-2,Downtown Code,85,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+WU T5:5,Commercial,74,True,rules row
+DTC-EEVER,Downtown Code,72,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+RSC,Commercial,60,False,not in rules table (no residential rules extracted)
+DTC-TwnPk,Downtown Code,56,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+WU T5:7,Commercial,52,True,rules row
+S-2,Commercial,48,False,not in rules table (no residential rules extracted)
+DTC-McD-1,Downtown Code,48,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-BIO,Downtown Code,40,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-McD-2,Downtown Code,31,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+DTC-COMM1,Downtown Code,24,False,Downtown Code: height and density set by parcel-level regulating maps (Sec. 1202) not available as GIS; not modeled
+P-2,Commercial,24,False,not in rules table (no residential rules extracted)
+GC,Commercial,22,False,not in rules table (no residential rules extracted)
+FH,Non-Developable,21,False,not in rules table (no residential rules extracted)
+WU T6:22,Commercial,18,True,rules row
+WU T5:3,Commercial,18,True,rules row
+WU T4:2,Commercial,17,True,rules row
+WU T6:HWR,Commercial,14,True,rules row
+PSCOD,Commercial,10,False,not in rules table (no residential rules extracted)
+WU T3:2,Commercial,6,True,rules row
+WU T5:2,Commercial,6,True,rules row
+COUNTY,County,4,False,not in rules table (no residential rules extracted)
+GCP,Industrial,1,False,not in rules table (no residential rules extracted)
+WU T6:15,Commercial,1,True,rules row
+WU T6:7,Commercial,1,True,rules row

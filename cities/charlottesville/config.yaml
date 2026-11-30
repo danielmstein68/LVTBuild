@@ -1,0 +1,87 @@
+city: charlottesville
+name: Charlottesville, VA
+lvtshift_city: charlottesville
+year: 2026
+
+taxes:
+  # Charlottesville is an independent city: the city levy is the whole real estate bill
+  # (no county or separate school district; schools are funded from the city general fund).
+  # Virginia assesses real estate at 100% of fair market value (Va. Code 58.1-3201), so
+  # $0.99 per $100 of assessed value = 9.9 per $1,000 of market value. No cap applies.
+  current_millage:
+    value: 9.9
+    source: >-
+      UNREVIEWED: City of Charlottesville Ordinance #O-26-043 'To Establish the Annual Tax Levy for
+      Tax Year 2026', adopted 2026-04-09 (certifications PDF,
+      https://weblink.charlottesville.org/Public/0/edoc/810361/20260409Apr09_certs.pdf), Section 1:
+      real estate 'tax rate shall be $0.99 on every $100 of the assessed value' = 9.9 per $1,000.
+      Assessments are at 100% of fair market value (Va. Code 58.1-3201), so no ratio conversion.
+      No other overlapping real estate levy: independent city (no county), and the ordinance sets no
+      service-district levy. Not modeled: the ordinance's reduced $0.50/$100 rate on qualifying energy
+      efficient buildings (improvements only, limited by City Code ch. 30 art. V div. 4), the
+      stormwater utility fee (a fee, not a tax), and business personal property tax (rental-unit
+      furnishings are excluded by the ordinance). LVTShift's notebook uses the 2025 rate (9.8 mills);
+      the 2026 rate is one cent higher.
+  reform_ratio:
+    value: 4
+    source: >-
+      UNREVIEWED: LVTShift cities/charlottesville/model.ipynb, Step 5-6: the 4:1 split-rate scenario
+      (land_improvement_ratio=4.0) is the 'primary exhibit', revenue-neutral on the full city levy.
+
+  # assessed_to_cost is not set: the model measures it from recent market-rate apartment
+  # buildings (year built 2016-2025, 5+ units, not exempt, not LIHTC/subsidized).
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: Charlottesville does not routinely abate taxes on new market-rate apartments.
+      Virginia has no general new-construction abatement; the city's partial exemption for
+      rehabilitated structures (Va. Code 58.1-3220, City Code ch. 30) covers rehabilitation of
+      existing buildings, not new buildings, and the reduced energy-efficient rate is not modeled
+      (see current_millage). Virginia has no property tax classes or bill caps for real estate.
+
+market:
+  rent_per_unit_month:
+    value: 2252
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (City_zori_uc_sfrcondomfr_sm_month.csv), Charlottesville, VA,
+      October 2026 (latest month) $2,047 x 1.10 new-construction premium = $2,252, per SKILL.md
+      section 4 and data/defaults/fix_round_research.md section 4 (premium = Census SOMA Q4 2025
+      new-apartment median asking rent $2,034 / US ZORI $1,856). Round 1 used ACS B25111 built
+      2010-2019 ($1,785).
+  wage_index:
+    value: 0.9001
+    source: >-
+      UNREVIEWED: fallback only (cost_index below replaces it). BLS OEWS May 2025 annual mean wage, SOC 47-0000: Charlottesville VA MSA (16820)
+      $58,830 / U.S. $65,360 = 0.9001. BLS public API v1, series OEUM001682000000047000004 and
+      OEUN000000000000047000004, retrieved 2026-11-23.
+  cost_index:
+    value: 1.008
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits (11/5/2024), Charlottesville locality p.19, walk-up
+      2-BR HCC $160,781 / median of 388 localities $159,532 = 1.008 (data/defaults/hud_cost_index.csv).
+  cost_index_elevator:
+    value: 0.986
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Charlottesville p.19, elevator 2-BR HCC $185,835 /
+      median $188,497 = 0.986 (data/defaults/hud_cost_index.csv).
+  union_factor:
+    value: 1.0
+    source: >-
+      UNREVIEWED: no prevailing wage on private market-rate housing assumed (Virginia's prevailing wage
+      law covers public works contracts, not privately financed housing; not checked further).
+  cap_rate:
+    value: 0.050
+    source: >-
+      UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq; no Charlottesville metro report, so the
+      nearest Virginia metro report; Class A figure stated as a range, so its low end). Northmarq
+      Market Insights Q1 2026, Richmond multifamily, p.1 and p.4: 'Stabilized Class A assets are
+      trading at cap rates between 5.0% and 5.5%'
+      (https://www.northmarq.com/sites/default/files/docs/NMMarket-Insights-Q12026-Richmond.pdf);
+      the latest Richmond report found. Low end 5.0% used. Round 1 used the Q4 2025 midpoint, 5.25%.
+      Charlottesville is a smaller market with higher vacancy, so its cap rate may be higher.
+
+housing_units:
+  value: 21610
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, Charlottesville city, VA (place
+    5114968): 21,610 (MOE +/-86), from Census summary file acsdt5y2024-b25001.dat.

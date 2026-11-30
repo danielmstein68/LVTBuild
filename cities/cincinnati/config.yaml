@@ -1,0 +1,88 @@
+# Cincinnati, OH. UNREVIEWED: every value below was assembled by an agent and needs a person to check it.
+# Final run on the frozen model (b28b418). Values are on 100% market (appraised) value; Ohio assesses at 35%.
+city: cincinnati
+name: Cincinnati, OH
+lvtshift_city: cincinnati
+year: 2026
+
+taxes:
+  current_millage:
+    value: 28.90
+    source: >-
+      UNREVIEWED: Ohio Class II effective rate (apartments of 4+ units are taxed with commercial/industrial
+      property; no rollbacks), all overlapping levies in tax district 001 (City of Cincinnati / Cincinnati CSD).
+      Measured from bills: median of ANNUAL_TAXES / MKT_TOTAL_VAL over 4,592 apartment parcels (land-use classes
+      401-403, market value > $50k, no exemption or abatement in the Auditor's ExemptAbatedTif2025.xlsx) in the
+      CAGIS HAM_PARCELS layer (file dated 2026-01-02) = 28.90 per $1,000 of market value (IQR 28.86-29.10),
+      i.e. 82.57 effective mills on 35% assessed value. Round 1: same value (82.57 mills x 0.35). Not LVTShift's
+      6.1 mills, which is the city levy alone. No cap on Class II bills. This is the default class; the new
+      apartment building is in it.
+  class_millage:
+    class1:
+      value: 21.05
+      source: >-
+        UNREVIEWED: Ohio Class I (residential and agricultural real property, land-use classes 100-199 and 500-599,
+        incl. 1-3 family homes, condos and vacant residential land) has a lower effective rate after HB 920
+        reduction factors and the 10% / 2.5% rollbacks. Measured from bills: median ANNUAL_TAXES / MKT_TOTAL_VAL
+        over 68,293 Class I parcels (market value > $50k, no exemption or abatement), CAGIS HAM_PARCELS
+        2026-01-02 = 21.05 per $1,000 of market value (IQR 20.91-22.21). New this round (round 1 taxed every
+        parcel at the Class II rate).
+  abatement_share:
+    value: 0.68
+    source: >-
+      UNREVIEWED: measured from bills. City of Cincinnati CRA abatements (Ohio R.C. 3735.65-.70; Auditor
+      abatement code 710) are routine on new apartments. For the 37 recent market-rate apartment parcels
+      (new-building permit for 5+ units, certificate of occupancy 2016-2023 so the bill covers the finished
+      building; assessed building value > 0; LIHTC/CMHA/HOME, exempt, condominium, hotel and care parcels left
+      out), share of the full-rate building tax not charged = 1 - (ANNUAL_TAXES - MKTLND x 28.90/1000) /
+      (MKTIMP x 28.90/1000), clipped to 0-1: mean 0.675 (median 1.0; 22 of the 37 pay no building tax, 11 pay
+      the full rate; 25 carry an abatement in the relief file; recomputed in model.ipynb section 5).
+      Cross-check with the Auditor's ExemptAbatedTif2025.xlsx: abated value / building value, mean 0.62.
+      Measured in-term: CRA terms here run 10-15 years, so treating it as permanent in a stabilized
+      return overstates its lifetime value (a 15-year 100% abatement is worth about 60% of a permanent one at
+      a 6.5% discount rate). Round 1 had no abatement (0).
+  reform_ratio:
+    value: 4
+    source: "UNREVIEWED: LVTShift cities/cincinnati/model.ipynb, LAND_IMPROVEMENT_RATIO = 4.0"
+
+market:
+  rent_per_unit_month:
+    value: 1614
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes, Cincinnati city OH, Oct 2026 (latest month) $1,467.27 x 1.10
+      new-construction premium (Census SOMA Q4 2025 national new-apartment median asking rent / US ZORI, per
+      data/defaults/fix_round_research.md section 4) = $1,614. Zillow City_zori_uc_sfrcondomfr_sm_month.csv
+      (https://files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv,
+      downloaded 2026-11-24). Round 1 used ACS B25111 median gross rent, units built 2020+, $1,627.
+  wage_index:
+    value: 1.011
+    source: >-
+      UNREVIEWED: fallback only (cost_index below replaces it). BLS OEWS May 2025, SOC 47-0000 annual mean wage,
+      Cincinnati OH-KY-IN MSA $66,050 / U.S. $65,360 = 1.011.
+  cost_index:
+    value: 0.989
+    source: >-
+      UNREVIEWED: HUD 2024 public-housing TDC limits, Cincinnati locality (p.54), walk-up 2-BR HCC $157,823 /
+      median of 388 localities $159,532 (data/defaults/hud_cost_index.csv). New this round (round 1 used the
+      wage index).
+  cost_index_elevator:
+    value: 0.993
+    source: >-
+      UNREVIEWED: HUD 2024 TDC limits, Cincinnati (p.54), elevator 2-BR HCC $187,247 / median $188,497
+      (data/defaults/hud_cost_index.csv).
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: Ohio has no prevailing-wage requirement for privately financed market-rate housing."
+  cap_rate:
+    value: 0.065
+    source: >-
+      UNREVIEWED: rule 1 (Northmarq, low end of stated range; no Class A figure given). Northmarq Market
+      Insights Q1 2026 Midwest Multifamily, Cincinnati page (p.3): "In the past 12 months, cap rates on
+      multifamily sales have generally ranged between 6.5% and 7.0%" -> 6.5%
+      (https://www.northmarq.com/sites/default/files/docs/NMMarketInsights-Q12026-Midwest.pdf; latest Northmarq
+      report with a Cincinnati page found; no Q2/Q3 2026 Midwest or Cincinnati report located). Threshold =
+      6.5% + 1 point = 7.5%. Round 1 used the 6.75% midpoint of Northmarq Q4 2025's range.
+
+housing_units:
+  value: 160409
+  source: "UNREVIEWED: ACS 2020-2024 5-year, B25001 total housing units, Cincinnati city, Ohio (place 39-15000): 160,409 (MOE +/-1,350)."

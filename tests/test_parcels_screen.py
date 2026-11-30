@@ -59,6 +59,8 @@ def P(**kw):
     (dict(zone_code="XX"), "zone_not_in_rules"),
     (dict(zone_code="SF"), "no_by_right_multifamily"),
     (dict(is_exempt=True), "exempt"),
+    (dict(is_subsidized=True), "subsidized"),
+    (dict(property_category="Nursing Home"), "not_housing"),
     (dict(is_condo=True), "condo"),
     (dict(improvement_value=100_000, year_built=2020), "recent_construction"),
     (dict(lot_area_sqft=pd.NA), "no_lot_area"),

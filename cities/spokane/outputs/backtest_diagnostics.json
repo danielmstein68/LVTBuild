@@ -1,0 +1,111 @@
+{
+ "parcels": 81357,
+ "coverage": {
+  "lot_area_sqft": 1.0,
+  "land_use": 0.9999877084946593,
+  "property_category": 1.0,
+  "year_built": 0.8991850731959143,
+  "existing_units": 0.8500067603279373,
+  "is_exempt": 1.0,
+  "is_condo": 1.0,
+  "zone_code": 0.9999877084946593,
+  "block_group": 1.0,
+  "tax_class": 0.0,
+  "project_id": 0.9753555317919785,
+  "is_subsidized": 1.0
+ },
+ "prep": {
+  "apartment_records_under_construction": 293,
+  "sqft_per_unit_by_band": {
+   "(0, 1980)": 564,
+   "(1980, 2010)": 672,
+   "(2010, 9999)": 1074
+  },
+  "apartment_records_units_estimated": 2616
+ },
+ "calibration": {
+  "assessed_to_cost": 0.5907896329421956,
+  "assessed_source": "measured",
+  "assessed_projects": 86,
+  "max_project_units": 420,
+  "max_project_source": "measured",
+  "built_per_year": 314.5,
+  "left_out": {
+   "not_housing": 7,
+   "exempt": 70,
+   "subsidized": 5
+  },
+  "rent_factor": null,
+  "rent_source": "none",
+  "rent_projects": 0,
+  "rent_at_bound": false,
+  "conversion_slope": null,
+  "conversion_weight_own": 0.0,
+  "conversion_level": null,
+  "conversion_slope_se": null,
+  "base_rent": 1591.0
+ },
+ "projects_units_estimated": 62,
+ "recent_by_year": {
+  "count": {
+   "2016.0": 7,
+   "2017.0": 10,
+   "2018.0": 5,
+   "2019.0": 9,
+   "2020.0": 5,
+   "2021.0": 16,
+   "2022.0": 7,
+   "2023.0": 11,
+   "2024.0": 18,
+   "2025.0": 3
+  },
+  "sum": {
+   "2016.0": 289.0,
+   "2017.0": 238.0,
+   "2018.0": 129.0,
+   "2019.0": 169.0,
+   "2020.0": 194.0,
+   "2021.0": 404.0,
+   "2022.0": 306.0,
+   "2023.0": 702.0,
+   "2024.0": 652.0,
+   "2025.0": 62.0
+  }
+ },
+ "recent_by_zone": {
+  "count": {
+   "O-35": 7,
+   "RMF": 32,
+   "R1": 11,
+   "CC2-DC": 3,
+   "CB-150": 4,
+   "OR-55": 2,
+   "DTG": 2,
+   "CB-55": 5,
+   "DTU": 1,
+   "CC1-EC": 1,
+   "GC-70": 4,
+   "LI": 1,
+   "CC4-DC": 2,
+   "CC1-NC": 3,
+   "OR-150": 3
+  },
+  "sum": {
+   "O-35": 606.0,
+   "RMF": 517.0,
+   "R1": 298.0,
+   "CC2-DC": 248.0,
+   "CB-150": 207.0,
+   "OR-55": 170.0,
+   "DTG": 163.0,
+   "CB-55": 142.0,
+   "DTU": 134.0,
+   "CC1-EC": 114.0,
+   "GC-70": 108.0,
+   "LI": 97.0,
+   "CC4-DC": 82.0,
+   "CC1-NC": 79.0,
+   "OR-150": 51.0
+  }
+ }
+}

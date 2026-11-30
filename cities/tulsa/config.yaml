@@ -1,0 +1,85 @@
+city: tulsa
+name: Tulsa, OK
+lvtshift_city: tulsa
+year: 2026
+
+taxes:
+  # Per $1,000 of market (fair cash) value on a new market-rate apartment building.
+  # Oklahoma taxes real property on an assessed value = assessment ratio x fair cash value.
+  # Tulsa County real property ratio: 11%. Full stacked levy for the City of Tulsa inside
+  # Tulsa Public Schools (tax area T-1A / district I-1, urban code U14): 134.01 mills of assessed
+  # value. 134.01 x 0.11 = 14.741 per $1,000 market value.
+  # Oklahoma cities have no general-operations property tax; 134.01 already covers every
+  # taxing unit (school general/building/sinking, county general/health/library/EMS/sinking,
+  # city sinking fund, Tulsa Tech, TCC). Other school districts inside the city run
+  # 134.10 (Broken Arrow) to 141.38 (Jenks) mills, i.e. 14.75 to 15.55 per $1,000.
+  # No cap on the bill as a share of value applies; Oklahoma's 5% annual cap on growth in
+  # fair cash value of non-homestead property (Okla. Const. Art. 10 s.8B) limits later
+  # increases but does not change the first-year rate on a new building.
+  current_millage:
+    value: 14.741
+    source: >-
+      UNREVIEWED: 134.01 mills (2025 levies, fiscal year 2025-26, Tulsa County school district
+      I-1 Tulsa, city code U14; OSU Extension County Government Training Program, 'Mill Levy
+      Report Fiscal Year 2026', Table 72, extension.okstate.edu/.../mill-levy-report-fiscal-year-2026.pdf;
+      same 134.01 as the T-1A rate in LVTShift cities/tulsa/model.ipynb) times the Tulsa County
+      real-property assessment ratio of 11% of fair cash value (LVTShift tulsa model; Tulsa County
+      Assessor property record printout, cityoftulsa.org/media/16448/property-search-tulsa-county-assessor.pdf)
+      = 14.741 per $1,000 market value. 2026 levies were not yet published.
+  # assessed_to_cost: not set, so lvtbuild.run measures it from the city's recent
+  # (last 10 years, 5+ units, non-exempt, non-subsidized) apartment parcels.
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: Oklahoma has no routine property tax abatement for new market-rate apartments
+      (the 5-year ad valorem exemption, 68 O.S. s.2902, covers manufacturing and similar
+      facilities). Some downtown projects sit in tax increment districts, but TIF does not lower
+      the project's own bill.
+  reform_ratio:
+    value: 4
+    source: "UNREVIEWED: LVTShift cities/tulsa/model.ipynb, LAND_IMPROVEMENT_RATIO = 4.0 (revenue-neutral 4:1 split rate on the full bill)"
+
+market:
+  rent_per_unit_month:
+    value: 1385
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes, Tulsa city (City_zori_uc_sfrcondomfr_sm_month.csv),
+      Oct 2026 (latest month) $1,259 x 1.10 new-construction premium (Census SOMA Q4 2025 national
+      median asking rent for new apartments / US ZORI all homes, same quarter; see
+      data/defaults/fix_round_research.md section 4) = $1,385. Round 1 used ACS B25111 built
+      2020+ ($1,342). Cross-check: Northmarq Q2 2026 Tulsa Class A asking rent $1,364.
+  cost_index:
+    value: 0.904
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits (report dated 11/5/2024), Tulsa locality p.65,
+      walkup 2-BR HCC $144,241 / median of 388 localities $159,532 = 0.904
+      (data/defaults/hud_cost_index.csv). Replaces the BLS wage index.
+  cost_index_elevator:
+    value: 0.909
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Tulsa p.65, elevator 2-BR HCC $171,424 /
+      388-locality median $188,497 = 0.909 (data/defaults/hud_cost_index.csv).
+  wage_index:
+    value: 0.8637
+    source: >-
+      UNREVIEWED: BLS OEWS May 2025 annual mean wage, SOC 47-0000: Tulsa, OK MSA (46140)
+      $56,450 / U.S. $65,360 = 0.8637 (BLS API series OEUM004614000000047000004 and
+      OEUN000000000000047000004). Fallback only; cost_index replaces it.
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: Oklahoma repealed its prevailing wage law in 1995; none applies to private market-rate housing"
+  cap_rate:
+    value: 0.055
+    source: >-
+      UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq metro/state report, no Class A figure
+      stated, so low end of the stated range). Northmarq Market Insights Q2 2026, Oklahoma (Oklahoma City
+      and Tulsa) multifamily: 'Cap rates generally ranged between 5.5% and 6.5%, with well-located,
+      stabilized Class A assets trading closer to the lower end of the range'
+      (northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Tulsa-OKC.pdf). Low end of the
+      range used for Class A. Round 2 used the all-class midpoint, 6.0%.
+
+housing_units:
+  value: 192797
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, Tulsa city, OK
+    (place 4075000): 192,797 (MOE +/-886), Census summary file acsdt5y2024-b25001.dat.

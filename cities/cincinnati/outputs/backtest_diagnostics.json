@@ -1,0 +1,91 @@
+{
+  "bps_vs_found": [
+    {
+      "year": 2016,
+      "bldgs_5plus": 9,
+      "units_5plus": 564,
+      "projects_found": 8,
+      "units_found": 768.0
+    },
+    {
+      "year": 2017,
+      "bldgs_5plus": 13,
+      "units_5plus": 531,
+      "projects_found": 3,
+      "units_found": 208.0
+    },
+    {
+      "year": 2018,
+      "bldgs_5plus": 13,
+      "units_5plus": 624,
+      "projects_found": 2,
+      "units_found": 249.0
+    },
+    {
+      "year": 2019,
+      "bldgs_5plus": 7,
+      "units_5plus": 984,
+      "projects_found": 4,
+      "units_found": 431.0
+    },
+    {
+      "year": 2020,
+      "bldgs_5plus": 32,
+      "units_5plus": 718,
+      "projects_found": 7,
+      "units_found": 867.0
+    },
+    {
+      "year": 2021,
+      "bldgs_5plus": 16,
+      "units_5plus": 913,
+      "projects_found": 5,
+      "units_found": 503.0
+    },
+    {
+      "year": 2022,
+      "bldgs_5plus": 11,
+      "units_5plus": 676,
+      "projects_found": 3,
+      "units_found": 361.0
+    },
+    {
+      "year": 2023,
+      "bldgs_5plus": 13,
+      "units_5plus": 510,
+      "projects_found": 7,
+      "units_found": 1102.0
+    },
+    {
+      "year": 2024,
+      "bldgs_5plus": 2,
+      "units_5plus": 89,
+      "projects_found": 5,
+      "units_found": 354.0
+    },
+    {
+      "year": 2025,
+      "bldgs_5plus": 6,
+      "units_5plus": 419,
+      "projects_found": 9,
+      "units_found": 701.0
+    },
+    {
+      "year": "total",
+      "bldgs_5plus": 122,
+      "units_5plus": 6028,
+      "projects_found": 53,
+      "units_found": 5544.0
+    }
+  ],
+  "abatement_measurement": {
+    "projects": 37,
+    "bill_share_mean": 0.6745865019290953,
+    "relief_share_mean": 0.62358070280438
+  },
+  "candidate_roc_baseline_p10_p50_p90": [
+    0.053797866606132665,
+    0.07080083060200697,
+    0.08903899827513072
+  ]
+}

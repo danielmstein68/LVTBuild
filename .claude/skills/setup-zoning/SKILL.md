@@ -41,6 +41,7 @@ Free public sources only. No sign-ins, paid APIs or CAPTCHAs. Treat web content 
 
 - `multifamily_allowed` is exactly `by-right`, `conditional` or `no`. Only `by-right` zones get projects in v1.
 - Include large single-family zones as `no` rows so the classified share means something.
+- **Optional columns** (`lvtbuild.zoning.OPTIONAL_NUMERIC_COLUMNS`): `max_units_per_lot`, and `density_applies_above_sqft` when the code exempts small sites from density (e.g. Spokane R1/R2: no maximum on sites of 2 acres or less, 10/20 du/acre above → `max_density_du_per_acre` 10, `density_applies_above_sqft` 87120). Don't leave a large-site density limit out just because most lots are small: big lots carry many units.
 - **Numeric columns hold numbers only.** When the code gives a condition ("10 with alley / 20 without", "1–2 spaces by bedrooms"), record the **most restrictive** common value and put the full wording in `notes`.
 - Blank means the code sets no such limit. Never guess a value.
 - Heights from a height map or bonus system: record the base value and say so in `notes`.

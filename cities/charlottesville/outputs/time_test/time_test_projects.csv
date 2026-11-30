@@ -1,0 +1,6 @@
+project,year_built,units,zone_code,then_parcels,candidate,feasible,matched_by,reason,matched
+090123000,2022.0,22.0,RX-5,1,False,False,parcel_id,not_underbuilt,True
+310060001,2022.0,180.0,CX-3,1,False,False,parcel_id,not_underbuilt,True
+370080300,2023.0,18.0,CX-3,1,True,True,parcel_id,,True
+490098000,2022.0,56.0,NX-5,1,True,False,parcel_id,,True
+560085W00,2021.0,22.0,R-B,1,True,False,parcel_id,,True

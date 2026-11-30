@@ -1,0 +1,106 @@
+city: denver
+name: Denver, CO
+lvtshift_city: denver
+year: 2026
+
+taxes:
+  # Per $1,000 of market (actual) value on a new market-rate apartment building.
+  # Colorado taxes residential (incl. multifamily) on a fraction of actual value,
+  # with separate assessment rates for local government and school levies:
+  #   local:  27.328 mills x 6.8%  = 1.8583
+  #   school: 52.274 mills x 7.05% = 3.6853
+  #   total                        = 5.5436 per $1,000 market value
+  current_millage:
+    value: 5.5436
+    source: >-
+      UNREVIEWED: Denver Assessor FAQ (denvergov.org .../Assessors-Office/Assessment-FAQ):
+      2025 mill levies (payable 2026) 27.328 local incl. Urban Drainage + 52.274 DPS = 79.602
+      combined general levy; times Colorado 2026 residential assessment rates 6.8% local /
+      7.05% school (Colorado DPT pub 15-DPT-AR, '2026 Assessment Rates', via Larimer County
+      'Understanding Property Taxes in Colorado 2026'). 2026 levies not yet certified, so 2025
+      levies used. Excludes metro district / BID / GID levies, which many new projects carry,
+      and any 2026 residential actual-value reduction (small for an apartment building).
+      Round 2 check: the 181 recent (2016-2025) market-rate apartment parcels in the parcel layer
+      pay a median general-levy rate of 5.54 per $1,000 of actual value (assessed local and school
+      values x these levies), matching this figure; 59 of the 184 taxable recent apartment parcels
+      sit in special tax districts (TAX_DIST other than DENV) whose extra levies are left out.
+  reform_ratio:
+    value: 2
+    source: >-
+      UNREVIEWED: LVTShift cities/denver/model.ipynb sets land_to_impr_ratio = 2. Note LVTShift
+      applies it only to a downtown district (lvt_district); LVTBuild applies it citywide.
+
+  # assessed_to_cost: not set, so lvtbuild.run.measure_assessed_to_cost measures it from
+  # recent (2016-2025) taxable, non-subsidized 5+ unit buildings in the parcel table
+  # (year_built, existing_units, improvement_value all present). Value printed in model.ipynb.
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: Colorado and Denver have no routine property tax abatement for new
+      market-rate apartments. Measured check: the same 181 recent market-rate apartment
+      parcels pay a median general-levy rate of 5.54 per $1,000 of actual value
+      (27.328 x TAXABLE_AMT_LOCAL + 52.274 x TAXABLE_AMT_SCH) / APPRAISED_TOTAL_VALUE,
+      i.e. the full rate with no abatement.
+  new_building_class: residential
+  class_millage:
+    nonresidential_25:
+      value: 19.9005
+      source: >-
+        UNREVIEWED: parcels whose PROP_CLASS has a median local assessment ratio of 25%
+        (commercial, warehouse, most industrial; 2xxx and 4xxx). Colorado 2026 nonresidential assessment rate 25% on
+        both local and school levies x 2025 Denver levies (27.328 + 52.274 = 79.602 mills) =
+        19.90 per $1,000 actual value. Measured in the Denver parcel layer: PROP_CLASS 2xxx
+        assessed local / appraised = 0.250 (median), effective general-levy rate 19.9006
+        (median of 8,658 taxable parcels).
+    nonresidential_26:
+      value: 20.6965
+      source: >-
+        UNREVIEWED: parcels whose PROP_CLASS has a median local assessment ratio of 26%
+        (vacant land 0xxx, manufacturing 3xxx, 8xxx). Colorado 2026 rate 26% x 79.602 mills = 20.70 per
+        $1,000 actual value. Measured in the Denver parcel layer: PROP_CLASS 0xxx and 3xxx
+        assessed / appraised = 0.260, effective general-levy rate 20.6965 (median of 2,669 and
+        147 taxable parcels).
+
+market:
+  rent_per_unit_month:
+    value: 2020
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (City_zori_uc_sfrcondomfr_sm_month.csv), Denver city,
+      October 2026 (latest month): $1,836, x 1.10 new-construction premium (Census SOMA Q4 2025
+      new-apartment median $2,034 / US ZORI all homes Q4 2025 $1,856) = $2,020. Values from
+      data/defaults/fix_round_research.md section 4; re-downloaded 2026-11-24, October 2026 ($1,835.91) is still the latest month. Round 1 used ACS B25111 built-2020+ $2,220.
+  wage_index:
+    value: 1.0502
+    source: >-
+      UNREVIEWED: not used when cost_index is set (kept because the schema requires it). BLS OEWS May 2025 annual mean wage, SOC 47-0000: Denver-Aurora-Centennial MSA
+      (19740) $68,640 / U.S. $65,360 = 1.0502 (BLS API series OEUM001974000000047000004 and
+      OEUN000000000000047000004).
+  cost_index:
+    value: 0.996
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits (11/5/2024), Denver locality p.77, walkup 2-BR
+      HCC $158,940 / median of 388 localities $159,532 = 0.996 (data/defaults/hud_cost_index.csv).
+  cost_index_elevator:
+    value: 1.004
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Denver locality p.77, elevator 2-BR HCC $189,299 /
+      median $188,497 = 1.004 (data/defaults/hud_cost_index.csv).
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: no prevailing wage requirement on private market-rate housing in Denver assumed"
+  cap_rate:
+    value: 0.050
+    source: >-
+      UNREVIEWED: SKILL.md rule 1 (Northmarq metro report). Northmarq 'Denver Multifamily
+      Market Insights' Q4 2025 (NMMarketInsights-Q42025-Denver.pdf): the average cap rate
+      'finish[ed] 2025 at approximately 5.0%'. This is the latest Northmarq Denver report that
+      states a cap rate: the Q1, Q2 and Q3 2026 Denver reports give none (checked 2026-11-24).
+      It states no Class A figure and no range, so the single stated figure (its own low end)
+      is used. Round 3 used 4.70% from Apartment Loan Store, a lender table with no stated
+      method, which the rule now excludes.
+
+housing_units:
+  value: 359581
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, Denver city, CO
+    (place 0820000), from Census summary file acsdt5y2024-b25001.dat.

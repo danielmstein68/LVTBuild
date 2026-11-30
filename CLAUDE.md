@@ -17,12 +17,14 @@ python -m pytest
 
 ## Design rules (keep these)
 
+- **Build the tool, not city results.** LVTBuild must work for any city a user picks. Test cities are evidence about the tool: fix problems in shared code, skills or defaults, never by tuning or patching one city, and report patterns across cities rather than per-city results.
+
 - **Two channels, reported separately:** the cost channel (pro forma feasibility) and the land release channel (holding-cost squeeze). Never combine them into one number.
-- **Headline is units per year**, capped by the effect observed in split-rate cities.
-- **Three sliders, maximum:** capitalization share θ, feasibility threshold, land release scenario. Everything else is a fixed assumption in `lvtbuild/assumptions.py` with its source in the docstring.
+- **Headline is units per year** from a conversion curve (`lvtbuild/conversion.py`): each candidate parcel's yearly chance of being built rises with how far its best project clears the threshold, and depends on whether the lot is vacant and how big a project it holds (fitted per parcel, so margin's effect is measured holding those fixed; the reform moves only the margin). Headline = sum of units x (chance under the reform - chance today), net of homes replaced, capped by the effect observed in split-rate cities. The curve's slope is shared across cities (estimated from backtests over time, `lvtbuild/timetest.py`) and blended by precision with a city's own estimate when it has one; its level is set so today's chances add up to the city's actual pace of building. Each city is also calibrated from its own recent building (`run.calibrate_city`): largest project (a size cap), assessed-to-cost ratio, and rent level (the Zillow-based rent is scaled so half of recent market-rate projects, re-run as vacant lots, pencil today).
+- **Three sliders, maximum:** capitalization share θ, responsiveness (scales the conversion slope), land release scenario. The feasibility threshold is not a slider: under the curve it only shifts every margin, which the level absorbs. Everything else is a fixed assumption in `lvtbuild/assumptions.py` with its source in the docstring.
 - **Capitalization:** the parcel's price changes by `θ × Δannual tax on the parcel as it stands / r`, not by a share of the whole land value. Acquisition is land plus any existing building, plus demolition.
 - **Taxes include caps:** use the full effective rate on a new apartment building, including caps and levies outside them. Never copy a rate from LVTShift without checking it covers the whole bill.
-- **Rents stay at today's market level** in both runs. Pass-through to renters is an outcome, not a feasibility input.
+- **Rents stay at today's market level** in both runs. Neighborhood variation comes from Zillow ZIP-code rents; the level is calibrated per city, and the calibrated factor is always reported next to Zillow's rent. Pass-through to renters is an outcome, not a feasibility input.
 - **Results must be reproducible:** the same inputs give the same numbers.
 - **Free data only.** Paid cost data can't ship in the repo; it enters as a user-supplied file with a fixed schema.
 
