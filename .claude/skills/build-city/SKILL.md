@@ -35,6 +35,8 @@ Produces `cities/<city>/` with `config.yaml`, `model.ipynb` and `outputs/` (resu
 - Read the LVTShift notebook (`lvtbuild.lvtshift.lvtshift_city_notebook(city)`). Copy its data-loading cells: the ArcGIS endpoints, filters, joins and property categories. Do not copy its tax modeling.
 - Keep the geometry where possible (`get_feature_data_with_geometry`), so lot area and the zoning join work.
 - Map the city's columns onto the standard table (`lvtbuild.parcels`): `parcel_id`, `land_value`, `improvement_value`, plus whatever exists of `lot_area_sqft`, `land_use`, `property_category`, `year_built`, `existing_units`, `is_exempt`, `is_condo`, `zone_code`, `block_group`.
+- If the assessor publishes no unit counts for apartment buildings, estimate them from gross floor area with `lvtbuild.parcels.units_from_floor_area` (the model's own area per unit) and set `units_estimated` True on those parcels; the summary then reports the estimated share. Say so in the notes, and compare the pace with Census permits for 5+ unit buildings (estimates overcount buildings rented by the bed).
+- Check what `year_built` means: some assessors date a building from when they start valuing partly built work, 1–2 years before completion. Note it; don't shift years by hand.
 - Cache to `cities/<city>/data/` (gitignored).
 
 ### 3. Zoning join

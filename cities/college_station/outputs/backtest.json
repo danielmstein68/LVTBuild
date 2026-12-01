@@ -1,0 +1,44 @@
+{
+  "recall": {
+    "projects": 28,
+    "units": 6123.0,
+    "left_out": {
+      "not_housing": 0,
+      "exempt": 2,
+      "subsidized": 1,
+      "no_unit_count": 19
+    },
+    "share_in_by_right_zone": 0.6785714285714286,
+    "share_fit": 0.6785714285714286,
+    "share_feasible": 0.39285714285714285,
+    "share_feasible_low_cost": 0.6785714285714286,
+    "median_model_to_actual_units": 1.1992753623188406,
+    "roc_baseline": {
+      "p10": 0.06190627889961898,
+      "p50": 0.06500454799822505,
+      "p90": 0.07737904859869703,
+      "max": 0.07803450283336849
+    },
+    "exclude_reasons": {
+      "candidate": 19,
+      "no_by_right_multifamily": 9
+    }
+  },
+  "calibration": {
+    "candidates": 1010,
+    "candidate_roc_baseline": {
+      "p10": 0.04924315003908851,
+      "p50": 0.06146355575911996,
+      "p90": 0.0691810065315481,
+      "max": 0.08015141519156498
+    },
+    "baseline_feasible_parcels": 341,
+    "baseline_feasible_units": 6371.0,
+    "actual_units_per_year": 612.3,
+    "annual_conversion": 0.096107361481714,
+    "implied_build_out_years": 10.405030213947413,
+    "rent_factor": 1.112,
+    "rent_source": "measured",
+    "rent_projects": 19
+  }
+}

@@ -13,6 +13,8 @@ The goal is a tool that works in any city a user picks. Test cities are only for
 - [ ] **Put a unit estimate on the land release channel.** Today the land release channel is descriptive only: it reports which vacant or underused parcels face a higher holding cost and by how much, with no unit number. That's because there is no empirical anchor for how fast squeezed owners sell or build. It is never added to the cost channel headline.
   Open questions: is there evidence (for example from split-rate cities) on how quickly vacant land turns over or gets developed when holding costs rise? If we add an estimate, it should stay a separate number with its own range, not folded into units per year.
 
+- [ ] **Cities with no LVTShift model.** Let `/lvt-build` run where LVTShift has no city model (e.g. Dallas): load parcels and compute the current tax and the revenue-neutral split rates with LVTShift's own logic (its `lvt` functions and the model-city skill's steps), inside LVTBuild, without writing to the LVTShift repo.
+
 ## Testing accuracy
 
 Done:

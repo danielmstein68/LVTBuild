@@ -15,10 +15,13 @@ REQUIRED = ("parcel_id", "land_value", "improvement_value")
 OPTIONAL = (
     "lot_area_sqft", "land_use", "property_category", "year_built",
     "existing_units", "is_exempt", "is_condo", "zone_code", "block_group",
-    "tax_class", "project_id", "is_subsidized",
+    "tax_class", "project_id", "is_subsidized", "units_estimated",
 )
 NUMERIC = ("land_value", "improvement_value", "lot_area_sqft", "year_built", "existing_units")
-FLAGS = ("is_exempt", "is_condo", "is_subsidized")
+FLAGS = ("is_exempt", "is_condo", "is_subsidized", "units_estimated")
+"""`units_estimated`: True where `existing_units` is an estimate (e.g. from floor area,
+`units_from_floor_area`) rather than the assessor's count. The summary reports the
+share of recent units that were estimated."""
 SQFT_PER_SQM = 10.763910416709722
 
 NOT_HOUSING = ("hotel", "motel", "nursing", "assisted", "care", "hospital")
@@ -69,6 +72,20 @@ def standardize(raw: pd.DataFrame, fields: Mapping[str, Optional[str]]) -> pd.Da
         if out["lot_area_sqft"].isna().all():
             out["lot_area_sqft"] = lot_area_from_geometry(out)
     return out
+
+
+def units_from_floor_area(floor_area_sqft, a=None) -> pd.Series:
+    """Units estimated from a building's gross floor area, for assessors that publish
+    no unit counts: area / (the model's unit size / efficiency), rounded down, at
+    least 1 where there is floor area. Same gross area per unit the prototypes use, so
+    estimated and modeled units are on one basis. Overcounts buildings with small
+    units or rented by the bed (student housing); mark them `units_estimated`."""
+    from .assumptions import DEFAULT
+    a = a or DEFAULT
+    area = pd.to_numeric(pd.Series(floor_area_sqft), errors="coerce")
+    units = np.floor(area / (a.unit_size_sqft / a.efficiency))
+    units = units.where(~(area > 0) | (units >= 1), 1.0)
+    return units.where(area > 0).astype("Int64")
 
 
 def _to_bool(v):

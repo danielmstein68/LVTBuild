@@ -139,6 +139,23 @@ def test_city_history_counts_and_largest_project():
     assert h.left_out == {"not_housing": 0, "exempt": 0, "subsidized": 0, "no_unit_count": 0}
 
 
+def test_estimated_unit_share():
+    """G's 40 units are estimates, H's 12 counted: 40 / 52 of recent units estimated."""
+    from lvtbuild.history import city_history
+    df = city()
+    assert city_history(df, 2026).estimated_unit_share is None
+    df["units_estimated"] = (df["parcel_id"] == "G").astype("boolean")
+    assert city_history(df, 2026).estimated_unit_share == pytest.approx(40 / 52)
+
+
+def test_units_from_floor_area():
+    """Gross area per unit 800 / 0.82 = 975.6 sq ft: 30,000 -> 30 (30.75 rounded down);
+    500 -> 1 (at least one); 0 or missing -> unknown."""
+    from lvtbuild.parcels import units_from_floor_area
+    u = units_from_floor_area([30_000, 500, 0, None])
+    assert list(u[:2]) == [30, 1] and u[2:].isna().all()
+
+
 def test_exempt_project_without_units_counted_separately():
     from lvtbuild.history import city_history
     df = city()

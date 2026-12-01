@@ -1,0 +1,71 @@
+city: college_station
+name: College Station, TX
+lvtshift_city: college_station
+year: 2026
+taxes:
+  current_millage:
+    value: 19.07
+    source: >-
+      UNREVIEWED (rate confirmed by the user): 2025 adopted rates per $100 of taxable value, BCAD:
+      City of College Station 0.511872 + Brazos County 0.4197 + College Station ISD 0.9753 = 1.9070
+      per $100 = 19.07 per $1,000. Same three rates as LVTShift's college_station notebook. Checked
+      against apartments: 180 of 190 in-city apartment accounts (BCAD state code B1) carry exactly
+      these three taxing units (entity codes C2, G1, S2) and nothing else; 6 sit in Bryan ISD
+      instead, 3 are also in a TIRZ (no extra levy) and 1 in district MD2. In the 2025 certified export (APPRAISAL_ENTITY_INFO.TXT) every
+      one of the 47 non-exempt, non-LIHTC apartment accounts built 2014 or later has taxable value =
+      market value for all three units, so the effective rate on a new apartment building is the full
+      19.07 per $1,000 of market value. No cap: Texas's 20% circuit breaker on non-homestead property
+      (Tax Code 23.231) covers only property appraised at or under about $5M, below a new apartment
+      building's value.
+  reform_ratio:
+    value: 2
+    source: >-
+      UNREVIEWED: LVTShift cities/college_station/model.ipynb, MODEL_TYPE 'split_rate_2to1',
+      LAND_IMPROVEMENT_RATIO 2.0.
+  abatement_share:
+    value: 0.0
+    source: >-
+      UNREVIEWED: no routine abatement of new market-rate apartments in College Station; measured: all
+      47 non-exempt apartment accounts built 2014+ are taxed on full market value (see current_millage).
+      Fully exempt public-facility-corporation deals (e.g. Texas Essential Housing PFC, 1711 Harvey
+      Mitchell) are left out as exempt, not modeled as abatements.
+market:
+  rent_per_unit_month:
+    value: 1930
+    source: >-
+      UNREVIEWED: Zillow ZORI all homes (City_zori_uc_sfrcondomfr_sm_month.csv, downloaded 2026-12-01),
+      College Station, TX, October 2026 (latest month): $1,754.90, x 1.10 new-construction premium
+      (Census SOMA Q4 2025 / US ZORI; data/defaults/fix_round_research.md section 4) = $1,930.
+  wage_index:
+    value: 0.7752
+    source: >-
+      UNREVIEWED: not used when cost_index is set (kept because the schema requires it). BLS OEWS May
+      2025 annual mean wage, SOC 47-0000, College Station-Bryan MSA $50,670 (OEUM001778000000047000004)
+      / U.S. $65,360 (OEUN000000000000047000004), BLS public API v1, retrieved 2026-12-01.
+  cap_rate:
+    value: 0.055
+    source: >-
+      UNREVIEWED: rule 1 (Northmarq), nearest Texas metro report: Northmarq publishes no College
+      Station-Bryan or Texas-wide report; Houston (about 95 miles) is the nearest metro it covers.
+      Northmarq Market Insights Q2 2026, Houston Multifamily (NMMarketInsights-Q22026-Houston.pdf,
+      p.4; the latest, Q3 2026 not posted): "During 2026, cap rates have generally ranged between 5.5%
+      and 6.5%". No Class A figure stated, so the low end of the range.
+  cost_index:
+    value: 0.912
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Waco locality (nearest of the listed Texas localities;
+      College Station/Bryan is not listed), p.68, walkup 2-BR HCC $145,424 / median of 388 localities
+      $159,532 = 0.912.
+  cost_index_elevator:
+    value: 0.903
+    source: >-
+      UNREVIEWED: HUD PIH 2024 Unit TDC Limits, Waco locality p.68, elevator 2-BR HCC $170,174 /
+      median $188,497 = 0.903.
+  union_factor:
+    value: 1.0
+    source: "UNREVIEWED: no prevailing wage requirement on private market-rate housing in Texas."
+housing_units:
+  value: 51494
+  source: >-
+    UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, College Station city, TX (place
+    4815976): 51,494 (MOE +/-696), Census summary file acsdt5y2024-b25001.dat.

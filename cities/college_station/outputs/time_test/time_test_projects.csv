@@ -1,0 +1,9 @@
+project,year_built,units,zone_code,then_parcels,candidate,feasible,matched_by,reason,matched
+318 BEAR ROCK LLC | 2021,2021.0,48.0,PDD,1.0,False,False,parcel_id,no_by_right_multifamily,True
+950 TL MIDTOWN LLC | 2021,2021.0,224.0,PDD,,False,False,,,False
+CITY HEIGHTS ENCINO #1 LLC ET AL | 2019,2019.0,368.0,MF,1.0,False,False,parcel_id,no_land_value,True
+COLLEGE STATION PROPERTIES II KP6 LLC | 2022,2022.0,316.0,NG - 1,1.0,True,False,parcel_id,,True
+COLLEGE STATION PROPERTIES KP6 LLC | 2021,2021.0,379.0,NG - 1,1.0,True,False,spatial,,True
+CS HARVEY LTD | 2023,2023.0,297.0,MF,,False,False,,,False
+HAYDEN CAPROCK LLC | 2019,2019.0,320.0,MF,1.0,True,False,parcel_id,,True
+WEST SHORE LAKE WALK LLC | 2020,2020.0,399.0,MF,1.0,False,False,parcel_id,no_land_value,True

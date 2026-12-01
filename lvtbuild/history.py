@@ -98,6 +98,9 @@ class CityHistory:
     """Largest recent market-rate project (units)."""
     left_out: dict
     """Recent projects left out: not housing / exempt / subsidized."""
+    estimated_unit_share: Optional[float] = None
+    """Share of the recent market-rate units whose count is an estimate
+    (`units_estimated`); None when the data has no such flag."""
 
 
 def vacant_sites(projects: pd.DataFrame) -> pd.DataFrame:
@@ -128,11 +131,16 @@ def city_history(parcels: pd.DataFrame, year: int, window_years: int = WINDOW_YE
     }
     market = window[(units >= min_units).fillna(False) & ~not_market]
     mu = pd.to_numeric(market.get("existing_units"), errors="coerce")
+    est = None
+    if "units_estimated" in market and market["units_estimated"].notna().any() and mu.sum():
+        flag = market["units_estimated"].astype("boolean").fillna(False).astype(bool)
+        est = float(mu[flag].sum() / mu.sum())
     return CityHistory(
         projects=market,
         built_per_year=float(mu.sum()) / window_years,
         max_project_units=int(mu.max()) if len(mu) and mu.notna().any() else None,
         left_out=left_out,
+        estimated_unit_share=est,
     )
 
 

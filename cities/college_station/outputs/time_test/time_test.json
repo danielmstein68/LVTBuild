@@ -1,0 +1,134 @@
+{
+  "start_year": 2019,
+  "end_year": 2025,
+  "zoning_changed_since_start": null,
+  "zones_changed": [],
+  "zoning_as_of": 2019,
+  "zones_unknown": [
+    "REZONED_SINCE_2019"
+  ],
+  "rules_until": null,
+  "end_year_requested": null,
+  "q1": {
+    "under_construction_at_start": 0,
+    "in_rezoned_zones": 0,
+    "in_zones_unknown": 3,
+    "projects": 8,
+    "units": 2351.0,
+    "matched": 6,
+    "share_on_feasible": 0.0,
+    "units_share_on_feasible": 0.0,
+    "share_on_candidates": 0.5,
+    "units_share_in_inferred_rules": 1.0,
+    "not_candidate_reasons": {
+      "no_land_value": 2,
+      "no_by_right_multifamily": 1
+    }
+  },
+  "q2": {
+    "candidates": 650,
+    "feasible": 125,
+    "share_built_feasible": 0.0,
+    "share_built_infeasible": 0.005714285714285714,
+    "ratio": 0.0
+  },
+  "q3": {
+    "all_feasible": {
+      "parcels": 125,
+      "built": 0,
+      "share_built": 0.0,
+      "model_units": 4729.0,
+      "built_units": 0.0,
+      "units_per_year_per_100": 0.0
+    },
+    "by_margin": {
+      "barely (0-1 pt)": {
+        "parcels": 125,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 4729.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "infeasible": {
+        "parcels": 525,
+        "built": 3,
+        "share_built": 0.005714285714285714,
+        "model_units": 8446.0,
+        "built_units": 1015.0,
+        "units_per_year_per_100": 1.7167890125503198
+      }
+    },
+    "by_site": {
+      "has a building": {
+        "parcels": 83,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 2177.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "vacant": {
+        "parcels": 42,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 2552.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      }
+    },
+    "by_zone": {
+      "MF": {
+        "parcels": 36,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 2417.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "MU": {
+        "parcels": 1,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 130.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NG - 1": {
+        "parcels": 4,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 39.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NG - 2": {
+        "parcels": 5,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 678.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "NG - 3": {
+        "parcels": 31,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 520.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "R - 6": {
+        "parcels": 48,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 945.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      }
+    },
+    "barely_vs_all": null,
+    "built_projects_on_candidates": 3,
+    "slope_fit": null
+  }
+}

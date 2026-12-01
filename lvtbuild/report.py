@@ -177,6 +177,13 @@ def idle_capacity_share(parcels, cal) -> float | None:
     return float(units[idle].sum() / units.sum())
 
 
+def estimated_units_line(cal) -> str:
+    return (f"- **{cal.estimated_unit_share:.0%} of recent units are estimates**, not the "
+            "assessor's counts (e.g. from floor area), so the pace of building, the largest "
+            "project and the rent calibration are approximate. Buildings with small units or "
+            "rented by the bed are overcounted.")
+
+
 def coverage_line(cal) -> str:
     c = cal.coverage
     if not c or not c["units"]:
@@ -250,6 +257,7 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         + (f"{cal.built_per_year:,.0f}, of which {cal.modeled_per_year or 0:,.0f} in zones the "
            "model covers (the pace the headline is set to)" if cal.built_per_year else "none on record"),
         coverage_line(cal),
+        *([estimated_units_line(cal)] if cal.estimated_unit_share else []),
         f"- Largest recent project: "
         + (f"{cal.max_project_units:,} units ({cal.max_project_source}); no model project is larger"
            if cal.max_project_units else "none on record; project size not limited"),

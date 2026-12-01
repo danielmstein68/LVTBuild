@@ -70,6 +70,7 @@ class CityCalibration:
     conversion_slope_se: Optional[float] = None
     base_rent: Optional[float] = None    # the config (Zillow-based) city rent
     coverage: Optional[dict] = None      # recent building by zone status (history.coverage)
+    estimated_unit_share: Optional[float] = None  # share of recent units that are estimates
 
     @property
     def modeled_per_year(self) -> Optional[float]:
@@ -178,7 +179,8 @@ def calibrate(parcels: pd.DataFrame, config: CityConfig, base_costs: dict[str, f
         cap_src = "measured" if cap is not None else "none"
     built = hist.built_per_year if len(hist.projects) else None
     cal = CityCalibration(ratio, src, n, cap, cap_src, built, hist.left_out,
-                          base_rent=config.rent_per_unit_month.value)
+                          base_rent=config.rent_per_unit_month.value,
+                          estimated_unit_share=hist.estimated_unit_share)
     if config.rent_factor is not None:
         cal.rent_factor, cal.rent_source = config.rent_factor.value, "config"
     return cal
