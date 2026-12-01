@@ -5,7 +5,8 @@
     "left_out": {
       "not_housing": 3,
       "exempt": 3,
-      "subsidized": 1
+      "subsidized": 1,
+      "no_unit_count": 0
     },
     "share_in_by_right_zone": 1.0,
     "share_fit": 0.9696969696969697,

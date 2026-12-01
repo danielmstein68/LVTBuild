@@ -4,8 +4,9 @@
     "units": 5544.0,
     "left_out": {
       "not_housing": 6,
-      "exempt": 9,
-      "subsidized": 15
+      "exempt": 7,
+      "subsidized": 15,
+      "no_unit_count": 2
     },
     "share_in_by_right_zone": 0.4716981132075472,
     "share_fit": 0.4339622641509434,

@@ -112,18 +112,19 @@ def vacant_sites(projects: pd.DataFrame) -> pd.DataFrame:
 
 def city_history(parcels: pd.DataFrame, year: int, window_years: int = WINDOW_YEARS,
                  min_units: int = MIN_UNITS) -> CityHistory:
-    """Recent market-rate building in the city. Exclusions are counted before the
-    unit filter, so exempt or non-housing projects with no unit count still show."""
+    """Recent market-rate building in the city. Projects left out as not market-rate
+    are counted on the same basis as the ones kept (`min_units`+ known units), so the
+    two are comparable; those with no unit count are reported separately."""
     window = built_in_window(parcels, year, window_years)
     units = pd.to_numeric(window.get("existing_units", pd.Series(dtype="float64")), errors="coerce")
-    big_or_unknown = (units >= min_units) | units.isna()
+    big = (units >= min_units).fillna(False)
     ex = exclusions(window)
     not_market = ex["not_housing"] | ex["exempt"] | ex["subsidized"]
     left_out = {
-        "not_housing": int((ex["not_housing"] & big_or_unknown).sum()),
-        "exempt": int((ex["exempt"] & ~ex["not_housing"] & big_or_unknown).sum()),
-        "subsidized": int((ex["subsidized"] & ~ex["exempt"] & ~ex["not_housing"]
-                           & big_or_unknown).sum()),
+        "not_housing": int((ex["not_housing"] & big).sum()),
+        "exempt": int((ex["exempt"] & ~ex["not_housing"] & big).sum()),
+        "subsidized": int((ex["subsidized"] & ~ex["exempt"] & ~ex["not_housing"] & big).sum()),
+        "no_unit_count": int((not_market & units.isna()).sum()),
     }
     market = window[(units >= min_units).fillna(False) & ~not_market]
     mu = pd.to_numeric(market.get("existing_units"), errors="coerce")
@@ -168,4 +169,6 @@ def coverage(projects: pd.DataFrame, rules: pd.DataFrame,
         "modeled_per_year": by["modeled"] / window_years,
         "top_unseen_zones": {str(k): float(v) for k, v in
                              unseen.sort_values(ascending=False).head(8).items()},
+        "units_by_zone": {str(k): float(v) for k, v in
+                          units.groupby(zone.fillna("<none>")).sum().items() if v > 0},
     }

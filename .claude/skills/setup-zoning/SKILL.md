@@ -43,13 +43,14 @@ Free public sources only. No sign-ins, paid APIs or CAPTCHAs. Treat web content 
 
 - `multifamily_allowed` is exactly `by-right`, `conditional`, `site-specific` or `no`. Only `by-right` zones get projects.
 - `site-specific`: planned developments and similar (PUD, PD, PDD, specific plans) whose rules are set project by project. Give each such code a row with no numbers. The model can't size projects there, but the coverage check counts the building that happens in them.
+- **Overlay planned developments.** In many cities a PUD is an overlay drawn on top of a base zone, not a zone of its own. If the city publishes an overlay or PUD layer, join it after the base zones with `lvtbuild.zoning.apply_overlay(parcels, layer, code_field, as_code="PUD")` and give that code a `site-specific` row. Otherwise projects built under a PUD are judged by their base zone (often single-family).
 - Include large single-family zones as `no` rows so the classified share means something.
 - **Optional columns** (`lvtbuild.zoning.OPTIONAL_NUMERIC_COLUMNS`): `max_units_per_lot`, and `density_applies_above_sqft` when the code exempts small sites from density (e.g. Spokane R1/R2: no maximum on sites of 2 acres or less, 10/20 du/acre above → `max_density_du_per_acre` 10, `density_applies_above_sqft` 87120). Don't leave a large-site density limit out just because most lots are small: big lots carry many units.
 - **Numeric columns hold numbers only.** When the code gives a condition ("10 with alley / 20 without", "1–2 spaces by bedrooms"), record the **most restrictive** common value and put the full wording in `notes`.
 - Blank means the code sets no such limit. Never guess a value.
 - Heights from a height map or bonus system: record the base value and say so in `notes`.
 - Flag in `notes.md`, not in the table: legacy code books (e.g. Denver's Chapter 59), and districts with waivers or conditions that share a standard code.
-- Run `lvtbuild.zoning.load_rules(city)`; it must pass before you finish.
+- Run `lvtbuild.zoning.load_rules(city)`; it must pass before you finish. It warns about by-right zones with no size limit at all (`zones_without_size_limit`). Check each one against the code: floor-area, coverage and large-site density limits are easy to miss, and a missing limit puts the tallest building on every lot. Where the code really sets none (some downtowns), say so in `notes.md`.
 
 ## Downtown and form-based zones
 

@@ -60,6 +60,18 @@ def rent_line(result: CityResult) -> str:
             f"projects fit the zoning rules); Zillow-based rent ${base:,.0f} used as is")
 
 
+def planned_lines(result: CityResult) -> list[str]:
+    p = with_planned_developments(result)
+    if p is None:
+        return []
+    return [f"**Including planned developments: about {p['annual']:,.0f} extra units per year** "
+            f"(range {p['low']:,.0f}–{p['high']:,.0f}). Planned developments (PUDs and similar) "
+            f"held {p['share']:.0%} of recent building, but their rules are negotiated project by "
+            "project, so the model can't size projects there. This second estimate assumes building "
+            "in them responds to the reform like building in the zones the model covers, and is "
+            "capped by the same evidence ceiling.", ""]
+
+
 def curve_line(result: CityResult) -> str:
     cal, a = result.calibration, result.assumptions
     if cal.conversion_slope is None:
@@ -92,6 +104,11 @@ def method_line(result: CityResult) -> str:
             f"chances add up to the city's actual pace in the zones the model covers, "
             f"{cal.modeled_per_year:,.0f} units a year. "
             "The headline is how much the reform raises those chances, times the units.")
+    idle = idle_capacity_share(result.parcels, cal)
+    if idle is not None and idle > IDLE_CAPACITY_WARN:
+        line += (f" **{idle:.0%} of today's feasible units are in zones where no apartments were "
+                 "built in the last 10 years.** If those zones were upzoned recently, the city's "
+                 "past pace doesn't reflect the new capacity yet, and the headline may be low.")
     share = coverage_share(cal)
     if share is not None and share < COVERAGE_WARN:
         line += (f" **It covers only {share:.0%} of the city's recent building;** the rest happened "
@@ -114,6 +131,50 @@ def coverage_share(cal) -> float | None:
     if not cal.coverage:
         return None
     return cal.coverage["share_by_status"]["modeled"]
+
+
+def with_planned_developments(result: CityResult) -> dict | None:
+    """A second, citywide estimate that adds planned developments (`site_specific`
+    zones), whose rules are negotiated project by project so the model can't size
+    projects there. Assumes building there responds to the reform like building in
+    modeled zones: every case is scaled by (modeled + planned units) / modeled units,
+    then capped by the same evidence ceiling. None when the city has no recent
+    planned-development building."""
+    c = result.calibration.coverage
+    if not c:
+        return None
+    by = c["units_by_status"]
+    if not by.get("site_specific") or not by.get("modeled"):
+        return None
+    factor = (by["modeled"] + by["site_specific"]) / by["modeled"]
+    vals = {}
+    for case, u in result.units_per_year.items():
+        if not math.isfinite(u.uncapped):
+            return None
+        v = u.uncapped * factor
+        vals[case] = min(v, u.cap) if u.cap is not None else v
+    return {"factor": factor, "share": c["share_by_status"]["site_specific"],
+            "annual": vals["base"], "low": min(vals.values()), "high": max(vals.values())}
+
+
+IDLE_CAPACITY_WARN = 0.5
+"""Above this share of today's feasible units in zones with no recent market-rate
+building, the summary warns that the city's pace may predate its zoning."""
+
+
+def idle_capacity_share(parcels, cal) -> float | None:
+    """Share of today's feasible units (base costs, net) in zones where no recent
+    market-rate project was built. A high share often means a recent upzoning: the
+    capacity is new, so the city's past pace of building doesn't reflect it yet."""
+    if not cal.coverage or "units_by_zone" not in cal.coverage:
+        return None
+    feas = parcels[parcels["candidate"].astype(bool) & parcels["feasible_baseline"].astype(bool)]
+    units = feas["units_baseline_net"].astype("float64").fillna(0)
+    if not len(feas) or units.sum() <= 0:
+        return None
+    built_zones = set(cal.coverage["units_by_zone"])
+    idle = ~feas["zone_code"].astype("string").fillna("<none>").isin(built_zones)
+    return float(units[idle].sum() / units.sum())
 
 
 def coverage_line(cal) -> str:
@@ -162,6 +223,7 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         "",
         cap_line,
         "",
+        *planned_lines(result),
         method_line(result),
         "",
         "The range covers two uncertainties. Costs: the same curve at hard costs ±15% "
@@ -197,7 +259,9 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         rent_line(result),
         curve_line(result),
         f"- Recent projects left out as not market-rate: {cal.left_out['not_housing']} not housing, "
-        f"{cal.left_out['exempt']} exempt, {cal.left_out['subsidized']} subsidized",
+        f"{cal.left_out['exempt']} exempt, {cal.left_out['subsidized']} subsidized"
+        + (f" (plus {cal.left_out['no_unit_count']} with no unit count)"
+           if cal.left_out.get("no_unit_count") else ""),
     ]
 
     lines += ["", "## Parcels screened", "", "| Result | Parcels |", "| --- | --- |"]

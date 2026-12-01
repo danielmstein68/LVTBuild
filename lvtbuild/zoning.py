@@ -113,6 +113,22 @@ def validate_rules(df: pd.DataFrame) -> list[str]:
     return problems
 
 
+SIZE_LIMIT_COLUMNS = ("max_height_ft", "max_stories", "max_far", "max_lot_coverage_pct",
+                      "min_lot_area_per_unit_sqft", "max_density_du_per_acre", "max_units_per_lot")
+
+
+def zones_without_size_limit(rules: pd.DataFrame) -> list[str]:
+    """By-right zones with no height, stories, floor-area, coverage, density or
+    units-per-lot limit. The model then puts its tallest building on every lot.
+    That is right for some downtowns, but usually means a limit was missed: confirm
+    each one against the code and say so in notes.md."""
+    by_right = rules["multifamily_allowed"].astype(str).str.strip().str.lower().eq("by-right")
+    cols = [c for c in SIZE_LIMIT_COLUMNS if c in rules]
+    vals = rules[cols].apply(pd.to_numeric, errors="coerce")
+    none = vals.isna().all(axis=1)
+    return sorted(rules.loc[by_right & none, "zone_code"].astype(str))
+
+
 def load_rules(city: str) -> pd.DataFrame:
     """Load and validate a city's rules table. Raises if it fails validation."""
     df = pd.read_csv(zoning_dir(city) / "rules.csv")
@@ -122,6 +138,11 @@ def load_rules(city: str) -> pd.DataFrame:
     for col in NUMERIC_COLUMNS + tuple(c for c in OPTIONAL_NUMERIC_COLUMNS if c in df):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df["multifamily_allowed"] = df["multifamily_allowed"].str.strip().str.lower()
+    unlimited = zones_without_size_limit(df)
+    if unlimited:
+        import warnings
+        warnings.warn(f"{city}: by-right zones with no size limit (check against the code): "
+                      + ", ".join(unlimited), stacklevel=2)
     return df
 
 
@@ -154,6 +175,28 @@ def join_zoning(parcels, zoning_layer=None, zone_field: str = "zone_code"):
         out.loc[hit.index, "zone_source"] = "spatial"
 
     out["zone_source"] = out["zone_source"].fillna("none")
+    return out
+
+
+def apply_overlay(parcels, overlay_layer, code_field: str, as_code: str | None = None):
+    """Overlay districts that replace the base zone's rules, typically planned
+    developments drawn on top of a base zone (a PUD over RS-3). Parcels whose interior
+    point falls in an overlay polygon get the overlay's code (or `as_code`, e.g. "PUD",
+    when every overlay shares one rules row); the base zone moves to `base_zone_code`
+    and `zone_source` becomes "overlay". Run after `join_zoning`."""
+    import geopandas as gpd
+    out = parcels.copy()
+    if "base_zone_code" not in out:
+        out["base_zone_code"] = out["zone_code"]
+    pts = gpd.GeoDataFrame({"_idx": out.index}, index=out.index,
+                           geometry=out.geometry.representative_point(), crs=out.crs)
+    layer = overlay_layer[[code_field, "geometry"]].to_crs(out.crs)
+    hit = gpd.sjoin(pts, layer, how="inner", predicate="within")
+    hit = hit.drop_duplicates("_idx").set_index("_idx")[code_field].dropna()
+    code = (pd.Series(as_code, index=hit.index, dtype="string") if as_code
+            else hit.astype("string").str.strip())
+    out.loc[code.index, "zone_code"] = code
+    out.loc[code.index, "zone_source"] = "overlay"
     return out
 
 

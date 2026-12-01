@@ -85,3 +85,26 @@ def test_candidate_gets_all_its_options():
 def test_zero_land_value_is_its_own_reason():
     out = screen(pd.DataFrame([P(land_value=0)]), RULES, year=2026)
     assert out["exclude_reason"].iloc[0] == "no_land_value"
+
+
+def test_zones_without_size_limit():
+    from lvtbuild.zoning import zones_without_size_limit
+    rules = pd.DataFrame([
+        {"zone_code": "A", "multifamily_allowed": "by-right", "max_height_ft": 40},
+        {"zone_code": "B", "multifamily_allowed": "by-right", "max_height_ft": float("nan")},
+        {"zone_code": "C", "multifamily_allowed": "no", "max_height_ft": float("nan")},
+    ])
+    assert zones_without_size_limit(rules) == ["B"]
+
+
+def test_overlay_replaces_base_zone():
+    from lvtbuild.zoning import apply_overlay
+    parcels = gpd.GeoDataFrame(
+        {"parcel_id": ["a", "b"], "zone_code": pd.array(["RS-3", "RS-3"], dtype="string"),
+         "zone_source": ["spatial", "spatial"]},
+        geometry=[box(0, 0, 10, 10), box(20, 0, 30, 10)], crs=UTM)
+    pud = gpd.GeoDataFrame({"NAME": ["PUD-738"]}, geometry=[box(-5, -5, 15, 15)], crs=UTM)
+    out = apply_overlay(parcels, pud, "NAME", as_code="PUD")
+    assert list(out["zone_code"]) == ["PUD", "RS-3"]
+    assert list(out["base_zone_code"]) == ["RS-3", "RS-3"]
+    assert list(out["zone_source"]) == ["overlay", "spatial"]

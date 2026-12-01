@@ -26,7 +26,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - New buildings assessed at 0.45 x development cost (measured, 9 projects)
 - Rent level: 1.31 x the Zillow-based new-build rent ($1,381 -> $1,805), so that 50% of 10 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
 - Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
-- Recent projects left out as not market-rate: 4 not housing, 3 exempt, 1 subsidized
+- Recent projects left out as not market-rate: 0 not housing, 0 exempt, 1 subsidized (plus 7 with no unit count)
 
 ## Parcels screened
 

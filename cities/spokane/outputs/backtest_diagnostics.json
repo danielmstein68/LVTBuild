@@ -31,9 +31,10 @@
   "max_project_source": "measured",
   "built_per_year": 314.5,
   "left_out": {
-   "not_housing": 7,
-   "exempt": 70,
-   "subsidized": 5
+   "not_housing": 4,
+   "exempt": 21,
+   "subsidized": 3,
+   "no_unit_count": 54
   },
   "rent_factor": null,
   "rent_source": "none",

@@ -280,3 +280,22 @@ def test_coverage_and_pace_in_modeled_zones():
          "not_in_rules": 0.25, "no_zone": 0.125})
     assert list(cal.coverage["top_unseen_zones"])[0] == "XX"
     assert r.units_per_year["base"].annual == pytest.approx(1.2815, abs=1e-3)
+    # Second estimate with planned developments: (40 modeled + 10 PUD) / 40 = 1.25
+    from lvtbuild.report import with_planned_developments
+    p = with_planned_developments(r)
+    assert p["factor"] == pytest.approx(1.25) and p["share"] == pytest.approx(0.125)
+    assert p["annual"] == pytest.approx(r.units_per_year["base"].uncapped * 1.25)
+    assert with_planned_developments(run_city(with_recent_project(), RULES, CONFIG, COSTS,
+                                              base=BASE)) is None  # no PUD building
+
+
+def test_idle_capacity_share():
+    from types import SimpleNamespace as NS
+    from lvtbuild.report import idle_capacity_share
+    parcels = pd.DataFrame({
+        "candidate": [True, True, True, False], "feasible_baseline": [True, True, False, True],
+        "zone_code": ["R1", "MF", "MF", "R1"], "units_baseline_net": [30.0, 10.0, 99.0, 99.0]})
+    cal = NS(coverage={"units_by_zone": {"MF": 40.0}})
+    # feasible candidates: R1 30 (no recent building there), MF 10 -> 30 / 40 idle
+    assert idle_capacity_share(parcels, cal) == pytest.approx(0.75)
+    assert idle_capacity_share(parcels, NS(coverage=None)) is None

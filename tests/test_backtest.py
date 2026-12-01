@@ -112,7 +112,8 @@ def test_hotels_and_exempt_projects_left_out():
 
 
 def test_left_out_counts_reported(result):
-    assert result.recall["left_out"] == {"not_housing": 0, "exempt": 0, "subsidized": 0}
+    assert result.recall["left_out"] == {"not_housing": 0, "exempt": 0, "subsidized": 0,
+                                         "no_unit_count": 0}
     assert result.recall["roc_baseline"]["max"] == pytest.approx(454_440 / 8_400_000)
 
 
@@ -135,10 +136,10 @@ def test_city_history_counts_and_largest_project():
     h = city_history(city(), 2026)
     assert h.built_per_year == pytest.approx(5.2)
     assert h.max_project_units == 40
-    assert h.left_out == {"not_housing": 0, "exempt": 0, "subsidized": 0}
+    assert h.left_out == {"not_housing": 0, "exempt": 0, "subsidized": 0, "no_unit_count": 0}
 
 
-def test_exempt_project_without_units_still_counted_as_left_out():
+def test_exempt_project_without_units_counted_separately():
     from lvtbuild.history import city_history
     df = city()
     extra = df[df["parcel_id"] == "G"].copy()
@@ -146,7 +147,7 @@ def test_exempt_project_without_units_still_counted_as_left_out():
     extra["existing_units"] = pd.NA
     extra["is_exempt"] = True
     h = city_history(pd.concat([df, extra], ignore_index=True), 2026)
-    assert h.left_out["exempt"] == 1
+    assert h.left_out["exempt"] == 0 and h.left_out["no_unit_count"] == 1
 
 
 def test_config_overrides_largest_project():

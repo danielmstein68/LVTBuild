@@ -3,9 +3,10 @@
     "projects": 342,
     "units": 49299.0,
     "left_out": {
-      "not_housing": 56,
-      "exempt": 107,
-      "subsidized": 10
+      "not_housing": 17,
+      "exempt": 57,
+      "subsidized": 8,
+      "no_unit_count": 91
     },
     "share_in_by_right_zone": 0.8859649122807017,
     "share_fit": 0.8596491228070176,

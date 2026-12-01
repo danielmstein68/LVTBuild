@@ -4,6 +4,8 @@
 
 Evidence ceiling: 599 units/year (does not bind).
 
+**Including planned developments: about 141 extra units per year** (range 16–274). Planned developments (PUDs and similar) held 5% of recent building, but their rules are negotiated project by project, so the model can't size projects there. This second estimate assumes building in them responds to the reform like building in the zones the model covers, and is capped by the same evidence ceiling.
+
 Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 4,493 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
@@ -26,7 +28,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - New buildings assessed at 0.99 x development cost (measured, 315 projects)
 - Rent level: 1.03 x the Zillow-based new-build rent ($2,020 -> $2,079), so that 50% of 294 recent market-rate projects, re-run as vacant lots, pencil today
 - Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
-- Recent projects left out as not market-rate: 56 not housing, 107 exempt, 10 subsidized
+- Recent projects left out as not market-rate: 17 not housing, 57 exempt, 8 subsidized (plus 91 with no unit count)
 
 ## Parcels screened
 
