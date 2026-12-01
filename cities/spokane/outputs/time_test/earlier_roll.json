@@ -18,5 +18,22 @@
   "matched_today": 74825,
   "earlier_ids_gone": 895,
   "built_since_start": 737
+ },
+ "zoning": {
+  "map": "data/zoning_2021_reconstructed.parquet",
+  "rules": "zoning/as_of_2021/rules.csv",
+  "rules_until": 2022,
+  "match": {
+   "parcels": 74825,
+   "matched": 74748,
+   "matched_share": 0.9989709321750752,
+   "top_unmatched": {
+    "CA4": 29,
+    "CA3": 27,
+    "CA1": 10,
+    "CA2": 10,
+    "<missing>": 1
+   }
+  }
  }
 }

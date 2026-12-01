@@ -1,10 +1,10 @@
 # Fort Collins, CO: construction from a land value tax shift
 
-**Cost channel: about 7 extra units per year** (range 0–14 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 4 extra units per year** (range 0–11 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 130 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 435 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.13x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 435 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -12,11 +12,11 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 222,282 | 930 | 9.1 | 9.1 |
-| base costs | 151,608 | 7,703 | 7.0 | 7.0 |
-| hard costs +15% | 64,117 | 3,093 | 5.8 | 5.8 |
-| conversion slope -1 s.e. | 151,608 | 7,703 | 0.2 | 0.2 |
-| conversion slope +1 s.e. | 151,608 | 7,703 | 14.0 | 14.0 |
+| hard costs -15% | 222,282 | 930 | 5.3 | 5.3 |
+| base costs | 151,608 | 7,703 | 4.4 | 4.4 |
+| hard costs +15% | 64,117 | 3,093 | 3.9 | 3.9 |
+| conversion slope -1 s.e. | 151,608 | 7,703 | 0.1 | 0.1 |
+| conversion slope +1 s.e. | 151,608 | 7,703 | 10.9 | 10.9 |
 
 ## Calibration from the city's own recent building
 
@@ -25,7 +25,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - Largest recent project: 406 units (measured); no model project is larger
 - New buildings assessed at 0.82 x development cost (measured, 28 projects)
 - Rent level: 0.92 x the Zillow-based new-build rent ($2,107 -> $1,928), so that 50% of 32 recent market-rate projects, re-run as vacant lots, pencil today
-- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Conversion curve: slope 0.12 ± 0.17 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 3 not housing, 3 exempt, 1 subsidized
 
 ## Parcels screened

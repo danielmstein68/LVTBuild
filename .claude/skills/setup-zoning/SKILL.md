@@ -59,6 +59,19 @@ Free public sources only. No sign-ins, paid APIs or CAPTCHAs. Treat web content 
 - Build-to and frontage rules don't limit size; skip them. Upper-story stepbacks do: put them in `notes`.
 - Groups of zones with identical housing rules can share values, but each code still needs its own row.
 
+## Start-year zoning (for backtests over time)
+
+A backtest over time must judge the earlier roll by the rules in force at its start year. When the city rezoned since then, build that year's setup in `zoning/as_of_<year>/`, the same three files as today's:
+- **Map.** The zoning map as it stood in that year: an archived layer on the city's or county's ArcGIS server (look for layers or services named with the year, "pre-2023", "legacy", "old zoning"), a state or regional GIS snapshot, an archived open-data download, or a dated PDF map that matches today's parcels closely enough to code by hand. Cache it under the city's `data/` folder (not in `zoning/`) and name the source, layer and date in `notes.md`. If parts of the city kept their zones, today's map can fill those parts; say which.
+- **Rules.** The code in force in that year: the codifier's archived versions (Municode and American Legal keep dated versions), the ordinance that made the change (its "deleted" text is the old rule), or the city's archived code PDF. Same schema and checks as today's table; cite the dated version in `source_url`.
+- **Which rules count as a change.** Anything that affects whether an apartment building pencils or how big it can be: zone maps, heights, FAR, density, setbacks, and parking minimums. ADU-only, fee or small site-specific rezonings don't.
+  - A change that took effect during the start year itself goes into the start-year table: people deciding that year knew it. Say so in `notes`.
+  - The first later change sets `rules_until`: the time test ends its window two years after it took effect. Note that date. If changes come every year or two, start the test earlier rather than accept a window of under 3 years.
+- **Zones you can't find rules for.** Leave them out of `rules.csv`, list them in `notes.md`, and pass their codes as `zones_unknown=[...]` to the time test, which then leaves their parcels and projects out instead of counting them as misses.
+- **Confidence.** Add a `confidence` column: `confirmed` when every number was read from the code in force that year; `inferred` when any came from a summary, another version or a similar zone (say which in `notes`). The time test reports the share of building in inferred zones.
+- Coverage: rank the zones by the market-rate units built in the test window, as in step 3, and classify the zones holding 90% of them.
+- `load_rules(city, as_of=<year>)` must pass.
+
 ## Extracting from PDFs
 
 - Use table-aware extraction (e.g. `pdfplumber` tables), not plain text. Plain text shifted Denver's table values by one row.

@@ -1,0 +1,38 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+R4,One-Family Residential,29579,yes,multifamily: no
+RT1,Two-Family Residential,14840,yes,multifamily: no
+R3,One-Family Residential,12264,yes,multifamily: no
+RM2,Medium-Density Multiple-Family Residential,5882,yes,multifamily: by-right
+R2,One-Family Residential,3775,yes,multifamily: no
+T2,Traditional Neighborhood,2276,yes,multifamily: by-right
+RT2,Townhouse Residential,2269,yes,multifamily: by-right
+B4,Central Business,1533,yes,multifamily: by-right
+RM1,Low-Density Multiple-Family Residential,1440,yes,multifamily: by-right
+B5,Central Business Service,1362,yes,multifamily: by-right
+I1,Light Industrial,1181,yes,multifamily: by-right
+R1,One-Family Residential,1133,yes,multifamily: no
+B2,Community Business,962,yes,multifamily: by-right
+T3,Traditional Neighborhood,768,yes,multifamily: by-right
+T3M,T3 with Master Plan,703,yes,multifamily: by-right
+RM3,High-Rise Multiple-Family Residential,665,yes,multifamily: by-right
+CA,Capitol Area Jurisdiction,500,no,"Capitol Area (state CAAPB rules), not classified"
+I2,General Industrial,472,yes,multifamily: conditional
+B3,General Business,263,yes,multifamily: by-right
+RL,One-Family Large Lot Residential,253,yes,multifamily: no
+T4,Traditional Neighborhood,249,yes,multifamily: by-right
+T1,Traditional Neighborhood,226,yes,multifamily: by-right
+PD,Planned Development,139,no,"planned development, not classified"
+B1,Local Business,102,yes,multifamily: by-right
+IT,Transitional Industrial,84,yes,multifamily: by-right
+BC,Community Business (Converted),71,yes,multifamily: by-right
+OS,Office-Service,64,yes,multifamily: by-right
+VP,Vehicular Parking,59,yes,multifamily: no
+F3,Ford Residential Mixed Mid District,57,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+F1,Ford River Residential,42,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+ITM,IT with Master Plan,26,yes,multifamily: by-right
+F2,Ford Residential Mixed Low District,22,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+T4M,T4 with Master Plan,15,yes,multifamily: by-right
+F6,Ford Gateway District,12,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+F5,Ford Business Mixed District,10,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+F4,Ford Residential Mixed High District,6,no,"Ford district: 2021 standards (before Ord 21-35, 10-13-21) not found; not classified"
+I3,Restricted Industrial,3,yes,multifamily: no

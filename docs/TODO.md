@@ -27,6 +27,6 @@ Open:
 - [ ] **Phoenix Downtown Code (Chapter 12, rewritten Dec 2024) and height map:** not available online; about 15% of Phoenix's recent units. Needs a user upload.
 - [ ] **Other pathways the screen excludes:** lots with no land value (new plats) and exempt public land later sold.
 - [ ] **More qualifying time tests.** Only 2 cities pass (10+ built projects, zoning stable or rezoned zones set aside), so the between-city spread uses a chosen floor. Each new one tightens the shared slope. Look for cities with older rolls and stable zoning.
-- [ ] **Start-year zoning tables.** Let a time test use the rules in force at its start year, so cities that rezoned (Minneapolis, Spokane) can count instead of being left out.
+- [x] **Start-year zoning tables:** `zoning/as_of_<year>/` with `load_rules(city, as_of=year)`; `time_backtest(..., zoning_as_of=, rules_until=)` ends the window two years after the rules changed. Setup steps in the setup-zoning skill.
 - [ ] **Re-platted lots.** Values-only earlier rolls drop parcels whose ID changed, which are often the rebuilt ones (Fort Collins: 12 of 15 projects). Let `roll_from_earlier_values` keep earlier parcels with their own geometry when the older data has shapes.
 - [ ] **Event tests of the size of the effect.** The time test checks where building happens, not how much more a tax change produces. Candidates: abatement programs starting or ending (closest to the reform), upzonings compared with similar areas that weren't rezoned, and Pennsylvania split-rate history as a sanity check on the overall size.

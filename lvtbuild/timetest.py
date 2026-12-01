@@ -26,9 +26,14 @@ New projects are matched to earlier parcels by parcel ID, and, where both rolls
 have geometry, by earlier parcels whose interior point falls inside a newly
 built parcel (lots are often merged or split when rebuilt).
 
-Caveats, reported with results: zoning is whatever the earlier roll was joined
-to (often today's map, which may include later upzonings); rents and costs are
-the config's unless an earlier-year config is passed.
+Zoning should be what was in force at the start: the start-year map joined to the
+earlier roll and the start-year rules table (`zoning.load_rules(city, as_of=year)`),
+passed with `zoning_as_of`. If the rules changed during the window, pass
+`rules_until` (the year the change took effect) and the window is cut to end
+`CONSTRUCTION_LAG_YEARS` later, so the test counts only projects likely permitted
+under the start-year rules. Without start-year zoning, a test on today's rules
+either leaves rezoned zones out (`zones_changed`) or is kept out of the shared
+slope pool (`zoning_changed`). Rents and costs are the config's.
 """
 
 import dataclasses
@@ -56,6 +61,12 @@ MIN_PROJECTS_FOR_SLOPE = 10
 """Fewest distinct built projects on candidate parcels needed to fit the city's own
 slope; fewer give a slope (and a robust standard error) that can't be trusted."""
 
+CONSTRUCTION_LAG_YEARS = 2
+"""Years from a building permit to a finished apartment building. The Census Survey
+of Construction reports roughly one and a half to two years from authorization to
+completion for buildings with 5+ units in recent years; rounded up so projects
+finished in the window were permitted before the rules changed."""
+
 MARGIN_BANDS = [(-1.0, 0.0, "infeasible"), (0.0, 0.01, "barely (0-1 pt)"),
                 (0.01, 0.02, "1-2 pt"), (0.02, 1.0, "over 2 pt")]
 """Return on cost minus the threshold, in bands. Upper bound exclusive."""
@@ -79,6 +90,16 @@ class TimeTest:
     how big apartment buildings may be, by right, across much of the city) and the
     test used today's map and rules. Such a test assumes rules that weren't in force,
     so its slope is left out of the shared pool (conversion.pool_from_time_tests)."""
+    zones_unknown: tuple = ()
+    """With start-year zoning: zone code patterns whose rules in that year couldn't be
+    found. Left out like rezoned zones, so the model isn't judged where it had no rules."""
+    zoning_as_of: Optional[int] = None
+    """Year of the map and rules used for the earlier roll, when they are the ones in
+    force at the start (`zoning/as_of_<year>/`) rather than today's."""
+    rules_until: Optional[int] = None
+    """Year the start-year rules were replaced, if during the window."""
+    end_year_requested: Optional[int] = None
+    """The end year asked for, when `rules_until` cut the window short."""
 
 
 def built_projects(parcels_now: pd.DataFrame, start_year: int, end_year: int,
@@ -160,8 +181,16 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
                   end_year: int, zip_rents: Optional[ZipRents] = None,
                   bg_rents: Optional[pd.Series] = None, min_units: int = MIN_UNITS,
                   base: Assumptions = DEFAULT, zoning_changed: Optional[str] = None,
-                  zones_changed=()) -> TimeTest:
-    """Zoning after the start year, when `rules` and the zone join are today's:
+                  zones_changed=(), zoning_as_of: Optional[int] = None,
+                  rules_until: Optional[int] = None, zones_unknown=()) -> TimeTest:
+    """Start-year zoning (preferred): `rules` from `load_rules(city, as_of=year)` and
+    `parcels_then` joined to that year's map; pass `zoning_as_of=year`. If those
+    rules were replaced during the window, `rules_until` is the year the change took
+    effect, and the window ends `CONSTRUCTION_LAG_YEARS` after it. `zones_unknown`:
+    zone code patterns whose start-year rules couldn't be found; their parcels, and
+    projects built on them, are left out.
+
+    Zoning after the start year, when `rules` and the zone join are today's:
     - `zones_changed`: zone code patterns (shell-style: "H1", "RMF*") whose rules
       changed after `start_year` for apartment buildings. Their parcels, and projects
       built on them, are left out, so the test judges the rest of the city under rules
@@ -171,6 +200,20 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
       the shared pool."""
     if end_year < start_year:
         raise ValueError("end_year is before start_year")
+    if zoning_as_of is not None and (zoning_changed or zones_changed):
+        raise ValueError("zoning_as_of means the rules were in force at the start; "
+                         "zoning_changed and zones_changed are for tests on today's rules")
+    if zones_unknown and zoning_as_of is None:
+        raise ValueError("zones_unknown is for start-year zoning (zoning_as_of)")
+    if zoning_as_of is not None and zoning_as_of > start_year:
+        raise ValueError("zoning_as_of is after start_year: those rules weren't in force yet")
+    end_requested = None
+    if rules_until is not None:
+        if rules_until <= start_year:
+            raise ValueError("rules_until is at or before start_year: use that year's rules")
+        cut = rules_until + CONSTRUCTION_LAG_YEARS
+        if cut < end_year:
+            end_requested, end_year = end_year, cut
     years = end_year - start_year + 1
     config_then = dataclasses.replace(config, year=start_year)
     run = run_city(parcels_then, rules, config_then, base_costs, bg_rents=bg_rents,
@@ -195,16 +238,23 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
     built = built[~built["project"].isin(started)]
     out = out.drop(index=[i for i in set_aside if i in out.index])
 
-    # Parcels in zones whose rules changed after the start: left out, with any project on them.
-    rezoned = set()
-    if zones_changed:
+    # Parcels in zones whose rules changed after the start, or whose start-year rules are
+    # unknown: left out, with any project on them.
+    def leave_out(patterns):
+        nonlocal pairs, built, out
+        if not patterns:
+            return set()
         zc = out["zone_code"].astype("string").fillna("")
-        hit = zc.map(lambda z: any(fnmatch.fnmatchcase(z, p) for p in zones_changed)).astype(bool)
-        rezoned_idx = out.index[hit]
-        rezoned = set(pairs.loc[pairs["then_index"].isin(rezoned_idx), "project"])
-        pairs = pairs[~pairs["project"].isin(rezoned)]
-        built = built[~built["project"].isin(rezoned)]
-        out = out.drop(index=rezoned_idx)
+        hit = zc.map(lambda z: any(fnmatch.fnmatchcase(z, p) for p in patterns)).astype(bool)
+        idx = out.index[hit]
+        gone = set(pairs.loc[pairs["then_index"].isin(idx), "project"])
+        pairs = pairs[~pairs["project"].isin(gone)]
+        built = built[~built["project"].isin(gone)]
+        out = out.drop(index=idx)
+        return gone
+
+    rezoned = leave_out(zones_changed)
+    unknown = leave_out(zones_unknown)
 
     # Earlier parcels: built if any project landed on them; a project's units are
     # split evenly across the earlier parcels it covers.
@@ -240,6 +290,7 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
     q1 = {
         "under_construction_at_start": len(started),
         "in_rezoned_zones": len(rezoned),
+        "in_zones_unknown": len(unknown),
         "projects": int(len(proj)),
         "units": float(proj["units"].sum()),
         "matched": int(len(m)),
@@ -247,6 +298,7 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
         "units_share_on_feasible": (float(m.loc[m["feasible"], "units"].sum() / m["units"].sum())
                                     if len(m) and m["units"].sum() else None),
         "share_on_candidates": float(m["candidate"].mean()) if len(m) else None,
+        "units_share_in_inferred_rules": _inferred_share(pairs, out, rules),
         "not_candidate_reasons": {str(k): int(v) for k, v in
                                   m.loc[~m["candidate"], "reason"].fillna("unknown").value_counts().items()},
     }
@@ -291,7 +343,18 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
     q3["slope_fit"] = (dataclasses.asdict(fit) if fit is not None
                        and n_projects >= MIN_PROJECTS_FOR_SLOPE else None)
     return TimeTest(start_year, end_year, run, out, proj, q1, q2, q3,
-                    tuple(zones_changed), zoning_changed)
+                    tuple(zones_changed), zoning_changed, tuple(zones_unknown), zoning_as_of,
+                    rules_until, end_requested)
+
+
+def _inferred_share(pairs: pd.DataFrame, out: pd.DataFrame, rules: pd.DataFrame) -> Optional[float]:
+    """Share of matched units whose earlier parcel's zone has `confidence = inferred`."""
+    if "confidence" not in rules or pairs.empty or not pairs["units"].sum():
+        return None if "confidence" not in rules else 0.0
+    inferred = set(rules.loc[rules["confidence"].eq("inferred").fillna(False), "zone_code"])
+    zone = pairs["then_index"].map(out["zone_code"]).astype("string")
+    return float(pairs.loc[zone.isin(inferred).fillna(False).to_numpy(), "units"].sum()
+                 / pairs["units"].sum())
 
 
 def _pct(v) -> str:
@@ -320,6 +383,8 @@ def time_test_markdown(tt: TimeTest, title: str = "") -> str:
         f"before {tt.start_year}, and compared with the market-rate projects finished "
         f"{tt.start_year}–{tt.end_year}. Feasible does not mean built: most feasible parcels stay "
         "unbuilt for years, so a feasible parcel left empty is not an error.",
+        "",
+        _zoning_line(tt),
         "",
         "## 1. Did building come from parcels the model called feasible?",
         "",
@@ -357,8 +422,12 @@ def time_test_markdown(tt: TimeTest, title: str = "") -> str:
                 f"`conversion_slope_se: {{value: {q3['slope_fit']['se']:.3f}, source: ...}}`; it is "
                 "blended with the shared slope by precision."
                 if q3["slope_fit"] else
-                f"Too little building to fit the city's own slope ({q3['built_projects_on_candidates']} "
-                f"projects on candidate parcels; at least {MIN_PROJECTS_FOR_SLOPE} needed)."),
+                (f"Too little building to fit the city's own slope ({q3['built_projects_on_candidates']} "
+                 f"projects on candidate parcels; at least {MIN_PROJECTS_FOR_SLOPE} needed)."
+                 if q3["built_projects_on_candidates"] < MIN_PROJECTS_FOR_SLOPE else
+                 f"The city's own slope couldn't be fitted ({q3['built_projects_on_candidates']} "
+                 "projects on candidate parcels, but fewer than 2 built parcels or the fit didn't "
+                 "converge).")),
         "",
         "By how far the parcel cleared the threshold (all candidates):",
         "",
@@ -374,10 +443,32 @@ def time_test_markdown(tt: TimeTest, title: str = "") -> str:
         "",
         ("**Zoning changed after the start year:** " + tt.zoning_changed + " This test used "
          "today's rules, so its slope is left out of the shared pool.\n\n" if tt.zoning_changed else "")
-        + "Caveats: zoning is whatever the earlier roll was joined to, often today's map (later "
-        "upzonings would make parcels look feasible too early); rents and costs are the config's.",
+        + ("Caveats: rents and costs are the config's." if tt.zoning_as_of is not None else
+           "Caveats: zoning is today's map and rules (later upzonings would make parcels look "
+           "feasible too early); rents and costs are the config's."),
     ]
     return "\n".join(lines) + "\n"
+
+
+def _zoning_line(tt: TimeTest) -> str:
+    if tt.zoning_as_of is None:
+        return ("Zoning: today's map and rules, not those in force at the start"
+                + (f"; zones rezoned since ({', '.join(tt.zones_changed)}) left out."
+                   if tt.zones_changed else "."))
+    line = f"Zoning: the map and rules in force in {tt.zoning_as_of}."
+    if tt.zones_unknown:
+        line += (f" Zones whose {tt.zoning_as_of} rules couldn't be found ({', '.join(tt.zones_unknown)})"
+                 f" are left out, with {tt.q1.get('in_zones_unknown', 0)} projects on them.")
+    inf = tt.q1.get("units_share_in_inferred_rules")
+    if inf:
+        line += (f" {inf:.0%} of the matched units are in zones whose rules were inferred rather "
+                 "than read from the code in force (`confidence` in the rules table).")
+    if tt.rules_until is not None:
+        line += (f" They were replaced in {tt.rules_until}, so the window ends in {tt.end_year} "
+                 f"({CONSTRUCTION_LAG_YEARS} years later, the time from permit to finished "
+                 "building)"
+                 + (f" instead of {tt.end_year_requested}" if tt.end_year_requested else "") + ".")
+    return line
 
 
 def write_time_test(tt: TimeTest, outdir, title: str = ""):
@@ -390,6 +481,8 @@ def write_time_test(tt: TimeTest, outdir, title: str = ""):
     (outdir / "time_test.json").write_text(json.dumps(
         {"start_year": tt.start_year, "end_year": tt.end_year,
          "zoning_changed_since_start": tt.zoning_changed, "zones_changed": list(tt.zones_changed),
+         "zoning_as_of": tt.zoning_as_of, "zones_unknown": list(tt.zones_unknown), "rules_until": tt.rules_until,
+         "end_year_requested": tt.end_year_requested,
          "q1": tt.q1, "q2": tt.q2, "q3": tt.q3},
         indent=2, default=float), encoding="utf-8")
     tt.projects.to_csv(outdir / "time_test_projects.csv", index=False)

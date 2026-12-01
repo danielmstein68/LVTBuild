@@ -28,6 +28,11 @@ exempt, tax class, subsidy, projects) and today's FIELDS mapping:
   pre-project site subsidized).
 - YEAR_BUILT >= 2021 (attributes newer than the Jan 2020 values): year built and units blanked.
 
+Zoning: the map and rules in force in 2021 (`zoning/as_of_2021/`). Map: the city's archived
+Principal Zoning layer of 2021-02-19 (PrincipalZoning_OverTime/FeatureServer/5), cached as
+data/stpaul_zoning_2021.gpq. The next change, Ord 23-43 (H1/H2 replaced RL-RT2), took effect
+2023-11-26, so rules_until=2023.
+
     python time_test.py      (from cities/st_paul)
 """
 
@@ -43,6 +48,11 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 START = 2021
 URL_2021 = "https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels_2021/FeatureServer/4"
+ZONING_URL_2021 = ("https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/"
+                   "PrincipalZoning_OverTime/FeatureServer/5")   # "Principal Zoning - February 19th, 2021"
+RULES_UNTIL = 2023   # Ord 23-43, effective 2023-11-26
+# Ford districts: their 2021 table (before Ord 21-35, 10-13-21) wasn't found; left out.
+ZONES_UNKNOWN = ["F1", "F2", "F3", "F4", "F5", "F6"]
 SQFT_PER_ACRE = 43560.0
 
 # Stand-ins (today's description wording) for rebuilt parcels without a 2021 DWELL_TYPE.
@@ -101,6 +111,31 @@ def download_2021() -> gpd.GeoDataFrame:
     g = gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326")
     g.to_parquet(path)
     return g
+
+
+def zoning_2021() -> gpd.GeoDataFrame:
+    """The Principal Zoning layer as archived on 2021-02-19 (cached under data/)."""
+    path = HERE / "data" / "stpaul_zoning_2021.gpq"
+    if path.exists():
+        z = gpd.read_parquet(path)
+    else:
+        import requests
+        feats, off = [], 0
+        while True:
+            d = requests.get(ZONING_URL_2021 + "/query", timeout=180, params=dict(
+                where="1=1", outFields="*", outSR=4326, f="geojson", resultOffset=off,
+                resultRecordCount=2000, orderByFields="OBJECTID")).json()
+            fs = d.get("features", [])
+            feats += fs
+            off += len(fs)
+            if len(fs) < 2000:
+                break
+        z = gpd.GeoDataFrame.from_features(feats, crs="EPSG:4326")
+        z.to_parquet(path)
+    z = z.to_crs(26915)
+    z["geometry"] = z.geometry.make_valid()
+    z["zone_code"] = z["Zoning"].astype("string").str.strip()
+    return z
 
 
 def roll_2021(ns: dict) -> gpd.GeoDataFrame:
@@ -165,7 +200,7 @@ def main():
     ns = notebook_setup()
     from lvtbuild.parcels import standardize, lot_area_from_geometry
     from lvtbuild.timetest import time_backtest, write_time_test
-    from lvtbuild.zoning import join_zoning, match_report
+    from lvtbuild.zoning import join_zoning, match_report, load_rules
 
     raw = roll_2021(ns)
     print("2021 roll:", len(raw), "parcels; categories:")
@@ -174,8 +209,10 @@ def main():
     miss = then["lot_area_sqft"].isna() & then.geometry.notna()
     if miss.any():
         then.loc[miss, "lot_area_sqft"] = lot_area_from_geometry(then.loc[miss])
-    then = join_zoning(then, ns["zoning"], zone_field="zone_code")
-    print("2021 zone match:", round(match_report(then["zone_code"], ns["rules"])["matched_share"], 4))
+    rules_then = load_rules(ns["CITY"], as_of=START)
+    then = join_zoning(then, zoning_2021(), zone_field="zone_code")
+    print("2021 zone match (2021 map and rules):",
+          round(match_report(then["zone_code"], rules_then)["matched_share"], 4))
 
     from lvt.census_utils import match_to_census_blockgroups
     has = then.geometry.notna()
@@ -192,12 +229,10 @@ def main():
           "| 2021 ids found today", round(then["parcel_id"].isin(now["parcel_id"]).mean(), 4))
 
     end = ns["config"].year - 1
-    tt = time_backtest(then, now, ns["rules"], ns["config"], ns["costs"],
+    tt = time_backtest(then, now, rules_then, ns["config"], ns["costs"],
                        start_year=START, end_year=end, zip_rents=ns["zip_rents"],
-                       bg_rents=ns["bg_rents"],
-                       # Ord 23-43, effective 2023-11-26: H1/H2 districts allow 4-6 unit
-                       # buildings across former one- and two-family land.
-                       zones_changed=["H1", "H2"])
+                       bg_rents=ns["bg_rents"], zoning_as_of=START, rules_until=RULES_UNTIL,
+                       zones_unknown=ZONES_UNKNOWN)
     out = write_time_test(tt, HERE / "outputs" / "time_test", title=ns["config"].name)
     print(out.read_text(encoding="utf-8"))
 

@@ -143,6 +143,44 @@ def test_roll_from_earlier_values():
                    "built_since_start": 1}
 
 
+def test_start_year_zoning_cuts_window_at_rule_change():
+    # Rules replaced in 2021: window 2019-2023 (2 years' construction lag). A (2022) and
+    # F (2023) still count; 5 years: 100 x 30 / 89 / 5 = 6.742 per 100 feasible units.
+    t = time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                      base=BASE, zoning_as_of=2019, rules_until=2021)
+    assert t.end_year == 2023 and t.end_year_requested == 2025
+    assert t.q1["projects"] == 2
+    assert t.q3["all_feasible"]["units_per_year_per_100"] == pytest.approx(100 * 30 / 89 / 5)
+    # A change in 2024 leaves the window as asked.
+    t2 = time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                       base=BASE, zoning_as_of=2019, rules_until=2024)
+    assert t2.end_year == 2025 and t2.end_year_requested is None
+
+
+def test_start_year_zones_unknown_and_inferred_share():
+    # F's zone (MF) rules "unknown": all MF parcels and projects leave the test.
+    t = time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                      base=BASE, zoning_as_of=2019, zones_unknown=["MF"])
+    assert t.q1["in_zones_unknown"] == 2 and t.q1["projects"] == 0
+    # MF rules marked inferred: both matched projects (A 30, F 20 units) are in MF -> 100%.
+    rules = RULES.assign(confidence=RULES["zone_code"].map({"MF": "inferred"}).astype("string"))
+    t2 = time_backtest(THEN, NOW, rules, CONFIG, COSTS, start_year=2019, end_year=2025,
+                       base=BASE, zoning_as_of=2019)
+    assert t2.q1["units_share_in_inferred_rules"] == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                      base=BASE, zones_unknown=["MF"])
+
+
+def test_start_year_zoning_rejects_mixed_flags():
+    with pytest.raises(ValueError):
+        time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                      base=BASE, zoning_as_of=2019, zones_changed=["M*"])
+    with pytest.raises(ValueError):
+        time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,
+                      base=BASE, zoning_as_of=2020)
+
+
 def test_rezoned_zones_are_left_out():
     # Pretend MF was rezoned after 2019: A, B, C, F (all MF) and projects A, F leave the test
     tt = time_backtest(THEN, NOW, RULES, CONFIG, COSTS, start_year=2019, end_year=2025,

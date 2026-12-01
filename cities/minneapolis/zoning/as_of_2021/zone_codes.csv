@@ -1,0 +1,180 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+R1A_BFI1,Single-family Multiple-family / Interior 1,25718,True,multifamily no
+R1A_BFI2,Single-family Multiple-family / Interior 2,16664,True,multifamily no
+R1_BFI1,Single-family Multiple-family / Interior 1,11195,True,multifamily no
+R2B_BFI2,Two-family Multiple-family / Interior 2,10819,True,multifamily no
+R2B_BFI3,Two-family Multiple-family / Interior 3,4680,True,multifamily no
+R2B_BFC4,Two-family Multiple-family / Corridor 4,4111,True,multifamily no
+R1_BFI2,Single-family Multiple-family / Interior 2,3216,True,multifamily no
+(none),,2986,False,no zoning or no location (no county polygon for the PID)
+C3A_BFT20,Community Activity Center / Transit 20,2704,True,multifamily by-right
+C3A_BFT10,Community Activity Center / Transit 10,2599,True,multifamily by-right
+R1A_BFC4,Single-family Multiple-family / Corridor 4,2210,True,multifamily no
+R2B_BFI1,Two-family Multiple-family / Interior 1,2147,True,multifamily no
+C3A_BFC6,Community Activity Center / Corridor 6,1997,True,multifamily by-right
+R4_BFC4,Multiple-family (medium density) / Corridor 4,1829,True,multifamily by-right
+R1A_BFC3,Single-family Multiple-family / Corridor 3,1644,True,multifamily no
+R5_BFI3,Multiple-family (high density) / Interior 3,1588,True,multifamily by-right
+B4S-1_BFT30,Downtown Service / Transit 30,1373,True,multifamily by-right
+R5_BFC4,Multiple-family (high density) / Corridor 4,1362,True,multifamily by-right
+R1A_BFI3,Single-family Multiple-family / Interior 3,1356,True,multifamily no
+B4N_BFT10,Downtown Neighborhood / Transit 10,1332,True,multifamily by-right
+B4-1_BFC50,Downtown Business / Core 50,1017,True,multifamily by-right
+R4_BFI3,Multiple-family (medium density) / Interior 3,1004,True,multifamily by-right
+C2_BFC6,Neighborhood Corridor Commercial / Corridor 6,981,True,multifamily by-right
+OR2_BFC4,High Density Office Residence / Corridor 4,955,True,multifamily by-right
+R5_BFC6,Multiple-family (high density) / Corridor 6,923,True,multifamily by-right
+R4_BFI2,Multiple-family (medium density) / Interior 2,909,True,multifamily by-right
+B4S-1_BFT20,Downtown Service / Transit 20,849,True,multifamily by-right
+R5_BFT10,Multiple-family (high density) / Transit 10,847,True,multifamily by-right
+C1_BFC4,Neighborhood Commercial / Corridor 4,795,True,multifamily by-right
+R6_BFT30,Multiple-family (high density) / Transit 30,794,True,multifamily by-right
+C1_BFC6,Neighborhood Commercial / Corridor 6,793,True,multifamily by-right
+R6_BFC6,Multiple-family (high density) / Corridor 6,784,True,multifamily by-right
+OR3_BFC6,Institutional Office Residence / Corridor 6,725,True,multifamily by-right
+R6_BFI2,Multiple-family (high density) / Interior 2,671,True,multifamily by-right
+R2B_BFC3,Two-family Multiple-family / Corridor 3,619,True,multifamily no
+B4N_BFC50,Downtown Neighborhood / Core 50,615,True,multifamily by-right
+I2_BFPR,I2 / Production,611,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+B4N_BFT30,Downtown Neighborhood / Transit 30,560,True,multifamily by-right
+R2B_BFC6,Two-family Multiple-family / Corridor 6,503,True,multifamily no
+R2_BFI2,Two-family Multiple-family / Interior 2,484,True,multifamily no
+R5_BFI2,Multiple-family (high density) / Interior 2,470,True,multifamily by-right
+R1A_BFC6,Single-family Multiple-family / Corridor 6,466,True,multifamily no
+OR2_BFC6,High Density Office Residence / Corridor 6,466,True,multifamily by-right
+R1_BFC3,Single-family Multiple-family / Corridor 3,446,True,multifamily no
+I1_BFC6,I1 / Corridor 6,415,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R5_BFC3,Multiple-family (high density) / Corridor 3,390,True,multifamily by-right
+R6_BFI3,Multiple-family (high density) / Interior 3,383,True,multifamily by-right
+OR2_BFI3,High Density Office Residence / Interior 3,380,True,multifamily by-right
+R4_BFC6,Multiple-family (medium density) / Corridor 6,368,True,multifamily by-right
+R1A_BFPA,Single-family Multiple-family / Parks,346,True,multifamily no
+OR3_BFT20,Institutional Office Residence / Transit 20,345,True,multifamily by-right
+OR3_BFT30,Institutional Office Residence / Transit 30,334,True,multifamily by-right
+C2_BFT30,Neighborhood Corridor Commercial / Transit 30,323,True,multifamily by-right
+R6_BFC4,Multiple-family (high density) / Corridor 4,286,True,multifamily by-right
+B4S-2_BFC50,Downtown Service / Core 50,286,True,multifamily by-right
+R3_BFC4,Multiple-family (medium density) / Corridor 4,265,True,multifamily by-right
+I2_BFC6,I2 / Corridor 6,264,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R3_BFI1,Multiple-family (medium density) / Interior 1,259,True,multifamily by-right
+R3_BFI3,Multiple-family (medium density) / Interior 3,258,True,multifamily by-right
+R4_BFT10,Multiple-family (medium density) / Transit 10,255,True,multifamily by-right
+OR3_BFI3,Institutional Office Residence / Interior 3,254,True,multifamily by-right
+R1_BFI3,Single-family Multiple-family / Interior 3,247,True,multifamily no
+OR2_BFT10,High Density Office Residence / Transit 10,244,True,multifamily by-right
+R1_BFC4,Single-family Multiple-family / Corridor 4,239,True,multifamily no
+R6_BFT10,Multiple-family (high density) / Transit 10,226,True,multifamily by-right
+I1_BFC4,I1 / Corridor 4,222,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+B4N_BFC6,Downtown Neighborhood / Corridor 6,220,True,multifamily by-right
+OR1_BFC4,Neighborhood Office Residence / Corridor 4,217,True,multifamily by-right
+R5_BFI1,Multiple-family (high density) / Interior 1,213,True,multifamily by-right
+R1_BFPA,Single-family Multiple-family / Parks,212,True,multifamily no
+B4-2_BFC50,Downtown Business / Core 50,211,True,multifamily by-right
+OR3_BFC4,Institutional Office Residence / Corridor 4,208,True,multifamily by-right
+C3A_BFT30,Community Activity Center / Transit 30,195,True,multifamily by-right
+C2_BFC4,Neighborhood Corridor Commercial / Corridor 4,185,True,multifamily by-right
+C3A_BFC4,Community Activity Center / Corridor 4,175,True,multifamily by-right
+C2_BFT10,Neighborhood Corridor Commercial / Transit 10,171,True,multifamily by-right
+R4_BFI1,Multiple-family (medium density) / Interior 1,163,True,multifamily by-right
+R3_BFC6,Multiple-family (medium density) / Corridor 6,151,True,multifamily by-right
+I2_BFT10,I2 / Transit 10,149,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+I1_BFI2,I1 / Interior 2,144,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R6_BFC3,Multiple-family (high density) / Corridor 3,129,True,multifamily by-right
+R4_BFC3,Multiple-family (medium density) / Corridor 3,124,True,multifamily by-right
+I1_BFT10,I1 / Transit 10,124,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R2B_BFT10,Two-family Multiple-family / Transit 10,121,True,multifamily no
+C3A_BFT15,Community Activity Center / Transit 15,116,True,multifamily by-right
+OR1_BFC6,Neighborhood Office Residence / Corridor 6,104,True,multifamily by-right
+C3S_BFT15,Community Shopping Center / Transit 15,101,True,multifamily by-right
+C2_BFT20,Neighborhood Corridor Commercial / Transit 20,98,True,multifamily by-right
+I1_BFPR,I1 / Production,95,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R3_BFI2,Multiple-family (medium density) / Interior 2,90,True,multifamily by-right
+C1_BFI3,Neighborhood Commercial / Interior 3,83,True,multifamily by-right
+C1_BFI2,Neighborhood Commercial / Interior 2,83,True,multifamily by-right
+C1_BFC3,Neighborhood Commercial / Corridor 3,83,True,multifamily by-right
+OR1_BFI3,Neighborhood Office Residence / Interior 3,79,True,multifamily by-right
+I2_BFT30,I2 / Transit 30,74,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R5_BFT15,Multiple-family (high density) / Transit 15,71,True,multifamily by-right
+R5_BFPA,Multiple-family (high density) / Parks,63,True,multifamily by-right
+I2_BFC4,I2 / Corridor 4,62,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R2B_BFPA,Two-family Multiple-family / Parks,60,True,multifamily no
+I2_BFT15,I2 / Transit 15,57,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+I1_BFT30,I1 / Transit 30,54,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R1_BFC6,Single-family Multiple-family / Corridor 6,50,True,multifamily no
+I1_BFPA,I1 / Parks,49,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R6_BFPA,Multiple-family (high density) / Parks,48,True,multifamily by-right
+B4N_BFT20,Downtown Neighborhood / Transit 20,46,True,multifamily by-right
+C1_BFT10,Neighborhood Commercial / Transit 10,44,True,multifamily by-right
+R3_BFPA,Multiple-family (medium density) / Parks,44,True,multifamily by-right
+I1_BFT20,I1 / Transit 20,43,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+B4S-1_BFT10,Downtown Service / Transit 10,41,True,multifamily by-right
+I2_BFPA,I2 / Parks,38,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+C3A_BFPA,Community Activity Center / Parks,35,True,multifamily by-right
+C2_BFI3,Neighborhood Corridor Commercial / Interior 3,33,True,multifamily by-right
+OR3_BFT10,Institutional Office Residence / Transit 10,32,True,multifamily by-right
+C3S_BFT10,Community Shopping Center / Transit 10,32,True,multifamily by-right
+R2_BFI1,Two-family Multiple-family / Interior 1,29,True,multifamily no
+B4S-2_BFT10,Downtown Service / Transit 10,29,True,multifamily by-right
+C4_BFC6,General Commercial / Corridor 6,27,True,multifamily by-right
+I1_BFT15,I1 / Transit 15,26,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+OR2_BFT30,High Density Office Residence / Transit 30,24,True,multifamily by-right
+I2_BFI3,I2 / Interior 3,24,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+OR1_BFI2,Neighborhood Office Residence / Interior 2,23,True,multifamily by-right
+R4_BFPA,Multiple-family (medium density) / Parks,23,True,multifamily by-right
+B4S-2_BFT30,Downtown Service / Transit 30,17,True,multifamily by-right
+R6_BFT20,Multiple-family (high density) / Transit 20,17,True,multifamily by-right
+R3_BFT10,Multiple-family (medium density) / Transit 10,17,True,multifamily by-right
+C2_BFT15,Neighborhood Corridor Commercial / Transit 15,15,True,multifamily by-right
+B4S-1_BFC50,Downtown Service / Core 50,14,True,multifamily by-right
+OR3_BFPA,Institutional Office Residence / Parks,14,True,multifamily by-right
+R2_BFPA,Two-family Multiple-family / Parks,14,True,multifamily no
+R4_BFT15,Multiple-family (medium density) / Transit 15,13,True,multifamily by-right
+B4C-1_BFC50,Downtown Commercial / Core 50,13,True,multifamily by-right
+C1_BFT30,Neighborhood Commercial / Transit 30,13,True,multifamily by-right
+I1_BFI3,I1 / Interior 3,12,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R1_BFT10,Single-family Multiple-family / Transit 10,12,True,multifamily no
+R5_BFT30,Multiple-family (high density) / Transit 30,12,True,multifamily by-right
+C3S_BFT20,Community Shopping Center / Transit 20,12,True,multifamily by-right
+I3_BFPA,I3 / Parks,10,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+C1_BFI1,Neighborhood Commercial / Interior 1,9,True,multifamily by-right
+I3_BFC6,I3 / Corridor 6,8,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+R6_BFT15,Multiple-family (high density) / Transit 15,8,True,multifamily by-right
+C1_BFT20,Neighborhood Commercial / Transit 20,8,True,multifamily by-right
+OR2_BFI2,High Density Office Residence / Interior 2,6,True,multifamily by-right
+OR1_BFC3,Neighborhood Office Residence / Corridor 3,6,True,multifamily by-right
+R3_BFC3,Multiple-family (medium density) / Corridor 3,6,True,multifamily by-right
+OR1_BFI1,Neighborhood Office Residence / Interior 1,6,True,multifamily by-right
+C4_BFC4,General Commercial / Corridor 4,6,True,multifamily by-right
+C3S_BFC6,Community Shopping Center / Corridor 6,6,True,multifamily by-right
+C4_BFI3,General Commercial / Interior 3,6,True,multifamily by-right
+C1_BFPA,Neighborhood Commercial / Parks,5,True,multifamily by-right
+OR2_BFPA,High Density Office Residence / Parks,5,True,multifamily by-right
+B4C-2_BFT30,Downtown Commercial / Transit 30,4,True,multifamily by-right
+R2_BFI3,Two-family Multiple-family / Interior 3,4,True,multifamily no
+C3S_BFT30,Community Shopping Center / Transit 30,3,True,multifamily by-right
+C2_BFPA,Neighborhood Corridor Commercial / Parks,3,True,multifamily by-right
+C3S_BFPA,Community Shopping Center / Parks,3,True,multifamily by-right
+OR2_BFT15,High Density Office Residence / Transit 15,3,True,multifamily by-right
+R1A_BFT10,Single-family Multiple-family / Transit 10,3,True,multifamily no
+I3_BFT30,I3 / Transit 30,3,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+B4C-2_BFC50,Downtown Commercial / Core 50,3,True,multifamily by-right
+B4S-1_BFPA,Downtown Service / Parks,3,True,multifamily by-right
+R3_BFT15,Multiple-family (medium density) / Transit 15,2,True,multifamily by-right
+C2_BFI2,Neighborhood Corridor Commercial / Interior 2,2,True,multifamily by-right
+B4N_BFPA,Downtown Neighborhood / Parks,2,True,multifamily by-right
+B4C-1_BFT10,Downtown Commercial / Transit 10,2,True,multifamily by-right
+I3_BFT10,I3 / Transit 10,1,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+OR2_BFC3,High Density Office Residence / Corridor 3,1,True,multifamily by-right
+I1_BFI1,I1 / Interior 1,1,False,"industrial: start-year rules unknown (IL overlay), left out (zones_unknown)"
+C4_BFI2,General Commercial / Interior 2,1,True,multifamily by-right
+C1_BFPR,Neighborhood Commercial / Production,1,True,multifamily by-right
+C2_BFC3,Neighborhood Corridor Commercial / Corridor 3,1,True,multifamily by-right
+OR2_BFI1,High Density Office Residence / Interior 1,1,True,multifamily by-right
+B4N_BFI3,Downtown Neighborhood / Interior 3,1,True,multifamily by-right
+B4C-1_BFT30,Downtown Commercial / Transit 30,1,True,multifamily by-right
+B4S-2_BFPA,Downtown Service / Parks,1,True,multifamily by-right
+B4S-1_BFC6,Downtown Service / Corridor 6,1,True,multifamily by-right
+R2_BFC6,Two-family Multiple-family / Corridor 6,1,True,multifamily no
+C1_BFT15,Neighborhood Commercial / Transit 15,1,True,multifamily by-right
+R2B_BFT20,Two-family Multiple-family / Transit 20,1,True,multifamily no
+C4_BFT20,General Commercial / Transit 20,1,True,multifamily by-right

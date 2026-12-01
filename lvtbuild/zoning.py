@@ -5,6 +5,11 @@ Each city keeps its zoning in `cities/<city>/zoning/`:
 - `zone_codes.csv` every zone code on the map, with parcel counts and match status
 - `notes.md`       sources, ordinance version and date, and known gaps
 
+Backtests over time need the rules in force at their start year. Those live in
+`cities/<city>/zoning/as_of_<year>/` with the same three files (the map they join is
+named in that folder's notes.md and cached under the city's `data/`), loaded with
+`load_rules(city, as_of=<year>)`.
+
 The setup flow that fills these is in `.claude/skills/setup-zoning/SKILL.md`.
 """
 
@@ -48,14 +53,27 @@ OPTIONAL_NUMERIC_COLUMNS = (
 )
 """Optional columns; validated and converted like the numeric columns when present."""
 
+CONFIDENCE_VALUES = {"confirmed", "inferred"}
+"""Optional `confidence` column: `confirmed` when every number was read from the code
+in force; `inferred` when some came from a summary, a later or earlier version, or a
+neighbouring zone (say which in `notes`). Blank counts as confirmed."""
+
 MULTIFAMILY_VALUES = {"by-right", "conditional", "site-specific", "no"}
 """`site-specific`: planned developments and similar zones whose rules are set project
 by project (PUD, PD, specific plans). The model can't size projects there, but the
 coverage check counts the building that happens in them."""
 
 
-def zoning_dir(city: str) -> Path:
-    return REPO_ROOT / "cities" / city / "zoning"
+def zoning_dir(city: str, as_of: int | None = None) -> Path:
+    d = REPO_ROOT / "cities" / city / "zoning"
+    return d / f"as_of_{as_of}" if as_of is not None else d
+
+
+def rules_years(city: str) -> list[int]:
+    """Years with a start-year rules table (`zoning/as_of_<year>/rules.csv`)."""
+    return sorted(int(p.parent.name.removeprefix("as_of_"))
+                  for p in zoning_dir(city).glob("as_of_*/rules.csv")
+                  if p.parent.name.removeprefix("as_of_").isdigit())
 
 
 @dataclass(frozen=True)
@@ -98,6 +116,11 @@ def validate_rules(df: pd.DataFrame) -> list[str]:
     if bad_mf:
         problems.append(f"multifamily_allowed values not in {sorted(MULTIFAMILY_VALUES)}: {sorted(bad_mf)}")
 
+    if "confidence" in df:
+        bad = set(df["confidence"].dropna().astype(str).str.strip().str.lower()) - CONFIDENCE_VALUES
+        if bad:
+            problems.append(f"confidence values not in {sorted(CONFIDENCE_VALUES)}: {sorted(bad)}")
+
     for col in NUMERIC_COLUMNS + tuple(c for c in OPTIONAL_NUMERIC_COLUMNS if c in df):
         vals = pd.to_numeric(df[col], errors="coerce")
         non_numeric = df[col].notna() & vals.isna()
@@ -129,15 +152,23 @@ def zones_without_size_limit(rules: pd.DataFrame) -> list[str]:
     return sorted(rules.loc[by_right & none, "zone_code"].astype(str))
 
 
-def load_rules(city: str) -> pd.DataFrame:
-    """Load and validate a city's rules table. Raises if it fails validation."""
-    df = pd.read_csv(zoning_dir(city) / "rules.csv")
+def load_rules(city: str, as_of: int | None = None) -> pd.DataFrame:
+    """Load and validate a city's rules table: today's, or with `as_of` the one in
+    force in that year (for backtests over time). Raises if it fails validation."""
+    path = zoning_dir(city, as_of) / "rules.csv"
+    if as_of is not None and not path.exists():
+        raise FileNotFoundError(f"{city}: no rules table as of {as_of} ({path}); "
+                                f"available: {rules_years(city) or 'none'}")
+    df = pd.read_csv(path)
     problems = validate_rules(df)
     if problems:
-        raise ValueError(f"{city} rules.csv failed validation:\n- " + "\n- ".join(problems))
+        raise ValueError(f"{city} {path.parent.name}/rules.csv failed validation:\n- "
+                         + "\n- ".join(problems))
     for col in NUMERIC_COLUMNS + tuple(c for c in OPTIONAL_NUMERIC_COLUMNS if c in df):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df["multifamily_allowed"] = df["multifamily_allowed"].str.strip().str.lower()
+    if "confidence" in df:
+        df["confidence"] = df["confidence"].astype("string").str.strip().str.lower()
     unlimited = zones_without_size_limit(df)
     if unlimited:
         import warnings

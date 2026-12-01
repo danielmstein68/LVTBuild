@@ -6,7 +6,7 @@ project,year_built,units,zone_code,then_parcels,candidate,feasible,matched_by,re
 062822420015,2021.0,136.0,T3,1,True,True,parcel_id,,True
 112823230111,2023.0,113.0,RM2,6,True,False,spatial,,True
 122823420021,2021.0,243.0,T2,1,True,True,parcel_id,,True
-222823210222,2023.0,11.0,T2,1,True,True,parcel_id,,True
+222823210222,2023.0,11.0,T2,1,False,False,parcel_id,not_underbuilt,True
 272922310094,2025.0,12.0,RM2,1,True,False,parcel_id,,True
 282922330062,2025.0,60.0,T3,1,False,False,parcel_id,exempt,True
 292923340088,2022.0,203.0,T3,1,False,False,parcel_id,no_land_value,True
@@ -20,4 +20,3 @@ project,year_built,units,zone_code,then_parcels,candidate,feasible,matched_by,re
 342923330155,2022.0,12.0,T3,1,True,True,spatial,,True
 352922310037,2021.0,12.0,RM2,1,True,False,parcel_id,,True
 352922320103,2023.0,149.0,T3,1,False,False,parcel_id,no_land_value,True
-P-172823120097,2025.0,97.0,F5,1,True,True,spatial,,True

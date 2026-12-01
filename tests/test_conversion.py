@@ -119,4 +119,16 @@ def test_pooling_leaves_out_rezoned_and_thin_tests(tmp_path):
     write("d", None, n=3)
     pooled, used, left = pool_from_time_tests(tmp_path)
     assert set(used) == {"a", "b"} and pooled["slope"].slope == pytest.approx(0.3, abs=0.01)
-    assert left["c"].startswith("zoning changed") and left["d"].startswith("too little")
+    assert left["c"].startswith("zoning changed") and left["d"].startswith("no slope fit")
+
+
+def test_term_with_no_variation_among_built_parcels_is_dropped():
+    # Two-group data as above; every built parcel is vacant, so the vacant term can't be
+    # estimated. It is dropped and the fit equals the margin-only fit.
+    m = np.array([0, 0, 0, 0, 2, 2, 2, 2.0])
+    units = np.full(8, 10.0)
+    built = np.array([4, 0, 0, 0, 8, 8, 0, 0.0])
+    vacant = np.array([1, 0, 0, 0, 1, 1, 0, 0.0])
+    f = fit_slope(m, units, built, years=5, covariates={"vacant": vacant})
+    assert f.slope == pytest.approx(math.log(4) / 2)
+    assert "vacant" not in f.covariates

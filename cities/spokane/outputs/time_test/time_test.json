@@ -1,93 +1,99 @@
 {
   "start_year": 2021,
-  "end_year": 2025,
+  "end_year": 2024,
   "zoning_changed_since_start": null,
-  "zones_changed": [
-    "R1",
-    "R2",
-    "RMF*",
-    "RHD*"
+  "zones_changed": [],
+  "zoning_as_of": 2021,
+  "zones_unknown": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4"
   ],
+  "rules_until": 2022,
+  "end_year_requested": 2025,
   "q1": {
     "under_construction_at_start": 0,
-    "in_rezoned_zones": 10,
-    "projects": 45,
-    "units": 1984.0,
-    "matched": 12,
-    "share_on_feasible": 0.25,
-    "units_share_on_feasible": 0.33221476510067116,
-    "share_on_candidates": 0.5833333333333334,
+    "in_rezoned_zones": 0,
+    "in_zones_unknown": 1,
+    "projects": 51,
+    "units": 2050.0,
+    "matched": 20,
+    "share_on_feasible": 0.1,
+    "units_share_on_feasible": 0.07932692307692307,
+    "share_on_candidates": 0.55,
+    "units_share_in_inferred_rules": 0.0,
     "not_candidate_reasons": {
-      "not_underbuilt": 4,
-      "zone_not_in_rules": 1
+      "not_underbuilt": 5,
+      "no_by_right_multifamily": 4
     }
   },
   "q2": {
-    "candidates": 3048,
-    "feasible": 999,
-    "share_built_feasible": 0.003003003003003003,
-    "share_built_infeasible": 0.0019521717911176184,
-    "ratio": 1.5382882882882882
+    "candidates": 5475,
+    "feasible": 1501,
+    "share_built_feasible": 0.0013324450366422385,
+    "share_built_infeasible": 0.002264720684448918,
+    "ratio": 0.5883485084018062
   },
   "q3": {
     "all_feasible": {
-      "parcels": 999,
-      "built": 3,
-      "share_built": 0.003003003003003003,
-      "model_units": 34447.0,
-      "built_units": 99.0,
-      "units_per_year_per_100": 0.057479606351786804
+      "parcels": 1501,
+      "built": 2,
+      "share_built": 0.0013324450366422385,
+      "model_units": 24686.0,
+      "built_units": 33.0,
+      "units_per_year_per_100": 0.03341975208620271
     },
     "by_margin": {
       "1-2 pt": {
-        "parcels": 53,
+        "parcels": 225,
         "built": 1,
-        "share_built": 0.018867924528301886,
-        "model_units": 1813.0,
+        "share_built": 0.0044444444444444444,
+        "model_units": 2513.0,
         "built_units": 7.0,
-        "units_per_year_per_100": 0.07722007722007722
+        "units_per_year_per_100": 0.06963788300835655
       },
       "barely (0-1 pt)": {
-        "parcels": 900,
+        "parcels": 1198,
         "built": 1,
-        "share_built": 0.0011111111111111111,
-        "model_units": 29196.0,
+        "share_built": 0.0008347245409015025,
+        "model_units": 20390.0,
         "built_units": 26.0,
-        "units_per_year_per_100": 0.01781065899438279
+        "units_per_year_per_100": 0.03187837175085827
       },
       "infeasible": {
-        "parcels": 2049,
-        "built": 4,
-        "share_built": 0.0019521717911176184,
-        "model_units": 51377.0,
-        "built_units": 113.0,
-        "units_per_year_per_100": 0.043988555190065594
+        "parcels": 3974,
+        "built": 9,
+        "share_built": 0.002264720684448918,
+        "model_units": 37804.0,
+        "built_units": 173.0,
+        "units_per_year_per_100": 0.11440588297534653
       },
       "over 2 pt": {
-        "parcels": 46,
-        "built": 1,
-        "share_built": 0.021739130434782608,
-        "model_units": 3438.0,
-        "built_units": 66.0,
-        "units_per_year_per_100": 0.38394415357766143
+        "parcels": 78,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 1783.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
       }
     },
     "by_site": {
       "has a building": {
-        "parcels": 678,
+        "parcels": 903,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 21701.0,
+        "model_units": 13008.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "vacant": {
-        "parcels": 321,
-        "built": 3,
-        "share_built": 0.009345794392523364,
-        "model_units": 12746.0,
-        "built_units": 99.0,
-        "units_per_year_per_100": 0.15534285265965792
+        "parcels": 598,
+        "built": 2,
+        "share_built": 0.0033444816053511705,
+        "model_units": 11678.0,
+        "built_units": 33.0,
+        "units_per_year_per_100": 0.07064565850316835
       }
     },
     "by_zone": {
@@ -95,55 +101,55 @@
         "parcels": 1,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 27.0,
+        "model_units": 14.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CB-55": {
-        "parcels": 157,
+        "parcels": 165,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 5194.0,
+        "model_units": 3418.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC1-DC": {
-        "parcels": 44,
+        "parcels": 55,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 1461.0,
+        "model_units": 495.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC1-EC": {
-        "parcels": 18,
+        "parcels": 26,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 532.0,
+        "model_units": 217.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC1-NC": {
-        "parcels": 41,
+        "parcels": 38,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 775.0,
+        "model_units": 213.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC2-DC": {
-        "parcels": 114,
+        "parcels": 77,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 4136.0,
+        "model_units": 779.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC2-EC": {
-        "parcels": 95,
+        "parcels": 52,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 1767.0,
+        "model_units": 169.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
@@ -151,23 +157,23 @@
         "parcels": 2,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 223.0,
+        "model_units": 36.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "CC4-DC": {
-        "parcels": 58,
-        "built": 1,
-        "share_built": 0.017241379310344827,
-        "model_units": 1288.0,
-        "built_units": 66.0,
-        "units_per_year_per_100": 1.0248447204968945
-      },
-      "CC4-EC": {
-        "parcels": 21,
+        "parcels": 34,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 321.0,
+        "model_units": 225.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "CC4-EC": {
+        "parcels": 17,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 80.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
@@ -175,77 +181,115 @@
         "parcels": 1,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 41.0,
+        "model_units": 20.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "DTS": {
+        "parcels": 4,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 19.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "DTU": {
-        "parcels": 17,
+        "parcels": 52,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 814.0,
+        "model_units": 775.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "GC-150": {
-        "parcels": 37,
+        "parcels": 84,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 987.0,
+        "model_units": 1019.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "GC-70": {
-        "parcels": 182,
+        "parcels": 211,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 10431.0,
-        "built_units": 0.0,
-        "units_per_year_per_100": 0.0
-      },
-      "GC-75": {
-        "parcels": 16,
-        "built": 0,
-        "share_built": 0.0,
-        "model_units": 579.0,
+        "model_units": 7445.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "NR-35": {
-        "parcels": 41,
+        "parcels": 51,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 1611.0,
+        "model_units": 1200.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "O-35": {
-        "parcels": 140,
+        "parcels": 164,
         "built": 1,
-        "share_built": 0.007142857142857143,
-        "model_units": 3790.0,
+        "share_built": 0.006097560975609756,
+        "model_units": 2943.0,
         "built_units": 7.0,
-        "units_per_year_per_100": 0.036939313984168866
+        "units_per_year_per_100": 0.05946313285762827
       },
       "OR-35": {
-        "parcels": 9,
+        "parcels": 10,
         "built": 0,
         "share_built": 0.0,
-        "model_units": 251.0,
+        "model_units": 234.0,
         "built_units": 0.0,
         "units_per_year_per_100": 0.0
       },
       "OR-55": {
-        "parcels": 5,
+        "parcels": 7,
         "built": 1,
-        "share_built": 0.2,
-        "model_units": 219.0,
+        "share_built": 0.14285714285714285,
+        "model_units": 139.0,
         "built_units": 26.0,
-        "units_per_year_per_100": 2.3744292237442925
+        "units_per_year_per_100": 4.676258992805756
+      },
+      "RHD-35": {
+        "parcels": 62,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 961.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "RHD-55": {
+        "parcels": 8,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 327.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
+      },
+      "RMF": {
+        "parcels": 380,
+        "built": 0,
+        "share_built": 0.0,
+        "model_units": 3958.0,
+        "built_units": 0.0,
+        "units_per_year_per_100": 0.0
       }
     },
-    "barely_vs_all": 0.3098604900906586,
-    "built_projects_on_candidates": 7,
-    "slope_fit": null
+    "barely_vs_all": 0.9538781636868935,
+    "built_projects_on_candidates": 11,
+    "slope_fit": {
+      "slope": 0.019846038662133976,
+      "se": 0.21620184705631673,
+      "level": -9.847051688165267,
+      "parcels": 5475,
+      "built_parcels": 11,
+      "built_units": 11.0,
+      "model_units": 5475.0,
+      "covariates": {
+        "log_size": {
+          "coef": 0.942287742305091,
+          "se": 0.2130122617563709
+        }
+      }
+    }
   }
 }

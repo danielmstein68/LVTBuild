@@ -9,6 +9,12 @@ point from its assessor X/Y (same affine fit as the notebook), which is enough f
 block groups and matching to new buildings; tax class and the subsidized flag use today's
 county property type for the same PID (the 2021 county layer isn't published).
 
+Zoning is the start-year setup (zoning/as_of_2021/, built by build_zoning_2021.py): the
+pre-2023 primary district from the 2021 roll's ZONING field plus the built form overlay
+in force from 2021-01-01. Those rules were replaced by the Land Use Rezoning Study on
+2023-07-01 (rules_until=2023). Industrial zones are left out (zones_unknown): the IL
+Industrial Living overlay allowed housing on some of that land and its 2021 map wasn't found.
+
     python time_test.py      (from cities/minneapolis)
 """
 
@@ -22,6 +28,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 START, END = 2021, 2025
+CITY = "minneapolis"
+RULES_UNTIL = 2023  # Land Use Rezoning Study, effective 2023-07-01
+ZONES_UNKNOWN = ["I1_*", "I2_*", "I3_*"]  # IL overlay: 2021 map and rules not found
 URL_2021 = ("https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/"
             "Assessors_Parcel_Data_2021/FeatureServer/0/query")
 
@@ -95,7 +104,7 @@ def main():
     ns = notebook_setup()
     from lvtbuild.parcels import standardize
     from lvtbuild.timetest import time_backtest, write_time_test
-    from lvtbuild.zoning import join_zoning, match_report
+    from lvtbuild.zoning import join_zoning, load_rules, match_report
 
     raw = roll_2021(ns)
     print("2021 roll:", len(raw), "parcels; property types:")
@@ -104,20 +113,22 @@ def main():
               "land_use": "PRIMARY_PROP_TYPE"}
     then = standardize(raw, fields)
     then["project_id"] = pd.Series(pd.NA, index=then.index, dtype="string")
-    then = join_zoning(then, ns["zlayer"],
-                       zone_field="zone_code")
-    print("2021 zone match:", round(match_report(then["zone_code"], ns["rules"])["matched_share"], 4))
+    import build_zoning_2021 as bz
+    zc = bz.zone_codes(then, raw["ZONING"])
+    then["zone_code"] = zc["zone_code"]
+    then = join_zoning(then)
+    print("2021 primary district source:", zc["primary_source"].value_counts(dropna=False).to_dict())
+    rules_then = load_rules(CITY, as_of=START)
+    print("2021 zone match:", round(match_report(then["zone_code"], rules_then)["matched_share"], 4))
     from lvt.census_utils import match_to_census_blockgroups
     has = then.geometry.notna()
     j = match_to_census_blockgroups(then.loc[has, ["geometry"]].to_crs(4326), ns["bgs"], join_type="left")
     j = j[~j.index.duplicated()]
     then["block_group"] = j["std_geoid"].reindex(then.index).astype("string")
 
-    tt = time_backtest(then, ns["parcels"], ns["rules"], ns["config"], ns["costs"],
+    tt = time_backtest(then, ns["parcels"], rules_then, ns["config"], ns["costs"],
                        start_year=START, end_year=END, zip_rents=ns["zip_rents"],
-                       zoning_changed=("Land Use Rezoning Study, effective 2023-07-01: every parcel "
-                                       "got a new primary district; 4+ unit buildings newly allowed "
-                                       "across most former R1-R2B land, commercial districts widened."))
+                       zoning_as_of=START, rules_until=RULES_UNTIL, zones_unknown=ZONES_UNKNOWN)
     out = write_time_test(tt, HERE / "outputs" / "time_test", title=ns["config"].name)
     print(out.read_text(encoding="utf-8"))
 

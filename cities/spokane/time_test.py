@@ -9,7 +9,8 @@ https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ValueComparis
 Every record has tax_year 2021 / asmt_year 2022, the same convention under which today's
 Parcels layer shows 2026 / 2027 and the notebook treats as year 2026, so START = 2021.
 Same schema as today's Parcels layer: values only (no year built or units), so the earlier
-roll is `roll_from_earlier_values` on today's standardized, zoned parcels.
+roll is `roll_from_earlier_values` on today's standardized parcels, re-zoned with the 2021
+map and judged by the 2021 rules (`zoning/as_of_2021/`).
 
 Value basis as in today's notebook (spokane_data.prepare_parcels): market value
 (Washington assesses at 100%), land = min(land_value, assessed_amt), building =
@@ -28,7 +29,10 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+CITY = "spokane"
 START = 2021
+RULES_UNTIL = 2022  # BOCA interim ordinance C36232, effective 2022-08-27
+ZONING_2021 = "zoning_2021_reconstructed.parquet"  # see zoning/as_of_2021/notes.md
 VALUES_URL = "https://services1.arcgis.com/ozNll27nt9ZtPWOn/ArcGIS/rest/services/ValueComparison/FeatureServer/0"
 
 
@@ -81,6 +85,7 @@ def main():
     os.chdir(HERE)
     ns = notebook_setup()
     from lvtbuild.timetest import roll_from_earlier_values, time_backtest, write_time_test
+    from lvtbuild.zoning import join_zoning, load_rules, match_report
     sd = ns["sd"]
     parcels, config = ns["parcels"], ns["config"]
     end = config.year - 1
@@ -98,16 +103,28 @@ def main():
     then, rep = roll_from_earlier_values(parcels, vals, START)
     print("roll_from_earlier_values:", json.dumps(rep))
 
-    tt = time_backtest(then, parcels, ns["rules"], config, ns["costs"],
+    # Start-year zoning: the 2021 map (zoning/as_of_2021/notes.md) and the code then in force.
+    zmap = gpd.read_parquet(HERE / "data" / ZONING_2021)
+    then = join_zoning(then.assign(zone_code=pd.NA), zmap, "zone_2021")
+    rules_2021 = load_rules(CITY, as_of=START)
+    rep_zone = match_report(then["zone_code"], rules_2021)
+    print("2021 zoning match:", rep_zone)
+
+    tt = time_backtest(then, parcels, rules_2021, config, ns["costs"],
                        start_year=START, end_year=end, zip_rents=ns["zip_rents"],
-                       # Ord C36459, effective 2024-01-01: multi-unit buildings in R1/R2, no
-                       # density cap on sites <= 2 acres; RMF/RHD heights raised Aug 2024.
-                       # (2024 commercial and center/corridor amendments not checked.)
-                       zones_changed=["R1", "R2", "RMF*", "RHD*"])
+                       # Building Opportunity and Choices for All, interim Ord. C36232, effective
+                       # 2022-08-27: fourplexes in RSF/RTF/RMF/RHD; center and corridor zones lost
+                       # their FAR limit and gained height (55/70/150 ft) and parking relief.
+                       zoning_as_of=START, rules_until=RULES_UNTIL,
+                       # Hamilton Form Based Code context areas: 2021 standards not extracted.
+                       zones_unknown=["CA1", "CA2", "CA3", "CA4"])
     out = write_time_test(tt, HERE / "outputs" / "time_test", title=config.name)
     (HERE / "outputs" / "time_test" / "earlier_roll.json").write_text(
         json.dumps({"source": VALUES_URL, "start_year": START, "end_year": end, "values": info,
-                    "roll_from_earlier_values": rep}, indent=1, default=str), encoding="utf-8")
+                    "roll_from_earlier_values": rep,
+                    "zoning": {"map": "data/" + ZONING_2021, "rules": "zoning/as_of_2021/rules.csv",
+                               "rules_until": RULES_UNTIL, "match": rep_zone}},
+                   indent=1, default=str), encoding="utf-8")
     print(out.read_text(encoding="utf-8"))
 
 

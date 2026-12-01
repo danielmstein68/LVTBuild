@@ -1,0 +1,45 @@
+zone_code,zone_name,parcel_count,in_rules_table,status_note
+RSF,Residential Single-Family,65291,True,rules row; multifamily no
+RMF,Residential Multifamily,3195,True,rules row; multifamily by-right
+RTF,Residential Two-Family,3164,True,rules row; multifamily no
+LI,Light Industrial,1526,True,rules row; multifamily conditional
+GC-70,General Commercial,1109,True,rules row; multifamily by-right
+RHD-35,Residential High Density,1008,True,rules row; multifamily by-right
+HI,Heavy Industrial,613,True,rules row; multifamily conditional
+O-35,Office,538,True,rules row; multifamily by-right
+CB-55,Community Business,490,True,rules row; multifamily by-right
+DTG,Downtown General,466,True,rules row; multifamily by-right
+CC2-DC,Center and Corridor Type 2,383,True,rules row; multifamily by-right
+CC2-EC,Center and Corridor Type 2,315,True,rules row; multifamily by-right
+GC-150,General Commercial,299,True,rules row; multifamily by-right
+NR-35,Neighborhood Retail,286,True,rules row; multifamily by-right
+CC1-DC,Center and Corridor Type 1,272,True,rules row; multifamily by-right
+OR-150,Office Retail,261,True,rules row; multifamily by-right
+RHD-55,Residential High Density,247,True,rules row; multifamily by-right
+CB-150,Community Business,240,True,rules row; multifamily by-right
+CC1-NC,Center and Corridor Type 1,224,True,rules row; multifamily by-right
+DTU,Downtown University,188,True,rules row; multifamily by-right
+OR-55,Office Retail,174,True,rules row; multifamily by-right
+DTC,Downtown Core,160,True,rules row; multifamily by-right
+DTS,Downtown South,147,True,rules row; multifamily by-right
+CC4-DC,Mixed Use Transition,144,True,rules row; multifamily by-right
+RHD-70,Residential High Density,124,True,rules row; multifamily by-right
+CC1-EC,Center and Corridor Type 1,94,True,rules row; multifamily by-right
+DTG-70,Downtown General,90,True,rules row; multifamily by-right
+CC4-EC,Mixed Use Transition,58,True,rules row; multifamily by-right
+OR-35,Office Retail,55,True,rules row; multifamily by-right
+RA,Residential Agricultural,55,True,rules row; multifamily no
+CA4,Context Area 4,31,False,Hamilton Form Based Code (17C.123) context area; standards not extracted
+CA3,Context Area 3,29,False,Hamilton Form Based Code (17C.123) context area; standards not extracted
+CC2-NC,Center and Corridor Type 2,17,True,rules row; multifamily by-right
+DTC-100,Downtown Core,13,True,rules row; multifamily by-right
+CA1,Context Area 1,10,False,Hamilton Form Based Code (17C.123) context area; standards not extracted
+CA2,Context Area 2,10,False,Hamilton Form Based Code (17C.123) context area; standards not extracted
+CC4-NC,Mixed Use Transition,9,True,rules row; multifamily by-right
+O-55,Office,9,True,rules row; multifamily by-right
+O-150,Office,3,True,rules row; multifamily by-right
+CB-70,Community Business,3,True,rules row; multifamily by-right
+OR-70,Office Retail,2,True,rules row; multifamily by-right
+DTG-100,Downtown General,2,True,rules row; multifamily by-right
+DTG-150,Downtown General,2,True,rules row; multifamily by-right
+,,1,False,"parcel point not inside any zoning polygon (right-of-way, river, or boundary slivers)"

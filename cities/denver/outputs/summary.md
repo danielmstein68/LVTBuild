@@ -1,12 +1,12 @@
 # Denver, CO: construction from a land value tax shift
 
-**Cost channel: about 134 extra units per year** (range 15–261 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 87 extra units per year** (range 10–203 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 599 units/year (does not bind).
 
-**Including planned developments: about 141 extra units per year** (range 16–274). Planned developments (PUDs and similar) held 5% of recent building, but their rules are negotiated project by project, so the model can't size projects there. This second estimate assumes building in them responds to the reform like building in the zones the model covers, and is capped by the same evidence ceiling.
+**Including planned developments: about 91 extra units per year** (range 10–213). Planned developments (PUDs and similar) held 5% of recent building, but their rules are negotiated project by project, so the model can't size projects there. This second estimate assumes building in them responds to the reform like building in the zones the model covers, and is capped by the same evidence ceiling.
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.21x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 4,493 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.13x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 4,493 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -14,11 +14,11 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 276,810 | 9,812 | 172.7 | 172.7 |
-| base costs | 184,457 | 15,098 | 134.1 | 134.1 |
-| hard costs +15% | 53,502 | 18,073 | 114.3 | 114.3 |
-| conversion slope -1 s.e. | 184,457 | 15,098 | 14.9 | 14.9 |
-| conversion slope +1 s.e. | 184,457 | 15,098 | 260.7 | 260.7 |
+| hard costs -15% | 276,810 | 9,812 | 101.9 | 101.9 |
+| base costs | 184,457 | 15,098 | 86.6 | 86.6 |
+| hard costs +15% | 53,502 | 18,073 | 80.7 | 80.7 |
+| conversion slope -1 s.e. | 184,457 | 15,098 | 9.7 | 9.7 |
+| conversion slope +1 s.e. | 184,457 | 15,098 | 202.8 | 202.8 |
 
 ## Calibration from the city's own recent building
 
@@ -27,7 +27,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - Largest recent project: 626 units (measured); no model project is larger
 - New buildings assessed at 0.99 x development cost (measured, 315 projects)
 - Rent level: 1.03 x the Zillow-based new-build rent ($2,020 -> $2,079), so that 50% of 294 recent market-rate projects, re-run as vacant lots, pencil today
-- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Conversion curve: slope 0.12 ± 0.17 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 17 not housing, 57 exempt, 8 subsidized (plus 91 with no unit count)
 
 ## Parcels screened

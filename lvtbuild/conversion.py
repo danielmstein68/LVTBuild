@@ -84,7 +84,8 @@ def fit_slope(margin_pts, model_units, built_units, years: float, clusters=None,
     exposure = model_units x years. For the per-parcel curve pass model_units = 1 and
     built = 1 for built parcels. Margins should already be clipped. Returns None when
     fewer than two parcels were built, every parcel has the same margin, or the fit
-    doesn't converge.
+    doesn't converge. A covariate with the same value on every built parcel is
+    dropped (it can't be estimated) and left out of `covariates` in the result.
 
     `clusters`: one label per parcel; parcels sharing a label (one project built
     across several lots) count as a single event in the standard error. Default:
@@ -102,6 +103,10 @@ def fit_slope(margin_pts, model_units, built_units, years: float, clusters=None,
     m, e, y, g, C = m[keep], e[keep], y[keep], g[keep], C[keep]
     if (y > 0).sum() < 2 or np.ptp(m) == 0:
         return None
+    # A term with one value across every built parcel (e.g. all were vacant) has no
+    # finite estimate: drop it and fit the rest.
+    varies = [j for j in range(C.shape[1]) if np.ptp(C[y > 0, j]) > 0 and np.ptp(C[:, j]) > 0]
+    cov_names, C = [cov_names[j] for j in varies], C[:, varies]
     X = np.column_stack([np.ones_like(m), m, C])
     theta = np.zeros(X.shape[1])
     theta[0] = math.log(y.sum() / e.sum())
@@ -212,7 +217,7 @@ def pool_from_time_tests(root=None) -> tuple[dict, dict, dict]:
         d = json.loads(p.read_text(encoding="utf-8"))
         city, fit = p.parts[-4], d["q3"].get("slope_fit")
         if not fit:
-            left_out[city] = (f"too little building ({d['q3'].get('built_projects_on_candidates')} "
+            left_out[city] = (f"no slope fit ({d['q3'].get('built_projects_on_candidates')} "
                               "projects on candidate parcels)")
         elif d.get("zoning_changed_since_start"):
             left_out[city] = "zoning changed after the start year: " + d["zoning_changed_since_start"]
