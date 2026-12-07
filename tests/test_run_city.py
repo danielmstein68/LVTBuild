@@ -299,3 +299,26 @@ def test_idle_capacity_share():
     # feasible candidates: R1 30 (no recent building there), MF 10 -> 30 / 40 idle
     assert idle_capacity_share(parcels, cal) == pytest.approx(0.75)
     assert idle_capacity_share(parcels, NS(coverage=None)) is None
+
+
+def test_fees_per_unit_add_to_development_cost():
+    """Parcel A holds 30 units; $4,000 a unit adds $120,000 to development cost in both
+    runs: baseline 454,440 / (8,400,000 + 120,000), reform 523,440 / (8,300,000 + 120,000)."""
+    import dataclasses
+    from lvtbuild.config import Sourced
+    cfg = dataclasses.replace(CONFIG, fees_per_unit=Sourced(4_000.0, "test"))
+    a = run_city(parcels(), RULES, cfg, COSTS, base=BASE).parcels.set_index("parcel_id").loc["A"]
+    assert a["roc_baseline"] == pytest.approx(454_440 / 8_520_000)
+    assert a["roc_policy"] == pytest.approx(523_440 / 8_420_000)
+
+
+def test_fees_per_unit_config():
+    from lvtbuild.config import parse_config
+    import copy
+    raw = copy.deepcopy(RAW_CONFIG)
+    assert parse_config(raw).fees_per_unit.value == 0.0
+    raw["market"]["fees_per_unit"] = {"value": 4400, "source": "SAC + park dedication"}
+    assert parse_config(raw).fees_per_unit.value == 4400
+    raw["market"]["fees_per_unit"] = {"value": 4400}
+    with pytest.raises(ValueError, match="missing source"):
+        parse_config(raw)

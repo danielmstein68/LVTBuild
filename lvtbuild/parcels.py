@@ -15,13 +15,19 @@ REQUIRED = ("parcel_id", "land_value", "improvement_value")
 OPTIONAL = (
     "lot_area_sqft", "land_use", "property_category", "year_built",
     "existing_units", "is_exempt", "is_condo", "zone_code", "block_group",
-    "tax_class", "project_id", "is_subsidized", "units_estimated",
+    "tax_class", "project_id", "is_subsidized", "units_estimated", "affordable_share",
 )
-NUMERIC = ("land_value", "improvement_value", "lot_area_sqft", "year_built", "existing_units")
+NUMERIC = ("land_value", "improvement_value", "lot_area_sqft", "year_built", "existing_units",
+           "affordable_share")
 FLAGS = ("is_exempt", "is_condo", "is_subsidized", "units_estimated")
 """`units_estimated`: True where `existing_units` is an estimate (e.g. from floor area,
 `units_from_floor_area`) rather than the assessor's count. The summary reports the
-share of recent units that were estimated."""
+share of recent units that were estimated.
+
+`affordable_share`: share of a rental building's value on an income-restricted tax
+class (Minnesota class 4d), 0-1 (`history.affordable_share_from_rate`). When present,
+the recent-building history uses it instead of `is_subsidized` to tell market-rate
+projects from income-restricted ones; the candidate screen still uses `is_subsidized`."""
 SQFT_PER_SQM = 10.763910416709722
 
 NOT_HOUSING = ("hotel", "motel", "nursing", "assisted", "care", "hospital")

@@ -1,0 +1,15 @@
+{
+ "city": "Minneapolis",
+ "years": [
+  2016,
+  2025
+ ],
+ "permits": 270,
+ "units": 25161.0,
+ "matched_inside": 207,
+ "matched_nearest": 62,
+ "unmatched": 1,
+ "unmatched_units": 40.0,
+ "parcels_tagged": 259,
+ "units_per_year": 2516.1
+}

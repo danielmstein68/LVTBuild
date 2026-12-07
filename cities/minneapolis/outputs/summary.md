@@ -1,10 +1,10 @@
 # Minneapolis, MN: construction from a land value tax shift
 
-**Cost channel: about 133 extra units per year** (range 31–293 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 114 extra units per year** (range 32–239 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 1,081 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.13x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 2,109 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.13x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 1,760 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -12,27 +12,27 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 173,476 | 24,391 | 161.0 | 161.0 |
-| base costs | 93,071 | 27,648 | 133.3 | 133.3 |
-| hard costs +15% | 37,299 | 16,932 | 103.3 | 103.3 |
-| conversion slope -1 s.e. | 93,071 | 27,648 | 30.9 | 30.9 |
-| conversion slope +1 s.e. | 93,071 | 27,648 | 293.3 | 293.3 |
+| hard costs -15% | 171,577 | 24,859 | 121.6 | 121.6 |
+| base costs | 93,493 | 31,048 | 114.3 | 114.3 |
+| hard costs +15% | 37,113 | 13,386 | 82.2 | 82.2 |
+| conversion slope -1 s.e. | 93,493 | 31,048 | 32.2 | 32.2 |
+| conversion slope +1 s.e. | 93,493 | 31,048 | 238.8 | 238.8 |
 
 ## Calibration from the city's own recent building
 
-- Market-rate units built per year (last 10 years): 2,156, of which 2,109 in zones the model covers (the pace the headline is set to)
-- Coverage of recent building (units): 98% in zones the model covers; 2% zones where apartments aren't allowed by right. Most units outside covered zones: PR1_BFT15 (210), PR1_BFC6 (180), PR2_BFPR (56), PR1_BFC4 (20)
-- Largest recent project: 605 units (measured); no model project is larger
-- New buildings assessed at 0.49 x development cost (measured, 200 projects)
-- Rent level: 1.23 x the Zillow-based new-build rent ($1,924 -> $2,357), so that 50% of 190 recent market-rate projects, re-run as vacant lots, pencil today
+- Market-rate units permitted per year (last 10 years, Met Council permit survey): 1,874, of which 1,760 in zones the model covers (the pace the headline is set to)
+- Coverage of recent building (units): 94% in zones the model covers; 6% zones where apartments aren't allowed by right. Most units outside covered zones: PR1_BFT10 (327), PR1_BFC6 (231), PR1_BFT15 (210), PR2_BFC6 (209), PR2_BFPR (94)
+- Largest recent project: 610 units (measured); no model project is larger
+- New buildings assessed at 0.49 x development cost (measured, 118 projects)
+- Rent level: 1.20 x the Zillow-based new-build rent ($1,924 -> $2,301), so that 50% of 152 recent market-rate projects, re-run as vacant lots, pencil today
 - Conversion curve: slope 0.12 ± 0.17 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
-- Recent projects left out as not market-rate: 1 not housing, 17 exempt, 39 subsidized (plus 106 with no unit count)
+- Recent projects left out as not market-rate: 3 not housing, 22 exempt, 48 subsidized
 
 ## Parcels screened
 
 | Result | Parcels |
 | --- | --- |
-| candidate | 19,074 |
+| candidate | 19,169 |
 | no_zone | 14 |
 | zone_not_in_rules | 0 |
 | no_by_right_multifamily | 42,908 |
@@ -44,12 +44,13 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 | no_lot_area | 1 |
 | no_land_value | 188 |
 | no_fit | 32,861 |
-| not_underbuilt | 3,329 |
+| not_underbuilt | 3,234 |
 
 ## Rents and parking (candidate parcels)
 
-- Rent: 100% by ZIP-code rent (Zillow ZORI), 0% by the city rent; median $2,350 per unit per month.
+- Rent: 100% by ZIP-code rent (Zillow ZORI), 0% by the city rent; median $2,295 per unit per month.
 - Parking: 0% of candidates' best projects need parking; 0 park on the surface ($10,000/space), 0 in structures ($33,300/space).
+- Stairs: 14,177 candidates' best projects are small enough for a single exit stair (up to 3 stories, 4 units a story), which frees about 194 sq ft a floor.
 
 ## Land release channel (descriptive, no unit estimate)
 
@@ -73,6 +74,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 | cost_index | 1.177 | UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, walk-up 2-BR housing cost cap $187,845 / median of 388 localities $159,532 = 1.177 (data/defaults/hud_cost_index.csv, HUD TDC file page 53). |
 | cost_index_elevator | 1.171 | UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, elevator 2-BR housing cost cap $220,722 / median $188,497 = 1.171 (data/defaults/hud_cost_index.csv, page 53). |
 | union_factor | 1 | UNREVIEWED: default; Minneapolis applies prevailing wage to city-financed projects, not to private market-rate housing as a rule. |
+| fees_per_unit | 4,434 | UNREVIEWED: development fees on each new unit = Metropolitan Council sewer availability charge $2,485 (2026 rate, one SAC per apartment unit; metrocouncil.org 2026 Rates and Fees; SAC Procedure Manual Jan 2026; the 20% apartment discount the manual describes is not applied) + Minneapolis parkland dedication fee $1,948.50 per non-exempt new unit (as of April 1, 2024; City of Minneapolis Parkland Dedication Ordinance FAQ). Minneapolis's own sewer/water availability charges were not found and are not included. SAC credits for units demolished on site are not modeled. See docs/minnesota_development_law.md. |
 | cap_rate | 0.0475 | UNREVIEWED: SKILL.md cap-rate rule 1 (Northmarq, low end of the stated Class A range). Northmarq Market Insights Q2 2026, Minneapolis-St. Paul multifamily, p.4: "The average cap rate in 2026 is 5.3%, with Class A assets trading in the high-4% to mid-5% range" (same range on p.1). No single Class A figure is stated, so the low end of the range is used: "high-4%" read as 4.75%. (northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Minneapolis.pdf; copy in data/code/northmarq_q22026_mpls.pdf). Round 3 used the range midpoint (5.1%). |
 | housing_units | 2.162e+05 | UNREVIEWED: ACS 2024 1-year, table B25001 total housing units, Minneapolis city (place 2743000) = 216,155 (MOE +/-5,422). The 2024 5-year estimate is 209,080. |
 

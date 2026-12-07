@@ -71,6 +71,7 @@ class CityCalibration:
     base_rent: Optional[float] = None    # the config (Zillow-based) city rent
     coverage: Optional[dict] = None      # recent building by zone status (history.coverage)
     estimated_unit_share: Optional[float] = None  # share of recent units that are estimates
+    history_source: str = "assessor"     # permits (Met Council survey) or assessor (history.CityHistory)
 
     @property
     def modeled_per_year(self) -> Optional[float]:
@@ -147,13 +148,18 @@ def measure_assessed_to_cost(projects: pd.DataFrame, config: CityConfig,
     """Median assessed building value per unit of recent market-rate projects,
     divided by the model's development cost per unit for the reference building
     (unit size / efficiency x hard cost x (1 + soft costs)). Projects finished in
-    the last year are skipped, since assessors often value them only partly.
+    the last year are skipped, since assessors often value them only partly; with
+    permit-based projects, so are those the assessor doesn't yet show as finished.
     Returns (ratio, projects used), or (None, 0)."""
     if not len(projects):
         return None, 0
     yb = pd.to_numeric(projects["year_built"], errors="coerce")
     units = pd.to_numeric(projects["existing_units"], errors="coerce")
     sel = ((yb < config.year - 1) & (units > 0) & (projects["improvement_value"] > 0)).fillna(False)
+    if "permit_year" in projects:
+        # Permit-based projects: only buildings the assessor shows finished since the
+        # permit, so an old building still standing isn't taken for the new one.
+        sel &= (yb >= pd.to_numeric(projects["permit_year"], errors="coerce")).fillna(False)
     if not sel.any():
         return None, 0
     per_unit = projects.loc[sel, "improvement_value"] / units[sel]
@@ -180,7 +186,8 @@ def calibrate(parcels: pd.DataFrame, config: CityConfig, base_costs: dict[str, f
     built = hist.built_per_year if len(hist.projects) else None
     cal = CityCalibration(ratio, src, n, cap, cap_src, built, hist.left_out,
                           base_rent=config.rent_per_unit_month.value,
-                          estimated_unit_share=hist.estimated_unit_share)
+                          estimated_unit_share=hist.estimated_unit_share,
+                          history_source=hist.source)
     if config.rent_factor is not None:
         cal.rent_factor, cal.rent_source = config.rent_factor.value, "config"
     return cal
@@ -282,6 +289,7 @@ def _price(p, fit, mult, config, base_costs, taxes, a, assessed_to_cost):
         rent_per_unit_month=float(p["rent_per_unit_month"]),
         parking_spaces=fit.parking_spaces,
         cost_per_space=parking_cost,
+        impact_fees=config.fees_per_unit.value * fit.units,
         hard_psf=hard_cost(base_costs[fit.prototype.construction] * mult,
                            fit.prototype.construction, config, a),
         taxes=taxes,
@@ -363,7 +371,7 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
     all_cols = ["roc_baseline", "roc_policy", "newly_feasible", "feasible_baseline", "units",
                 "units_net", "units_baseline", "units_baseline_net", "prototype",
                 "construction", "gross_sqft", "parking_type", "parking_spaces",
-                "prototype_baseline"]
+                "stairs", "prototype_baseline"]
     stock, baseline_stock, priced_cases = {}, {}, {}
     for case, sign in COST_CASES.items():
         mult = 1 + sign * a.cost_band
@@ -383,7 +391,7 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
                            units_baseline_net=_net(fb.units, existing[i]),
                            prototype=fp.prototype.name, construction=fp.prototype.construction,
                            gross_sqft=fp.gross_sqft, parking_type=fp.parking_type,
-                           parking_spaces=fp.parking_spaces,
+                           parking_spaces=fp.parking_spaces, stairs=fp.stairs,
                            prototype_baseline=fb.prototype.name)
         res = pd.DataFrame.from_dict(rows, orient="index", columns=all_cols)
         priced_cases[case] = res

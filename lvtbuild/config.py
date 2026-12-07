@@ -25,6 +25,7 @@ Every input value carries a source. Example:
       cap_rate: {value: 0.059, source: "..."}
       cost_index: {value: 0.904, source: "HUD 2024 walkup HCC ..."}            # optional;
       cost_index_elevator: {value: 0.909, source: "HUD 2024 elevator HCC ..."} # replace wage scaling
+      fees_per_unit: {value: 4400, source: "SAC + park dedication ..."}  # optional, default 0
     housing_units: {value: 47000, source: "ACS ..."}
     sliders:            # optional; defaults from assumptions.py
       theta: 0.5
@@ -67,6 +68,9 @@ class CityConfig:
     abatement_share: Sourced = Sourced(0.0, "default: no abatement")
     cost_index: Optional[Sourced] = None
     cost_index_elevator: Optional[Sourced] = None
+    fees_per_unit: Sourced = Sourced(0.0, "default: no development fees")
+    """Development fees charged on each new unit (e.g. sewer availability charge, park
+    dedication), added to development cost in both runs."""
     max_project_units: Optional[Sourced] = None  # None = the largest recent project
     rent_factor: Optional[Sourced] = None  # None = calibrated from recent projects
     conversion_slope: Optional[Sourced] = None     # the city's own, from a backtest over time
@@ -84,7 +88,8 @@ REQUIRED = {
 OPTIONAL = {
     "taxes": ("outside_cap_millage", "cap_pct", "land_millage", "improvement_millage",
               "assessed_to_cost", "abatement_share"),
-    "market": ("union_factor", "cost_index", "cost_index_elevator", "rent_factor"),
+    "market": ("union_factor", "cost_index", "cost_index_elevator", "rent_factor",
+               "fees_per_unit"),
 }
 CLASS_MAPS = ("class_millage", "class_cap_pct")
 ALLOWED_SLIDERS = {"theta", "responsiveness"}

@@ -94,3 +94,74 @@ def test_density_can_apply_only_above_a_site_size():
     assert tallest_fit(rules, 10_000).units == 30  # small lot: no density limit
     # 100,000 sq ft: 10 x 100,000 / 43,560 = 22.96 -> 22 units
     assert tallest_fit(rules, 100_000).units == 22
+
+
+# Single exit stair: up to 3 stories and 4 units per story (Minn. R. 1305.1006 subp. 5).
+OPEN = {"multifamily_allowed": "by-right", "max_height_ft": 35}   # no coverage or setbacks
+LOWRISE = PROTOTYPES[0]
+
+
+def test_small_walkup_gets_one_stair_and_its_floor_area():
+    """5,000 sq ft lot at 50% coverage: footprint 2,500, walk-up gross 7,500.
+    Two stairs: floor(7,500 x 0.82 / 800) = 7 units <= 4 x 3 = 12 -> one stair.
+    Efficiency 0.82 + 194 / 2,500 = 0.8976; units floor(7,500 x 0.8976 / 800) = 8."""
+    fit = fit_prototype(WALKUP, {**OPEN, "max_lot_coverage_pct": 50}, 5_000)
+    assert fit.stairs == 1
+    assert fit.efficiency == pytest.approx(0.82 + 194 / 2_500)
+    assert fit.units == 8 and fit.gross_sqft == 7_500
+
+
+def test_two_story_single_stair():
+    """Low-rise on the same lot: gross 5,000; two stairs 5 units <= 8 -> one stair;
+    floor(5,000 x 0.8976 / 800) = 5 units (no extra unit, building unchanged)."""
+    fit = fit_prototype(LOWRISE, {**OPEN, "max_lot_coverage_pct": 50}, 5_000)
+    assert fit.stairs == 1 and fit.units == 5 and fit.gross_sqft == 5_000
+
+
+def test_per_story_limit_caps_the_gain():
+    """4,200 sq ft footprint, walk-up gross 12,600. Two stairs: floor(10,332 / 800) = 12
+    <= 12 -> one stair; efficiency 0.82 + 194 / 4,200 = 0.866190; floor(12,600 x 0.866190
+    / 800) = 13 -> kept at 12 (4 a story). The building shrinks to 12 x 800 / 0.866190."""
+    fit = fit_prototype(WALKUP, OPEN, 4_200)
+    eff = 0.82 + 194 / 4_200
+    assert fit.stairs == 1 and fit.units == 12
+    assert fit.gross_sqft == pytest.approx(12 * 800 / eff)
+
+
+def test_bigger_floor_needs_two_stairs():
+    """6,000 sq ft footprint, walk-up gross 18,000: two stairs hold floor(14,760 / 800)
+    = 18 > 12 units -> two stairs at 0.82."""
+    fit = fit_prototype(WALKUP, OPEN, 6_000)
+    assert fit.stairs == 2 and fit.efficiency == 0.82 and fit.units == 18
+
+
+def test_four_stories_and_up_always_two_stairs():
+    fit = fit_prototype(PROTOTYPES[2], {**OPEN, "max_height_ft": 60}, 1_000)  # mid-rise, 5 stories
+    assert fit.stairs == 2 and fit.units == 5   # floor(5,000 x 0.82 / 800)
+
+
+def test_single_stair_efficiency_ceiling():
+    """1,000 sq ft footprint: 0.82 + 0.194 = 1.014 -> 0.90 ceiling; walk-up gross 3,000;
+    floor(3,000 x 0.90 / 800) = 3 units."""
+    fit = fit_prototype(WALKUP, OPEN, 1_000)
+    assert fit.stairs == 1 and fit.efficiency == 0.90 and fit.units == 3
+
+
+def test_density_cap_can_make_a_building_single_stair():
+    """6,000 sq ft footprint with an 8-unit cap: two stairs would hold 18, but the cap
+    leaves 8 <= 12 -> one stair; the building shrinks to 8 x 800 / (0.82 + 194 / 6,000)."""
+    fit = fit_prototype(WALKUP, {**OPEN, "max_units_per_lot": 8}, 6_000)
+    eff = 0.82 + 194 / 6_000
+    assert fit.stairs == 1 and fit.units == 8
+    assert fit.gross_sqft == pytest.approx(8 * 800 / eff)
+
+
+def test_surface_parking_keeps_the_buildings_efficiency():
+    """Walk-up from the first single-stair case (8 units, efficiency 0.8976), 1 space a
+    unit at 330 sq ft on the 5,000 sq ft lot: per unit 800 / 0.8976 / 3 + 330 = 627.1 sq ft
+    -> floor(5,000 / 627.1) = 7 units, gross 7 x 800 / 0.8976."""
+    fit = fit_prototype(WALKUP, {**OPEN, "max_lot_coverage_pct": 50}, 5_000)
+    opts = with_parking(fit, 5_000, 1.0, 330.0)
+    surface = [o for o in opts if o.parking_type == "surface"][0]
+    assert surface.units == 7 and surface.stairs == 1
+    assert surface.gross_sqft == pytest.approx(7 * 800 / fit.efficiency)

@@ -253,7 +253,9 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         "",
         "## Calibration from the city's own recent building",
         "",
-        f"- Market-rate units built per year (last 10 years): "
+        (f"- Market-rate units permitted per year (last 10 years, Met Council permit survey): "
+         if cal.history_source == "permits" else
+         f"- Market-rate units built per year (last 10 years): ")
         + (f"{cal.built_per_year:,.0f}, of which {cal.modeled_per_year or 0:,.0f} in zones the "
            "model covers (the pace the headline is set to)" if cal.built_per_year else "none on record"),
         coverage_line(cal),
@@ -291,6 +293,10 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
             f"- Parking: {parked.mean():.0%} of candidates' best projects need parking; "
             f"{surface.sum():,} park on the surface (${a.surface_parking_cost_per_space:,.0f}/space), "
             f"{(parked & ~surface).sum():,} in structures (${a.parking_cost_per_space:,.0f}/space).",
+            *([f"- Stairs: {(cands['stairs'] == 1).sum():,} candidates' best projects are small "
+               f"enough for a single exit stair (up to {a.single_stair_max_stories} stories, "
+               f"{a.single_stair_max_units_per_story} units a story), which frees about "
+               f"{a.second_stair_sqft:,.0f} sq ft a floor."] if "stairs" in cands else []),
         ]
 
     lr = result.land_release
@@ -322,7 +328,7 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
                    else ("wage_index",))
     for name in ("current_millage", "reform_ratio", "cap_pct", "outside_cap_millage",
                  "land_millage", "improvement_millage", "assessed_to_cost", "abatement_share",
-                 "rent_per_unit_month", *cost_inputs, "union_factor", "cap_rate",
+                 "rent_per_unit_month", *cost_inputs, "union_factor", "fees_per_unit", "cap_rate",
                  "housing_units"):
         s = getattr(config, name)
         if s is not None:

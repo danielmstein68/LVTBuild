@@ -42,6 +42,30 @@ class Assumptions:
     unit_size_sqft: float = 800.0
     """Average net unit size. Standard practice, range 700-900."""
 
+    # Exit stairs (see prototypes.fit_prototype)
+    single_stair_max_stories: int = 3
+    single_stair_max_units_per_story: int = 4
+    """A building may have a single exit stair only up to 3 stories with at most 4
+    dwelling units per story (sprinklered Group R-2). Minnesota Rules 1305.1006 subp. 5
+    (Minnesota State Building Code, 2018 IBC as amended 2020), IBC section 1006.3.3 and
+    Table 1006.3.3(1). Larger buildings need two stairs. A 4-story single-stair amendment
+    is slated for the 2026 Minnesota Building Code but is not in the published rules
+    (docs/minnesota_development_law.md)."""
+
+    second_stair_sqft: float = 194.0
+    """Floor area per story taken by a second exit stair: about 18 m2 of extra core.
+    Tall Buildings Media, "Second stairs: understanding the impact on tall building
+    design" (London residential study). `efficiency` (0.82) describes the usual
+    two-stair building; a single-stair building gets this area back as rentable floor:
+    efficiency + second_stair_sqft / floor plate. On a 4-unit floor (about 3,900 sq ft)
+    that is +5 points, in line with the CMHC Housing Supply Challenge single-stair
+    prototypes (+4.0% on a 40 ft lot, +6.3% on a 50 ft lot, singlestair.ca) and Harvard
+    JCHS (+9% on a Boston plan)."""
+
+    single_stair_max_efficiency: float = 0.90
+    """Ceiling on a single-stair building's efficiency, so very small floor plates
+    (where 194 sq ft is a large share) don't get implausible gains. Chosen value."""
+
     # Feasibility
     roc_threshold: float = 0.06
     """Return on cost needed to build when no cap rate is known. Each city's threshold is
@@ -123,6 +147,14 @@ class Assumptions:
     """Calibrated rent factor is kept within these bounds; hitting one is flagged in
     the summary, since it means costs, cap rate or the project data are badly off.
     Chosen value."""
+
+    subsidized_affordable_share: float = 0.5
+    """A recent project counts as income-restricted, not market-rate, when at least this
+    share of its value is on the affordable tax class (Minnesota 4d; parcel column
+    `affordable_share`). In Minneapolis and St. Paul permits 2016-2025 the share is
+    nearly all-or-nothing: buildings are either almost wholly 4d (LIHTC and similar) or
+    under 25% 4d (market-rate buildings with some 4d units), so the cut only needs to
+    split those two groups. Projects in TIF districts count as market-rate. Chosen value."""
 
     demolition_cost: float = 0.0
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""

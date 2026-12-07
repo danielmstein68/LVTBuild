@@ -11,8 +11,15 @@ Parking: buildings of `max_surface_stories` or fewer may park on the surface if
 the lot has room beside the building; otherwise, or for taller buildings,
 required spaces are structured.
 
+Exit stairs: a building of up to 3 stories with at most 4 units per story may
+have one stair (Minnesota building code); it gets the second stair's floor area
+back as rentable space, so it is more efficient than the usual two-stair
+building (`Assumptions.second_stair_sqft`).
+
 Simplifications:
 - Lots without width/depth are treated as squares when applying setbacks.
+- The single-stair rule's travel-distance limit (125 ft) is not checked; small
+  buildings that meet the unit limit usually meet it.
 - Story heights are typical values, not code-specific.
 - Surface parking ignores setbacks and landscaping rules.
 """
@@ -20,6 +27,8 @@ Simplifications:
 import math
 from dataclasses import dataclass
 from typing import Mapping, Optional
+
+from .assumptions import DEFAULT
 
 
 @dataclass(frozen=True)
@@ -50,6 +59,9 @@ class Fit:
     units: int
     parking_spaces: int = 0
     parking_type: str = "none"  # none / surface / structured
+    stairs: int = 2
+    efficiency: float = DEFAULT.efficiency
+    """Rentable / gross floor area of this building (higher with a single stair)."""
 
 
 def _num(rules: Mapping, key: str) -> Optional[float]:
@@ -96,11 +108,19 @@ def fit_prototype(
     efficiency: float = 0.82,
     unit_size_sqft: float = 800.0,
     max_units: Optional[int] = None,
+    a=DEFAULT,
 ) -> Optional[Fit]:
     """Fit one prototype to one parcel within zoning, before parking, or None.
 
     `max_units`: no project larger than this (the city's largest recent project),
     since what the market absorbs, not only zoning, limits project size.
+
+    Stairs: `efficiency` is the two-stair building's. If the prototype has at most
+    `a.single_stair_max_stories` stories and the two-stair layout holds at most
+    `a.single_stair_max_units_per_story` units per story, the building takes one
+    stair instead: efficiency rises to efficiency + `a.second_stair_sqft` / floor
+    plate (at most `a.single_stair_max_efficiency`), and units are counted at that
+    efficiency but kept within the per-story limit.
     """
     if not allows_multifamily(rules) or lot_area_sqft <= 0:
         return None
@@ -135,18 +155,29 @@ def fit_prototype(
         gross = min(gross, far * lot_area_sqft)
     footprint = gross / proto.stories
 
-    units = math.floor(gross * efficiency / unit_size_sqft)
     cap = density_cap_units(rules, lot_area_sqft)
     if max_units is not None:
         cap = max_units if cap is None else min(cap, max_units)
-    if cap is not None and cap < units:
-        # Build only what the cap allows; a smaller building, not a half-empty one.
-        units = cap
-        gross = units * unit_size_sqft / efficiency
-        footprint = gross / proto.stories
+    units = math.floor(gross * efficiency / unit_size_sqft)
+    if cap is not None:
+        units = min(units, cap)
+    stairs, eff = 2, efficiency
+    per_story_limit = a.single_stair_max_units_per_story * proto.stories
+    if proto.stories <= a.single_stair_max_stories and units <= per_story_limit and footprint > 0:
+        stairs = 1
+        eff = min(efficiency + a.second_stair_sqft / footprint,
+                  max(efficiency, a.single_stair_max_efficiency))
+        units = min(math.floor(gross * eff / unit_size_sqft), per_story_limit)
+        if cap is not None:
+            units = min(units, cap)
     if units < 1:
         return None
-    return Fit(proto, footprint, gross, units)
+    if units < math.floor(gross * eff / unit_size_sqft):
+        # A limit binds: build only what it allows; a smaller building, not a
+        # half-empty one.
+        gross = units * unit_size_sqft / eff
+        footprint = gross / proto.stories
+    return Fit(proto, footprint, gross, units, stairs=stairs, efficiency=eff)
 
 
 def with_parking(
@@ -166,16 +197,19 @@ def with_parking(
     if not parking_per_unit or parking_per_unit <= 0:
         return [fit]
     s = fit.prototype.stories
+    eff = fit.efficiency  # the building's own (single-stair buildings are more efficient)
     structured = Fit(fit.prototype, fit.footprint_sqft, fit.gross_sqft, fit.units,
-                     math.ceil(fit.units * parking_per_unit), "structured")
+                     math.ceil(fit.units * parking_per_unit), "structured",
+                     stairs=fit.stairs, efficiency=eff)
     options = [structured]
     if s <= MAX_SURFACE_STORIES:
-        per_unit_land = unit_size_sqft / efficiency / s + parking_per_unit * surface_sqft_per_space
+        per_unit_land = unit_size_sqft / eff / s + parking_per_unit * surface_sqft_per_space
         units = min(fit.units, math.floor(lot_area_sqft / per_unit_land))
         if units >= 1:
-            gross = units * unit_size_sqft / efficiency
+            gross = units * unit_size_sqft / eff
             options.append(Fit(fit.prototype, gross / s, gross, units,
-                               math.ceil(units * parking_per_unit), "surface"))
+                               math.ceil(units * parking_per_unit), "surface",
+                               stairs=fit.stairs, efficiency=eff))
     return options
 
 
@@ -189,12 +223,13 @@ def fit_options(
     lot_width_ft: Optional[float] = None,
     lot_depth_ft: Optional[float] = None,
     max_units: Optional[int] = None,
+    a=DEFAULT,
 ) -> list[Fit]:
     """Every prototype that fits, with each way to park it."""
     out = []
     for proto in PROTOTYPES:
         fit = fit_prototype(proto, rules, lot_area_sqft, lot_width_ft, lot_depth_ft,
-                            efficiency, unit_size_sqft, max_units)
+                            efficiency, unit_size_sqft, max_units, a)
         if fit is not None:
             out.extend(with_parking(fit, lot_area_sqft, parking_per_unit,
                                     surface_sqft_per_space, efficiency, unit_size_sqft))

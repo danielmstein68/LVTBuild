@@ -100,6 +100,16 @@ market:
     source: >-
       UNREVIEWED: default; Minneapolis applies prevailing wage to city-financed projects, not to
       private market-rate housing as a rule.
+  fees_per_unit:
+    value: 4433.50
+    source: >-
+      UNREVIEWED: development fees on each new unit = Metropolitan Council sewer availability
+      charge $2,485 (2026 rate, one SAC per apartment unit; metrocouncil.org 2026 Rates and
+      Fees; SAC Procedure Manual Jan 2026; the 20% apartment discount the manual describes is not
+      applied) + Minneapolis parkland dedication fee $1,948.50 per non-exempt new unit (as of
+      April 1, 2024; City of Minneapolis Parkland Dedication Ordinance FAQ). Minneapolis's own
+      sewer/water availability charges were not found and are not included. SAC credits for
+      units demolished on site are not modeled. See docs/minnesota_development_law.md.
   cap_rate:
     value: 0.0475
     source: >-

@@ -88,7 +88,7 @@ def _check(p, rules_by_zone, year, a, max_project_units=None):
     options = fit_options(rules, float(lot), parking_per_unit=ppu,
                           surface_sqft_per_space=a.surface_parking_sqft_per_space,
                           efficiency=a.efficiency, unit_size_sqft=a.unit_size_sqft,
-                          max_units=max_project_units)
+                          max_units=max_project_units, a=a)
     if not options:
         return "no_fit", [], ppu
     capacity = max(f.units for f in options)

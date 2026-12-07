@@ -2,7 +2,7 @@
 
 **LVTBuild** estimates how much new housing gets built when a city shifts property tax off buildings and onto land. It is the companion to [LVTShift](https://github.com/Center-for-Land-Economics/LVTShift): LVTShift answers *who pays more and who pays less*; LVTBuild answers *what gets built as a result*.
 
-> Status: the pipeline is built and tested on a synthetic city. It hasn't been run on a real city yet. Default base costs are $225 / $260 / $325 per gross sq ft (wood frame / podium / concrete); see `data/defaults/`.
+> Scope: since December 2026 LVTBuild models only **Minneapolis and St. Paul**, reporting developable capacity, financial feasibility, and how much the tax shift changes building. Shared code may use Minnesota and Twin Cities metro data and tax rules. The other cities in `cities/` are archived from the earlier multi-city phase and not maintained.
 
 ---
 
@@ -66,6 +66,7 @@ lvtbuild/
   flow.py          The evidence cap on units per year
   timetest.py      Backtest over time: model on an older roll vs what got built since
   history.py       The city's recent building: projects, pace, largest project
+  permits.py       Met Council residential permit survey: download, match permits to parcels
   land_release.py  Land release facts (descriptive)
   rents.py         Rent by neighborhood from Zillow ZIP-code rents (ACS block groups as fallback)
   inputs.py        National base hard costs

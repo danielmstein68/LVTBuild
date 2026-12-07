@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## Project overview
 
-LVTBuild estimates housing construction caused by a land value tax shift. It is a companion to LVTShift (Center for Land Economics), which models who pays more and less. LVTBuild consumes LVTShift's per-city results (parcels, `land_millage`, `improvement_millage`) and never modifies the LVTShift repo. Expect an LVTShift checkout at `../lvtshift` unless `LVTSHIFT_PATH` in `.env` says otherwise.
+LVTBuild estimates housing construction caused by a land value tax shift in **Minneapolis and St. Paul** (scope narrowed to the Twin Cities in December 2026). For each city it reports three things: developable capacity, financial feasibility, and how much the tax shift changes building. It is a companion to LVTShift (Center for Land Economics), which models who pays more and less. LVTBuild consumes LVTShift's per-city results (parcels, `land_millage`, `improvement_millage`) and never modifies the LVTShift repo. Expect an LVTShift checkout at `../lvtshift` unless `LVTSHIFT_PATH` in `.env` says otherwise.
 
 Like LVTShift, the repo is driven by an agent through skills in `.claude/skills/` with slash-command wrappers in `.claude/commands/`.
 
@@ -17,7 +17,7 @@ python -m pytest
 
 ## Design rules (keep these)
 
-- **Build the tool, not city results.** LVTBuild must work for any city a user picks. Test cities are evidence about the tool: fix problems in shared code, skills or defaults, never by tuning or patching one city, and report patterns across cities rather than per-city results.
+- **Twin Cities only, Minnesota-specific is fine.** Shared code in `lvtbuild/` may use Minnesota and metro-specific sources and rules (Met Council regional parcels and permit surveys, Minnesota tax classes and class rates, TIF, Minnesota Housing cost data). The conversion slope may be estimated on the whole seven-county metro even though the headline covers only the two cities. Both cities still run through the same code: fix a problem in shared code or defaults so it applies to both, never by tuning one city's numbers to get a result. The other cities in `cities/` are archived from the multi-city phase and not maintained.
 
 - **Two channels, reported separately:** the cost channel (pro forma feasibility) and the land release channel (holding-cost squeeze). Never combine them into one number.
 - **Headline is units per year** from a conversion curve (`lvtbuild/conversion.py`): each candidate parcel's yearly chance of being built rises with how far its best project clears the threshold, and depends on whether the lot is vacant and how big a project it holds (fitted per parcel, so margin's effect is measured holding those fixed; the reform moves only the margin). Headline = sum of units x (chance under the reform - chance today), net of homes replaced, capped by the effect observed in split-rate cities. It covers zones the model can place projects in; where planned developments hold recent building, the summary adds a second, labeled estimate scaled by their share. The curve's slope is shared across cities (estimated from backtests over time, `lvtbuild/timetest.py`) and blended by precision with a city's own estimate when it has one; its level is set so today's chances add up to the city's actual pace of building. Each city is also calibrated from its own recent building (`run.calibrate_city`): largest project (a size cap), assessed-to-cost ratio, and rent level (the Zillow-based rent is scaled so half of recent market-rate projects, re-run as vacant lots, pencil today).
@@ -30,7 +30,7 @@ python -m pytest
 
 ## Pipeline
 
-`/lvt-build <city>` (skill `build-city`) writes `cities/<city>/config.yaml` and `model.ipynb`, which loads parcels with the city's LVTShift data steps, then calls `lvtbuild.run.run_city` and `lvtbuild.report.write_outputs`. Nothing in `lvtbuild/` may name a city.
+`/lvt-build <city>` (skill `build-city`) writes `cities/<city>/config.yaml` and `model.ipynb`, which loads parcels with the city's LVTShift data steps, then calls `lvtbuild.run.run_city` and `lvtbuild.report.write_outputs`. City-specific data steps stay in `cities/<city>/`; `lvtbuild/` may hold Minnesota and metro-wide logic but no one-city special cases.
 
 ## Zoning
 
