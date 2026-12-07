@@ -1,0 +1,24 @@
+[
+ {
+  "city": "minneapolis",
+  "projects": 178,
+  "in_tif": 8,
+  "tif_units": 1194.0,
+  "factor_all": 1.194,
+  "factor_without_tif": 1.194,
+  "projects_without_tif": 146,
+  "factor_tif_only": 1.137,
+  "projects_tif_only": 6
+ },
+ {
+  "city": "st_paul",
+  "projects": 54,
+  "in_tif": 5,
+  "tif_units": 863.0,
+  "factor_all": 1.333,
+  "factor_without_tif": 1.333,
+  "projects_without_tif": 48,
+  "factor_tif_only": null,
+  "projects_tif_only": 0
+ }
+]

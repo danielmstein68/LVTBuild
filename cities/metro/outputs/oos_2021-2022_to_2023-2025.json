@@ -1,0 +1,102 @@
+{
+ "train_years": [
+  2021,
+  2022
+ ],
+ "test_years": [
+  2023,
+  2024,
+  2025
+ ],
+ "train": {
+  "parcel_years": 44253,
+  "built": 77,
+  "cities": 34
+ },
+ "test": {
+  "parcel_years": 184764,
+  "built": 36,
+  "built_in_cities_without_training_building": 22
+ },
+ "slope_train": {
+  "slope": 0.01541116482116096,
+  "se": 0.16225506603832326
+ },
+ "loglik_full_minus_no_margin": 0.17996074994334776,
+ "loglik_diff_90pct": [
+  0.02311817609690737,
+  0.3550881700361788
+ ],
+ "top10_capture": {
+  "full": 0.7777777777777778,
+  "no_margin": 0.7777777777777778
+ },
+ "top20_capture": {
+  "full": 0.9166666666666666,
+  "no_margin": 0.9166666666666666
+ },
+ "top10_capture_diff_90pct": [
+  0.0,
+  0.0
+ ],
+ "by_margin_band": [
+  {
+   "band": "(-100, -2]",
+   "parcel_years": 38187,
+   "actual": 0.0,
+   "full": 1.28,
+   "no_margin": 1.31
+  },
+  {
+   "band": "(-2, -1]",
+   "parcel_years": 73620,
+   "actual": 6.0,
+   "full": 5.68,
+   "no_margin": 5.76
+  },
+  {
+   "band": "(-1, 0]",
+   "parcel_years": 60244,
+   "actual": 10.0,
+   "full": 13.83,
+   "no_margin": 13.86
+  },
+  {
+   "band": "(0, 1]",
+   "parcel_years": 9638,
+   "actual": 10.0,
+   "full": 11.6,
+   "no_margin": 11.54
+  },
+  {
+   "band": "(1, 100]",
+   "parcel_years": 3075,
+   "actual": 10.0,
+   "full": 3.61,
+   "no_margin": 3.52
+  }
+ ],
+ "by_area": [
+  {
+   "area": "Minneapolis",
+   "parcel_years": 18760,
+   "actual": 11.0,
+   "full": 10.04,
+   "no_margin": 10.06
+  },
+  {
+   "area": "St. Paul",
+   "parcel_years": 146955,
+   "actual": 5.0,
+   "full": 3.7,
+   "no_margin": 3.73
+  },
+  {
+   "area": "suburbs",
+   "parcel_years": 19049,
+   "actual": 20.0,
+   "full": 22.26,
+   "no_margin": 22.21
+  }
+ ]
+}

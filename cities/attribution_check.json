@@ -1,0 +1,80 @@
+[
+ {
+  "city": "minneapolis",
+  "hard_cost_scale": 1.0,
+  "rent_factor": 1.194,
+  "feasible_today": 97640.0,
+  "newly_feasible": 34141.0,
+  "units_per_year": 150.90592821873315,
+  "range": [
+   23.64596429717719,
+   282.47257402097887
+  ],
+  "todays_market": 7.716341991753868
+ },
+ {
+  "city": "minneapolis",
+  "hard_cost_scale": 0.85,
+  "rent_factor": 1.046,
+  "feasible_today": 93593.0,
+  "newly_feasible": 39046.0,
+  "units_per_year": 191.82972673729464,
+  "range": [
+   50.666072463514965,
+   344.58974686188344
+  ],
+  "todays_market": 9.808917337853826
+ },
+ {
+  "city": "minneapolis",
+  "hard_cost_scale": 0.75,
+  "rent_factor": 0.946,
+  "feasible_today": 88545.0,
+  "newly_feasible": 43014.0,
+  "units_per_year": 215.31842005070143,
+  "range": [
+   55.09066698286423,
+   392.51505673401937
+  ],
+  "todays_market": 11.009975458532542
+ },
+ {
+  "city": "st_paul",
+  "hard_cost_scale": 1.0,
+  "rent_factor": 1.333,
+  "feasible_today": 51018.0,
+  "newly_feasible": 22777.0,
+  "units_per_year": 33.60387595926154,
+  "range": [
+   0.4169123482506691,
+   70.45633482026643
+  ],
+  "todays_market": 12.269926230039559
+ },
+ {
+  "city": "st_paul",
+  "hard_cost_scale": 0.85,
+  "rent_factor": 1.175,
+  "feasible_today": 48779.0,
+  "newly_feasible": 23549.0,
+  "units_per_year": 39.55201815266021,
+  "range": [
+   0.45674629183952653,
+   83.55577349180656
+  ],
+  "todays_market": 14.44179670138834
+ },
+ {
+  "city": "st_paul",
+  "hard_cost_scale": 0.75,
+  "rent_factor": 1.075,
+  "feasible_today": 49026.0,
+  "newly_feasible": 24518.0,
+  "units_per_year": 44.85242165651175,
+  "range": [
+   0.42994501819329584,
+   95.45905277495098
+  ],
+  "todays_market": 16.377155588575793
+ }
+]

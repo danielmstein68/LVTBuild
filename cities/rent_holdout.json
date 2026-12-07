@@ -1,0 +1,38 @@
+[
+ {
+  "city": "minneapolis",
+  "all_projects_factor": 1.194,
+  "cohorts": {
+   "2016-2020": {
+    "projects": 100,
+    "factor": 1.173,
+    "at_bound": false,
+    "share_of_2021-2025_penciling_at_this_factor": 0.4230769230769231
+   },
+   "2021-2025": {
+    "projects": 52,
+    "factor": 1.196,
+    "at_bound": false,
+    "share_of_2016-2020_penciling_at_this_factor": 0.53
+   }
+  }
+ },
+ {
+  "city": "st_paul",
+  "all_projects_factor": 1.333,
+  "cohorts": {
+   "2016-2020": {
+    "projects": 27,
+    "factor": 1.322,
+    "at_bound": false,
+    "share_of_2021-2025_penciling_at_this_factor": 0.42857142857142855
+   },
+   "2021-2025": {
+    "projects": 21,
+    "factor": 1.334,
+    "at_bound": false,
+    "share_of_2016-2020_penciling_at_this_factor": 0.5185185185185185
+   }
+  }
+ }
+]

@@ -232,29 +232,22 @@ def area_rents(out: pd.DataFrame, city_rent: float, a: Assumptions,
             pd.Series("city", index=out.index, dtype="string"))
 
 
-def measure_rent_factor(parcels, rules, config, base_costs, a, taxes, calibration,
-                        zip_rents=None, bg_rents=None) -> tuple[float, int, bool]:
-    """Factor on the city rent at which `a.rent_calibration_share` of recent market-rate
-    projects, re-run as vacant lots at base cost under today's taxes, clear the
-    threshold. Returns (factor, projects used, hit a bound); (1.0, 0, False) when
-    fewer than `a.rent_calibration_min_projects` projects fit the zoning rules.
-
-    Each option's return rises with rent, so the share feasible does too and the
-    smallest factor reaching the target share is found by bisection (to 0.001)."""
-    sites = vacant_sites(city_history(parcels, config.year).projects)
+def rent_lines(projects, rules, config, base_costs, a, taxes, calibration,
+               zip_rents=None, bg_rents=None) -> list:
+    """For recent projects re-run as vacant lots at base cost under today's taxes: one
+    list per project that fits the zoning rules, holding (ROC at factor 1, ROC gained per
+    unit of factor) for each of its options. ROC is (k x rent - tax) / TDC, linear in
+    rent, so pricing each option at rent 1x and 2x gives the line exactly."""
+    sites = vacant_sites(projects)
     if not len(sites):
-        return 1.0, 0, False
+        return []
     s = screen(sites, rules, config.year, a, max_project_units=calibration.max_project_units)
-    s = s[s["candidate"]]
-    if len(s) < a.rent_calibration_min_projects:
-        return 1.0, 0, False
-    s = s.copy()
+    s = s[s["candidate"]].copy()
+    if not len(s):
+        return []
     s["rent_per_unit_month"], _ = area_rents(s, config.rent_per_unit_month.value, a,
                                              zip_rents, bg_rents)
     ratio = calibration.assessed_to_cost
-
-    # Per site, per option: ROC is (k x rent - tax) / TDC, linear in rent. Price each
-    # option once at rent 1 and 2 per unit-month-factor to get the line exactly.
     lines = []
     for _, p in s.iterrows():
         opts = []
@@ -265,24 +258,49 @@ def measure_rent_factor(parcels, rules, config, base_costs, a, taxes, calibratio
             r2 = _price(p1, fit, 1.0, config, base_costs, taxes, a, ratio).roc_baseline
             opts.append((r1, r2 - r1))  # ROC at factor f = r1 + (f - 1) x slope
         lines.append(opts)
+    return lines
 
-    def share(f):
-        ok = [any(r1 + (f - 1) * sl >= a.roc_threshold for r1, sl in opts) for opts in lines]
-        return sum(ok) / len(ok)
 
+def pencil_share(lines: list, factor: float, threshold: float) -> float:
+    """Share of projects (from `rent_lines`) with some option clearing the threshold at
+    this rent factor."""
+    if not lines:
+        return float("nan")
+    ok = [any(r1 + (factor - 1) * sl >= threshold for r1, sl in opts) for opts in lines]
+    return sum(ok) / len(ok)
+
+
+def factor_for_share(lines: list, a) -> tuple[float, bool]:
+    """Smallest rent factor (to 0.001) at which `a.rent_calibration_share` of the projects
+    pencil, within `a.rent_factor_bounds`; also whether a bound was hit. Each option's
+    return rises with rent, so the share does too and bisection finds it."""
     lo, hi = a.rent_factor_bounds
     target = a.rent_calibration_share
-    if share(lo) >= target:
-        return lo, len(s), True
-    if share(hi) < target:
-        return hi, len(s), True
+    if pencil_share(lines, lo, a.roc_threshold) >= target:
+        return lo, True
+    if pencil_share(lines, hi, a.roc_threshold) < target:
+        return hi, True
     while hi - lo > 1e-4:
         mid = (lo + hi) / 2
-        if share(mid) >= target:
+        if pencil_share(lines, mid, a.roc_threshold) >= target:
             hi = mid
         else:
             lo = mid
-    return round(math.ceil(hi * 1000) / 1000, 3), len(s), False
+    return round(math.ceil(hi * 1000) / 1000, 3), False
+
+
+def measure_rent_factor(parcels, rules, config, base_costs, a, taxes, calibration,
+                        zip_rents=None, bg_rents=None) -> tuple[float, int, bool]:
+    """Factor on the city rent at which `a.rent_calibration_share` of recent market-rate
+    projects, re-run as vacant lots at base cost under today's taxes, clear the
+    threshold. Returns (factor, projects used, hit a bound); (1.0, 0, False) when
+    fewer than `a.rent_calibration_min_projects` projects fit the zoning rules."""
+    lines = rent_lines(city_history(parcels, config.year).projects, rules, config, base_costs,
+                       a, taxes, calibration, zip_rents, bg_rents)
+    if len(lines) < a.rent_calibration_min_projects:
+        return 1.0, 0, False
+    f, at_bound = factor_for_share(lines, a)
+    return f, len(lines), at_bound
 
 
 def _price(p, fit, mult, config, base_costs, taxes, a, assessed_to_cost):
