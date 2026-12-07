@@ -58,3 +58,29 @@ def test_by_zone():
     assert z.loc["MF", "parcels"] == 4 and z.loc["MF", "candidate_parcels"] == 2
     assert z.loc["MF", "additional_units"] == 44 and z.loc["CX", "additional_units"] == 0
     assert list(z.index) == ["MF", "CX"]
+
+
+def test_small_homes_in_zones_without_apartments():
+    """Zone LOW allows 3 homes a lot, no apartment buildings.
+      H: house (1 home)                -> 2 more
+      I: duplex (2 homes)              -> 1 more
+      J: vacant lot (no building)      -> 3 more
+      K: exempt church                 -> left out
+      L: condo unit                    -> left out
+      M: shop, homes unknown           -> left out (building, units unknown)
+      N: triplex in zone SF (no limit) -> not counted
+    Total 6 more homes on 3 lots."""
+    from lvtbuild.capacity import small_homes
+    p = pd.DataFrame({
+        "exclude_reason": ["no_by_right_multifamily"] * 7,
+        "zone_code": ["LOW"] * 6 + ["SF"],
+        "existing_units": [1, 2, pd.NA, pd.NA, 1, pd.NA, 3],
+        "improvement_value": [200_000, 300_000, 0, 900_000, 150_000, 400_000, 350_000],
+        "is_exempt": [False, False, False, True, False, False, False],
+        "is_condo": [False, False, False, False, True, False, False],
+    })
+    rules = pd.DataFrame({"zone_code": ["LOW", "SF"], "multifamily_allowed": ["no", "no"],
+                          "homes_per_lot_by_right": [3, None]})
+    s = small_homes(p, rules)
+    assert (s["parcels"], s["additional_homes"]) == (3, 6.0)
+    assert small_homes(p, rules.drop(columns="homes_per_lot_by_right"))["additional_homes"] == 0

@@ -1,0 +1,67 @@
+{
+ "exempt": {
+  "parcel_years": 45371,
+  "built": 54,
+  "vacant_parcel_years": 38134,
+  "vacant_built": 50,
+  "built_rate_vacant_per_1000": 1.3111658887082394,
+  "built_rate_with_building_per_1000": 0.5527152134862512,
+  "built_classes": {
+   "Commercial": 10,
+   "Vacant Land - Commercial": 5,
+   "APARTMENT": 4,
+   "Vacant Land - Apartment": 4,
+   "Apartment": 4,
+   "Double Bungalow": 4,
+   "Vacant Land - Residential": 3,
+   "5E MUNICIPAL-PUBLIC SERVICE-OTHER": 3
+  }
+ },
+ "not_underbuilt": {
+  "parcel_years": 162911,
+  "built": 44,
+  "units_known_share": 0.4071793801523531,
+  "by_building_to_land": {
+   "(0.0, 1.0]": {
+    "parcel_years": 526,
+    "built": 2,
+    "per_1000": 3.802281368821293
+   },
+   "(1.0, 1.5]": {
+    "parcel_years": 16626,
+    "built": 14,
+    "per_1000": 0.8420546132563456
+   },
+   "(1.5, 2.0]": {
+    "parcel_years": 18467,
+    "built": 3,
+    "per_1000": 0.16245194130069857
+   },
+   "(2.0, 3.0]": {
+    "parcel_years": 28149,
+    "built": 8,
+    "per_1000": 0.28420192546804507
+   },
+   "(3.0, 5.0]": {
+    "parcel_years": 40698,
+    "built": 6,
+    "per_1000": 0.14742739200943536
+   },
+   "(5.0, inf]": {
+    "parcel_years": 56876,
+    "built": 4,
+    "per_1000": 0.07032843378577959
+   }
+  },
+  "built_classes": {
+   "Commercial": 18,
+   "4A APARTMENT 4 OR MORE UNITS": 8,
+   "Residential": 5,
+   "Res V Land                                                                                          ": 2,
+   "Apartment": 2,
+   "Industrial": 2,
+   "APARTMENTS / COOP-IMPROVED": 1,
+   "Res 2-3 units": 1
+  }
+ }
+}

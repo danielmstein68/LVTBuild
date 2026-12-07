@@ -47,6 +47,8 @@ def design(p: pd.DataFrame, cities: list, threshold: float):
     units = (pd.to_numeric(p["model_units"]) - pd.to_numeric(p["existing_units"], errors="coerce")
              .fillna(0)).clip(lower=0)
     cov = site_covariates(1.0 - p["vacant"], units, p["land_value"], p["lot_area_sqft"])
+    if "public_land" in p and p["public_land"].any():
+        cov["public_land"] = p["public_land"].to_numpy(float)
     for c in cities[1:]:
         cov[f"city:{c}"] = (p["city"] == c).to_numpy(float)
     return m, cov

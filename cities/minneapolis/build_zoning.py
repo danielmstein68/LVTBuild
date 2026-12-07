@@ -129,6 +129,9 @@ def rule_row(code: str) -> dict:
         "max_density_du_per_acre": None,
         "min_lot_size_sqft": minlot if mf != "no" else None,
         "parking_per_unit": 0,
+        # Homes allowed by right where apartment buildings aren't (UN1: single-, two- and
+        # three-family dwellings permitted, 4+ units not listed).
+        "homes_per_lot_by_right": 3 if lu == "UN1" else None,
         "source_section": SECTIONS,
         "source_url": f"{CODE_PDF} ; {BF_HANDBOOK} ; {LU_HANDBOOK}",
         "notes": "UNREVIEWED: " + " ".join(notes),

@@ -1,224 +1,236 @@
 {
  "fit": {
-  "slope": 0.18610044616107008,
-  "se": 0.11651076592127889,
-  "level": -8.779325898365316,
-  "parcels": 245422,
-  "built_parcels": 135,
-  "built_units": 135.0,
-  "model_units": 245422.0,
+  "slope": 0.2077795049845518,
+  "se": 0.10202294256002818,
+  "level": -8.70774763419838,
+  "parcels": 271293,
+  "built_parcels": 151,
+  "built_units": 151.0,
+  "model_units": 271293.0,
   "covariates": {
    "vacant": {
-    "coef": 1.9461460020977779,
-    "se": 0.21584159396912725
+    "coef": 1.9656545776926477,
+    "se": 0.20305449741687254
    },
    "log_size": {
-    "coef": 0.8748464571932586,
-    "se": 0.05175849672548196
+    "coef": 0.8571805486679517,
+    "se": 0.04822909384114844
    },
    "log_land_psf": {
-    "coef": 0.7303615102583675,
-    "se": 0.09467529555224757
+    "coef": 0.7121818922718046,
+    "se": 0.0875564165683011
+   },
+   "public_land": {
+    "coef": -0.7761213664096704,
+    "se": 0.4104754184859644
+   },
+   "city:Apple Valley": {
+    "coef": -2.054499614990234,
+    "se": 1.2678409575847183
    },
    "city:Belle Plaine": {
-    "coef": -0.5839607173216829,
-    "se": 0.9166507454165809
+    "coef": -0.5592931616038833,
+    "se": 0.9126719491625339
    },
    "city:Blaine": {
-    "coef": -1.2690841801704427,
-    "se": 0.929703176680556
+    "coef": -1.3063003851220518,
+    "se": 0.9269776312404634
    },
    "city:Bloomington": {
-    "coef": -3.613220265127006,
-    "se": 0.975411087127264
+    "coef": -3.5779751926195575,
+    "se": 0.9607494940534235
    },
    "city:Brooklyn Park": {
-    "coef": -3.5427510609353203,
-    "se": 0.9419973750452797
+    "coef": -3.451534582090948,
+    "se": 0.9386644587752399
    },
    "city:Burnsville": {
-    "coef": -2.592337070565118,
-    "se": 0.9540465863228793
+    "coef": -2.329175031957399,
+    "se": 0.8989032830902055
    },
    "city:Chaska": {
-    "coef": -2.825945451774394,
-    "se": 1.2419615337558714
+    "coef": -2.833520440608254,
+    "se": 1.2404746390231371
    },
    "city:Coon Rapids": {
-    "coef": -2.126410113329074,
-    "se": 0.902317833862996
+    "coef": -2.251981487056944,
+    "se": 0.9054982310380799
    },
    "city:Cottage Grove": {
-    "coef": -1.819771042002079,
-    "se": 0.9339515490139594
+    "coef": -1.9209686698248416,
+    "se": 0.9279126038458324
    },
    "city:Crystal": {
-    "coef": -1.366105792295297,
-    "se": 1.2284788660040697
+    "coef": -1.5604335992139715,
+    "se": 1.23496697381205
    },
    "city:Eagan": {
-    "coef": -2.3785212486240312,
-    "se": 0.9604639035720878
+    "coef": -2.068608809355173,
+    "se": 0.9016026070245667
    },
    "city:Eden Prairie": {
-    "coef": -3.982610628563025,
-    "se": 1.275755645871186
+    "coef": -3.9443031168381792,
+    "se": 1.266480774836653
    },
    "city:Edina": {
-    "coef": -3.3794034589372224,
-    "se": 0.995380899992766
+    "coef": -3.0965417096268957,
+    "se": 0.9379513304390189
    },
    "city:Elko New Market": {
-    "coef": -0.6628102984646773,
-    "se": 0.9967553212494604
+    "coef": -0.6335688900601869,
+    "se": 0.9946932109353125
    },
    "city:Forest Lake": {
-    "coef": -1.7183839466638369,
-    "se": 0.9385873374124355
+    "coef": -1.7213704654686586,
+    "se": 0.9349349797841021
    },
    "city:Hastings": {
-    "coef": -0.7078932247238915,
-    "se": 1.2688985059601294
+    "coef": -0.9520828558218853,
+    "se": 1.2610674424388448
    },
    "city:Hopkins": {
-    "coef": -2.6328943685008515,
-    "se": 1.2426606187500027
+    "coef": -2.6796849176839688,
+    "se": 1.2397415977451278
    },
    "city:Inver Grove Heights": {
-    "coef": -2.473368394697778,
-    "se": 1.004680883996324
+    "coef": -2.117560207330053,
+    "se": 0.9157258321007474
    },
    "city:Lake Elmo": {
-    "coef": -1.7999388742834896,
-    "se": 1.2654024808857898
+    "coef": -1.7562797786274214,
+    "se": 1.2621770204641163
    },
    "city:Lakeville": {
-    "coef": -1.9864264273741432,
-    "se": 0.9252886457977235
+    "coef": -1.71657355890026,
+    "se": 0.8937006401114348
    },
    "city:Lino Lakes": {
-    "coef": -0.9578026252165763,
-    "se": 1.2020809095519527
+    "coef": -0.9259959002271863,
+    "se": 1.2037674298896586
    },
    "city:Long Lake": {
-    "coef": 0.12615116426823833,
-    "se": 1.067296925809345
+    "coef": 0.14478250766679343,
+    "se": 1.0601579238150305
    },
    "city:Mahtomedi": {
-    "coef": -0.3468123417916868,
-    "se": 1.1201961072604993
+    "coef": -0.3562828430292436,
+    "se": 1.1277693200693273
    },
    "city:Maple Grove": {
-    "coef": -3.5074082097522123,
-    "se": 0.908385975533675
+    "coef": -3.466255334693422,
+    "se": 0.9053474797635379
    },
    "city:Maplewood": {
-    "coef": -3.3164092675494476,
-    "se": 1.009976450781565
+    "coef": -2.921423506582388,
+    "se": 0.9296622851770713
    },
    "city:Mendota Heights": {
-    "coef": 0.6730035128073604,
-    "se": 0.7716989498822763
+    "coef": 0.38149147328134847,
+    "se": 0.8353242066308036
    },
    "city:Minneapolis": {
-    "coef": -3.6413233513864647,
-    "se": 0.8317578276972547
+    "coef": -3.4164653972607866,
+    "se": 0.8130536285864002
    },
    "city:Minnetonka": {
-    "coef": -3.859336030547186,
-    "se": 1.046418583729526
+    "coef": -3.8836991783090156,
+    "se": 1.0383166428530592
    },
    "city:Mound": {
-    "coef": -0.8188493788290169,
-    "se": 1.1835747459678716
+    "coef": -0.8597225374785508,
+    "se": 1.191462748181619
    },
    "city:Newport": {
-    "coef": -2.7240828912724533,
-    "se": 1.226775507101873
+    "coef": -2.7122206756244687,
+    "se": 1.2258719828566553
    },
    "city:North Saint Paul": {
-    "coef": -2.2615838607604695,
-    "se": 1.2231447722574615
+    "coef": -2.4380496979161186,
+    "se": 1.2256137988134648
    },
    "city:Oakdale": {
-    "coef": -2.2799745265562983,
-    "se": 0.8354124829394406
+    "coef": -2.237933496248459,
+    "se": 0.831857667970223
    },
    "city:Plymouth": {
-    "coef": -2.3151341932941114,
-    "se": 0.9697611682777848
+    "coef": -1.885802565646075,
+    "se": 0.9003229283281382
    },
    "city:Ramsey": {
-    "coef": -2.973123850978422,
-    "se": 1.2370936442904676
+    "coef": -3.299948132310954,
+    "se": 1.2518993598555912
    },
    "city:Richfield": {
-    "coef": -3.113814253426034,
-    "se": 1.2675427560318477
+    "coef": -3.2409916724180037,
+    "se": 1.2571416371282778
    },
    "city:Rogers": {
-    "coef": -3.75433165347637,
-    "se": 1.2256820000622572
+    "coef": -3.705494112673354,
+    "se": 1.2226109709937925
    },
    "city:Rosemount": {
-    "coef": -0.8431676226291658,
-    "se": 0.8389966030337411
+    "coef": -0.7185166114210437,
+    "se": 0.818658670878707
    },
    "city:Saint Louis Park": {
-    "coef": -2.895201809571085,
-    "se": 0.8960971932685525
+    "coef": -2.9518306608321128,
+    "se": 0.8807877743641124
    },
    "city:Saint Paul": {
-    "coef": -4.409844717636063,
-    "se": 0.7894389285113308
+    "coef": -4.599787598457375,
+    "se": 0.7983875047371443
    },
    "city:Shakopee": {
-    "coef": -3.641577514583476,
-    "se": 0.9323148996977277
+    "coef": -3.6267542594289717,
+    "se": 0.9294480212302793
+   },
+   "city:South Saint Paul": {
+    "coef": -2.858318019334275,
+    "se": 1.2238017524941096
    },
    "city:Stillwater": {
-    "coef": -3.7263529008994154,
-    "se": 1.2232893821786448
+    "coef": -3.744840467346617,
+    "se": 1.221124502189203
    },
    "city:Vadnais Heights": {
-    "coef": -1.8688253094605989,
-    "se": 1.0019587244814643
+    "coef": -1.9131681238017546,
+    "se": 0.9994375235980506
    },
    "city:Wayzata": {
-    "coef": -1.566628309073108,
-    "se": 1.0404223748009767
+    "coef": -1.5779539091266523,
+    "se": 1.0338471974290417
    },
    "city:West Saint Paul": {
-    "coef": -2.202790944583753,
-    "se": 1.242818063708542
+    "coef": -2.3369897470119088,
+    "se": 1.23908318296616
    },
    "city:Woodbury": {
-    "coef": -2.244062320758796,
-    "se": 1.0257427829904935
+    "coef": -2.3138546329898286,
+    "se": 1.0204108996172645
    },
    "year:2022": {
-    "coef": 0.24098105304412398,
-    "se": 0.22920175812598706
+    "coef": 0.1858468950337993,
+    "se": 0.21350101335498647
    },
    "year:2023": {
-    "coef": -0.6762504428865564,
-    "se": 0.28929171732655495
+    "coef": -0.8451086529858828,
+    "se": 0.2809217047971089
    },
    "year:2024": {
-    "coef": -0.8545472717280181,
-    "se": 0.3023890037779886
+    "coef": -0.8684638174936422,
+    "se": 0.27839456808620755
    },
    "year:2025": {
-    "coef": -0.4847784940903939,
-    "se": 0.2767720173905286
+    "coef": -0.6001908967874905,
+    "se": 0.2593431549359392
    }
   }
  },
  "panel": {
-  "observations": 245422,
-  "parcels": 88806,
-  "built": 135,
-  "cities": 45,
+  "observations": 271293,
+  "parcels": 96587,
+  "built": 151,
+  "cities": 47,
   "years": [
    2021,
    2022,
@@ -227,77 +239,82 @@
    2025
   ],
   "dropped_cities_no_building": 76,
-  "dropped_observations": 42323
+  "dropped_observations": 43285
  },
  "years": [
   {
    "year": 2021,
    "parcels_in_apartment_zones": 148407,
-   "candidates": 33381,
-   "built_candidates": 33,
+   "candidates": 37353,
+   "built_candidates": 39,
    "built_in_roll": 87,
    "built_outside_apartment_zones": 15,
    "built_screened_out": {
-    "not_underbuilt": 13,
-    "exempt": 11,
+    "no_land_value": 12,
+    "not_underbuilt": 10,
     "recent_construction": 7,
-    "no_land_value": 6,
+    "exempt": 1,
     "no_fit": 1,
+    "no_lot_area": 1,
     "not_housing": 1
    },
+   "public_land_candidates": 2045,
+   "land_imputed_candidates": 1,
    "zori_month": "2020-12-31",
-   "rent_sites": 33,
+   "rent_sites": 39,
    "rent_factor": 1.438,
    "rent_factor_flat": 1.438,
-   "rent_factor_bg": 1.421,
+   "rent_factor_bg": 1.404,
    "permits_this_year": 153,
    "market_rate_permits": 112,
    "unmatched_permits": 1,
    "metro_apartment_tax_rate": 16.3377546275934,
-   "seconds": 90
+   "seconds": 101
   },
   {
    "year": 2022,
    "parcels_in_apartment_zones": 149420,
-   "candidates": 33730,
-   "built_candidates": 44,
+   "candidates": 37772,
+   "built_candidates": 49,
    "built_in_roll": 97,
    "built_outside_apartment_zones": 20,
    "built_screened_out": {
-    "not_underbuilt": 10,
+    "no_land_value": 8,
     "recent_construction": 7,
-    "exempt": 7,
-    "no_land_value": 3,
+    "not_underbuilt": 7,
     "no_lot_area": 3,
     "condo": 2,
     "no_fit": 1
    },
+   "public_land_candidates": 2058,
+   "land_imputed_candidates": 2,
    "zori_month": "2021-12-31",
-   "rent_sites": 44,
+   "rent_sites": 49,
    "rent_factor": 1.396,
-   "rent_factor_flat": 1.407,
-   "rent_factor_bg": 1.275,
+   "rent_factor_flat": 1.409,
+   "rent_factor_bg": 1.301,
    "permits_this_year": 151,
    "market_rate_permits": 121,
    "unmatched_permits": 0,
    "metro_apartment_tax_rate": 16.98770053475936,
-   "seconds": 170
+   "seconds": 192
   },
   {
    "year": 2023,
    "parcels_in_apartment_zones": 149671,
-   "candidates": 33657,
+   "candidates": 37685,
    "built_candidates": 18,
    "built_in_roll": 43,
    "built_outside_apartment_zones": 10,
    "built_screened_out": {
+    "no_land_value": 7,
     "not_underbuilt": 4,
-    "exempt": 4,
-    "no_land_value": 3,
     "recent_construction": 2,
     "subsidized": 1,
     "no_lot_area": 1
    },
+   "public_land_candidates": 2027,
+   "land_imputed_candidates": 0,
    "zori_month": "2022-12-31",
    "rent_sites": 18,
    "rent_factor": 1.314,
@@ -307,49 +324,51 @@
    "market_rate_permits": 90,
    "unmatched_permits": 1,
    "metro_apartment_tax_rate": 16.1,
-   "seconds": 250
+   "seconds": 287
   },
   {
    "year": 2024,
    "parcels_in_apartment_zones": 261683,
-   "candidates": 93396,
-   "built_candidates": 17,
+   "candidates": 100661,
+   "built_candidates": 20,
    "built_in_roll": 34,
    "built_outside_apartment_zones": 5,
    "built_screened_out": {
-    "not_underbuilt": 5,
-    "exempt": 3,
-    "no_land_value": 3,
+    "no_land_value": 4,
+    "not_underbuilt": 4,
     "no_fit": 1
    },
+   "public_land_candidates": 2816,
+   "land_imputed_candidates": 0,
    "zori_month": "2023-12-31",
-   "rent_sites": 17,
-   "rent_factor": 1.315,
+   "rent_sites": 20,
+   "rent_factor": 1.295,
    "rent_factor_flat": 1.293,
    "rent_factor_bg": 1.293,
    "permits_this_year": 53,
    "market_rate_permits": 36,
    "unmatched_permits": 0,
    "metro_apartment_tax_rate": 15.995675046787664,
-   "seconds": 422
+   "seconds": 498
   },
   {
    "year": 2025,
    "parcels_in_apartment_zones": 262076,
-   "candidates": 93581,
-   "built_candidates": 23,
+   "candidates": 101107,
+   "built_candidates": 25,
    "built_in_roll": 50,
    "built_outside_apartment_zones": 13,
    "built_screened_out": {
-    "exempt": 4,
+    "no_land_value": 5,
     "recent_construction": 3,
     "no_fit": 2,
-    "not_underbuilt": 2,
-    "no_land_value": 2,
-    "condo": 1
+    "condo": 1,
+    "not_underbuilt": 1
    },
+   "public_land_candidates": 2795,
+   "land_imputed_candidates": 0,
    "zori_month": "2024-12-31",
-   "rent_sites": 23,
+   "rent_sites": 25,
    "rent_factor": 1.206,
    "rent_factor_flat": 1.27,
    "rent_factor_bg": 1.226,
@@ -357,7 +376,7 @@
    "market_rate_permits": 51,
    "unmatched_permits": 0,
    "metro_apartment_tax_rate": 18.177270799599043,
-   "seconds": 604
+   "seconds": 709
   }
  ],
  "threshold": 0.0575,

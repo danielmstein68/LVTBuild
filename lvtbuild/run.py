@@ -96,6 +96,7 @@ class CityResult:
     baseline_stock: dict
     units_per_year: dict[str, UnitsPerYear]
     land_release: dict
+    rules: Optional[pd.DataFrame] = None  # the zoning rules the run used (capacity report)
 
     @property
     def assessed_to_cost(self) -> float:
@@ -502,4 +503,5 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
         baseline_stock=baseline_stock,
         units_per_year=upy,
         land_release=land_release.describe(parcels, rules, taxes, a),
+        rules=rules,
     )

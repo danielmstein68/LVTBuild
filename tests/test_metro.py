@@ -128,3 +128,25 @@ def test_fit_panel_drops_cities_without_building():
     fit, facts = metro.fit_panel(pd.concat([p, extra]), DEFAULT)
     assert facts["dropped_cities_no_building"] == 1 and facts["dropped_observations"] == 500
     assert "city:C" not in fit.covariates
+
+
+def test_impute_land_values_for_untaxed_land():
+    """Target T (exempt, no land value, 10,000 sq ft) at the origin. Taxable neighbors
+    within 300 m at $10, $20, $30, $40 a sq ft, plus one at $1,000 a sq ft 500 m away
+    (outside the radius) and an exempt neighbor (not a donor). With k = 3: nearest three
+    are $10, $20, $30 -> median $20 -> $200,000. U, 5 km away, has no donor: NaN."""
+    rows = [("T", 0, 0, True, 0, 10_000), ("a", 50, 0, False, 50_000, 5_000),
+            ("b", 100, 0, False, 100_000, 5_000), ("c", 150, 0, False, 150_000, 5_000),
+            ("d", 250, 0, False, 200_000, 5_000), ("far", 500, 0, False, 5_000_000, 5_000),
+            ("x", 20, 0, True, 900_000, 5_000), ("U", 5_000, 0, True, 0, 8_000)]
+    g = gpd.GeoDataFrame({"parcel_id": [r[0] for r in rows],
+                          "is_exempt": pd.array([r[3] for r in rows], dtype="boolean"),
+                          "land_value": [float(r[4]) for r in rows],
+                          "lot_area_sqft": [float(r[5]) for r in rows]},
+                         geometry=gpd.points_from_xy([r[1] for r in rows], [r[2] for r in rows]),
+                         crs=26915)
+    targets = g["parcel_id"].isin(["T", "U"])
+    v = metro.impute_land_values(g, targets, k=3).rename(index=dict(zip(g.index, g["parcel_id"])))
+    assert v["T"] == pytest.approx(200_000) and np.isnan(v["U"])
+    v4 = metro.impute_land_values(g, targets, k=10).rename(index=dict(zip(g.index, g["parcel_id"])))
+    assert v4["T"] == pytest.approx(25 * 10_000)   # all four within 300 m: median $25

@@ -50,6 +50,7 @@ NUMERIC_COLUMNS = (
 OPTIONAL_NUMERIC_COLUMNS = (
     "max_units_per_lot",
     "density_applies_above_sqft",  # density limits apply only on lots larger than this
+    "homes_per_lot_by_right",      # homes a lot may hold where apartment buildings aren't allowed
 )
 """Optional columns; validated and converted like the numeric columns when present."""
 

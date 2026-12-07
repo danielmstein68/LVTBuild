@@ -25,18 +25,18 @@
     }
   },
   "calibration": {
-    "candidates": 59144,
+    "candidates": 59341,
     "candidate_roc_baseline": {
-      "p10": 0.04036583871131937,
-      "p50": 0.04635672683379437,
-      "p90": 0.057314311989045144,
+      "p10": 0.040372908259160505,
+      "p50": 0.04637889164155163,
+      "p90": 0.057343270127967874,
       "max": 0.07682746304396065
     },
-    "baseline_feasible_parcels": 5664,
-    "baseline_feasible_units": 51018.0,
+    "baseline_feasible_parcels": 5728,
+    "baseline_feasible_units": 56526.0,
     "actual_units_per_year": 491.6,
-    "annual_conversion": 0.009635814810459054,
-    "implied_build_out_years": 103.77949552481692,
+    "annual_conversion": 0.008696882850369741,
+    "implied_build_out_years": 114.98372660699756,
     "rent_factor": 1.333,
     "rent_source": "measured",
     "rent_projects": 48

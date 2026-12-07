@@ -93,3 +93,27 @@ cheaper building and the headline is 25-40% higher. The current setup (correct c
 higher rents) gives the lowest of these. Settling it needs a local hard-cost source that
 can be cited: contract costs for recent Twin Cities apartment buildings, or a
 user-supplied cost file (CLAUDE.md: paid data enters as a user-supplied file).
+
+## Test 1 again, after recovering lost events (2026-12-07)
+
+The panel now includes vacant public land (screened like other land, with its own term
+in the fit; untaxed parcels without an assessed land value get one imputed from their
+taxable neighbors, `metro.impute_land_values`) and uses a 1.5x underbuilt cutoff
+(measured: `outputs/lost_events.json`). Built observations: 135 -> 151. Full fit: slope
+0.208 (0.102), vacant 1.97, log net units 0.86, log land $/sq ft 0.71, public land -0.78
+(0.41).
+
+| | Train 2021-2022, test 2023-2025 | Train 2021-2023, test 2024-2025 |
+|---|---|---|
+| Test permits | 39 (24 more in cities with no training building) | 35 (10 more) |
+| Training slope | 0.02 (0.13) | 0.08 (0.12) |
+| Log-likelihood, full minus no-margin | **+0.31 (90%: +0.11 to +0.49)** | **+0.85 (90%: +0.11 to +1.55)** |
+| Permits on top 10% of predicted parcels | 82% vs 82% | 83% vs 86% |
+
+**Margin now passes in both splits**: out of sample, the curve with margin predicts
+where later building lands better than the same curve without it, with 90% intervals
+above zero. The effect is still small next to location, and the early-years slope is
+still near zero, so the steeper slope in the slow market (test 1) stands.
+
+Still lost: about 36 built parcels with no assessed values yet (new plats, created
+right before building), and about 25 that the roll already shows under construction.

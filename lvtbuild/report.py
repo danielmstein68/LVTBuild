@@ -15,7 +15,7 @@ import math
 from pathlib import Path
 from typing import Optional
 
-from .capacity import capacity_by_zone, summarize_capacity
+from .capacity import capacity_by_zone, small_homes, summarize_capacity
 
 import matplotlib
 
@@ -142,6 +142,13 @@ def capacity_lines(result: CityResult) -> list[str]:
     if nd:
         lines += ["", "Left out as not developable: " + ", ".join(
             f"{v:,} {k.replace('_', ' ')}" for k, v in nd.items()) + " parcels."]
+    sh = small_homes(result.parcels, result.rules)
+    if sh["parcels"]:
+        lines += ["", f"**Small homes:** in zones that allow a few homes per lot but no apartment "
+                  f"buildings, {sh['parcels']:,} lots could hold about "
+                  f"{sh['additional_homes']:,.0f} more homes than they do today (zoning's "
+                  f"per-lot limit less the homes on each lot). The cost channel doesn't price "
+                  f"these, so they aren't in the funnel."]
     if c["outside_apartment_zones_parcels"]:
         top = ", ".join(f"{z} ({n:,})" for z, n in c["outside_top_zones"].items())
         lines += [f"{c['outside_apartment_zones_parcels']:,} parcels are in zones without "

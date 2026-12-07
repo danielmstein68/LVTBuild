@@ -96,9 +96,14 @@ class Assumptions:
     """A parcel is underbuilt if its existing units are below this share of what
     the tallest fitting prototype holds. Chosen value."""
 
-    max_improvement_to_land: float = 1.0
+    max_improvement_to_land: float = 1.5
     """Where existing units are unknown: underbuilt if improvement value is below
-    this multiple of land value. Chosen value; common underutilization proxy."""
+    this multiple of land value. Measured on the metro panel (2021-2025 rolls, parcels in
+    apartment zones, cities/metro/outputs/lost_events.json): parcels whose building was
+    worth 1-1.5x their land got a new 5+ unit permit at 0.84 per 1,000 a year, above the
+    candidate average (about 0.55); at 1.5-2x the rate fell to 0.16, and above 3x to
+    0.07-0.15. So 1.5 keeps the redevelopment sites the old cutoff (1.0) left out and
+    stops where building on them becomes rare."""
 
     parking_cost_per_space: float = 33_300.0
     """Structured parking, national median per space. WGI 2026 Parking Structure Cost
@@ -160,21 +165,24 @@ class Assumptions:
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""
 
     # Units per year: conversion curve (see conversion.py)
-    conversion_slope: float = 0.186
+    conversion_slope: float = 0.208
     """Shared slope of the conversion curve: log change in a parcel's yearly chance of
     being built per percentage point of margin, holding vacancy, project size and land
-    value per square foot fixed (0.186: each extra point makes building about 1.2x as
+    value per square foot fixed (0.208: each extra point makes building about 1.23x as
     likely). Fitted on the whole seven-county Twin Cities metro (lvtbuild.metro,
     cities/metro/fit_slope.py): one observation per candidate parcel per year,
     2021-2025, priced on that year's Met Council parcel roll, built = a new market-rate
-    5+ unit permit that year; city and year terms; errors clustered by parcel. 245,422
-    parcel-years in the 45 cities with building, 135 built. Without the land-value term
+    5+ unit permit that year; city and year terms; errors clustered by parcel. 271,293
+    parcel-years in the 47 cities with building, 151 built (vacant public land included
+    with its own term, and the 1.5x underbuilt cutoff). Out of sample (fit on early
+    years, predict later permits) the curve beats the same curve without margin in both
+    splits tried (cities/metro/accuracy_tests.md). Without the land-value term
     the slope is -0.02 (0.14): free rent data can't tell one block from the next, so the
     margin counted expensive (sought-after) land only as a cost
     (cities/metro/investigation.md). Earlier four-city pool of time backtests: 0.12
     (0.086). Refit with `python fit_slope.py --refit` in cities/metro."""
 
-    conversion_slope_se: float = 0.117
+    conversion_slope_se: float = 0.102
     """Standard error of the shared slope (metro fit, clustered by parcel)."""
 
     conversion_slope_between_city_sd: float = 0.15
@@ -185,19 +193,21 @@ class Assumptions:
     own estimate (conversion.blended_se). Minneapolis and St. Paul are in the fitted
     sample, so a case could be made for 0."""
 
-    conversion_vacant: float = 1.95
+    conversion_vacant: float = 1.97
     """Shared conversion-curve term for vacant lots: log chance, vacant vs with a building
-    (1.95: about 7x as likely). Metro fit, se 0.22. (Four-city pool before: 0.80.)"""
+    (1.97: about 7x as likely). Metro fit, se 0.20. (Four-city pool before: 0.80.)"""
 
-    conversion_log_size: float = 0.87
+    conversion_log_size: float = 0.86
     """Shared conversion-curve term per log of the net new units the model fits on the lot
     (a lot holding twice the units is about 1.8x as likely to be built). Metro fit,
     se 0.05. (Four-city pool before: 0.48.)"""
 
-    conversion_log_land_psf: float = 0.73
+    conversion_log_land_psf: float = 0.71
     """Shared conversion-curve term per log of assessed land value per square foot of lot:
-    how sought-after the location is (twice the land value a foot, about 1.7x as likely
-    to be built). Metro fit, se 0.09. Held at today's land value in both runs."""
+    how sought-after the location is (twice the land value a foot, about 1.6x as likely
+    to be built). Metro fit, se 0.09. Held at today's land value in both runs. (The fit's
+    public-land term, -0.78, se 0.41, isn't used by the city runs, which leave exempt
+    land out.)"""
 
     conversion_margin_bounds: tuple[float, float] = (-6.0, 4.0)
     """Margins (points of return on cost above the threshold) are clipped to these

@@ -45,3 +45,33 @@ Minneapolis tax capacity fields: Hennepin County LAND_PROPERTY layer (NET_TC1-4,
 LAND_MV1-4, BLDG_MV1-4, TOT_NET_TAX, TIF_PROJECT_NO), cached in
 cities/minneapolis/data/hennepin_tc.parquet. St. Paul: the Ramsey County layer the city
 notebook already uses.
+
+## The bill's form: HF 161 / SF 1422 (2025-2026), HF 1342 (2023-2024)
+
+None enacted; HF 161 and SF 1422 stayed in committee, and a reintroduction is reported
+for the January 2027 session (MinnPost, November 2026). Each lets a city create a
+land-value taxation district by ordinance and reallocate the whole bill of every
+taxing jurisdiction in it (including the state general levy and fiscal disparities),
+revenue-neutral within the district, by applying **uniform rates to one or more of four
+bases** (proposed Minn. Stat. 428A.32): net tax capacity; referendum market value; land
+market value; or market value excluding improvements made after a set date. Land and
+improvements can be appealed separately (428A.34).
+
+So a district can't impose "land 4x building within each class" literally. The natural
+form is a rate on net tax capacity plus a rate on land market value:
+tax = a x class rate x (land + building) + b x land. Choosing b = 3 a x (apartment class
+rate) gives apartments exactly 4:1; other classes get a different ratio because the land
+rate ignores class.
+
+| New apartment, per $1,000 | Within-class 4:1 (the model) | Two-base, apartments 4:1 (the bill) |
+|---|---|---|
+| Minneapolis land / building | 39.78 / 9.94 | 39.41 / 9.85 |
+| St. Paul land / building | 51.69 / 12.92 | 50.96 / 12.74 |
+
+For new apartments the difference is about 1%: the land-weighted average class rate
+(Minneapolis 18.63, St. Paul 20.22) is close to the apartment rate. It is larger for
+existing homes: under the bill a home's land pays the apartment-level land rate rather
+than a homestead-scaled one, so the tax rise on single-family lots, and the fall in
+their price, is bigger, which makes redeveloping them somewhat more attractive. The model
+keeps the within-class split (LVTShift's); modeling the bill's two-base form exactly is
+a follow-up if the 2027 bill keeps these bases.

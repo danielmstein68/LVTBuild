@@ -50,7 +50,8 @@ COSTS = {"wood walk-up": 200, "wood frame": 200, "wood over concrete podium": 30
 # The worked numbers above use 35% operating costs and no other income; pin them
 # so the arithmetic stays checkable as the shipped defaults change.
 BASE = Assumptions(opex_share=0.35, other_income_share=0.0, roc_spread=0.0,
-                   conversion_slope=0.31)  # threshold = cap rate 6% + 0 spread
+                   conversion_slope=0.31,  # threshold = cap rate 6% + 0 spread
+                   max_improvement_to_land=1.0)  # hand checks: D (400k on 300k land) is built up
 
 
 def parcels():

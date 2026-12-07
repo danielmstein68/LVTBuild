@@ -65,7 +65,7 @@ def P(**kw):
     (dict(improvement_value=100_000, year_built=2020), "recent_construction"),
     (dict(lot_area_sqft=pd.NA), "no_lot_area"),
     (dict(lot_area_sqft=100), "no_fit"),
-    (dict(improvement_value=400_000), "not_underbuilt"),
+    (dict(improvement_value=500_000), "not_underbuilt"),  # 500k > 1.5 x 300k land
     (dict(existing_units=20), "not_underbuilt"),  # 20 >= 0.5 x 30
 ])
 def test_each_exclusion_reason(kw, reason):
@@ -156,3 +156,11 @@ def test_narrow_lot_fits_fewer_units_than_a_square_one():
     narrow = P(parcel_id="y", lot_area_sqft=5_120, lot_width_ft=40.0, lot_depth_ft=128.0)
     s = screen(pd.DataFrame([square, narrow]), rules, 2026).set_index("parcel_id")
     assert s.loc["x", "capacity_units"] == 8 and s.loc["y", "capacity_units"] == 7
+
+
+def test_underbuilt_cutoff_is_one_and_a_half_times_land():
+    """Units unknown: a building worth 1.4x its land is underbuilt (a candidate); 1.6x is
+    not (default max_improvement_to_land 1.5, measured on the metro panel)."""
+    s = screen(pd.DataFrame([P(improvement_value=420_000),
+                             P(parcel_id="y", improvement_value=480_000)]), RULES, 2026)
+    assert list(s["exclude_reason"].fillna("candidate")) == ["candidate", "not_underbuilt"]

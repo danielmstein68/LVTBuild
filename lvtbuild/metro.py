@@ -328,6 +328,40 @@ def match_permits(permits: pd.DataFrame, years=YEARS, lookback: int = 2, cache_d
     return out
 
 
+# --- Land values for untaxed land --------------------------------------------------
+
+IMPUTE_NEIGHBORS = 10
+IMPUTE_RADIUS_M = 300.0
+"""Untaxed (exempt) land usually carries no assessed land value. It gets the median land
+value per square foot of its `IMPUTE_NEIGHBORS` nearest taxable parcels within
+`IMPUTE_RADIUS_M`, times its own lot area. Chosen values: close enough to share a
+land market, enough parcels for a stable median."""
+
+
+def impute_land_values(parcels, targets: pd.Series, k: int = IMPUTE_NEIGHBORS,
+                       radius_m: float = IMPUTE_RADIUS_M) -> pd.Series:
+    """Imputed land value for each target parcel (NaN where it has no lot area or no
+    taxable neighbor within the radius). Donors: taxable parcels with land value and a lot
+    of at least 500 sq ft. Distances in the parcels' projected CRS (metres)."""
+    import geopandas as gpd
+    out = pd.Series(np.nan, index=parcels.index[targets.reindex(parcels.index).fillna(False)])
+    if out.empty:
+        return out
+    lot = pd.to_numeric(parcels["lot_area_sqft"], errors="coerce")
+    land = pd.to_numeric(parcels["land_value"], errors="coerce")
+    donor = (~parcels["is_exempt"].fillna(False).astype(bool) & (land > 0) & (lot >= 500)).to_numpy()
+    d = gpd.GeoDataFrame({"psf": (land / lot)[donor].to_numpy()},
+                         geometry=parcels.geometry[donor].to_numpy(), crs=parcels.crs)
+    t = gpd.GeoDataFrame({"tid": out.index}, geometry=parcels.geometry.loc[out.index].buffer(radius_m),
+                         crs=parcels.crs)
+    j = gpd.sjoin(t, d, how="inner", predicate="contains")
+    j["dist"] = parcels.geometry.loc[j["tid"]].distance(d.geometry.loc[j["index_right"]], align=False).to_numpy()
+    j = j.sort_values(["tid", "dist"]).groupby("tid").head(k)
+    psf = j.groupby("tid")["psf"].median()
+    out.loc[psf.index] = psf * lot.loc[psf.index]
+    return out
+
+
 # --- Pricing a year --------------------------------------------------------------------
 
 def _configs(cities, by_city, by_county, metro_rate, county_of, template):
@@ -396,7 +430,7 @@ def year_panel(parcels, zone_code: pd.Series, rules: pd.DataFrame, built_ids: se
                underway_ids: set, year: int, configs: dict, base_costs: dict, a,
                zip_rents, assessed_to_cost: float, rent_factor: Optional[float] = None,
                city_rent_premium: float = 1.10, bg_rents: Optional[pd.Series] = None,
-               variants: bool = False) -> tuple[pd.DataFrame, dict]:
+               variants: bool = False, public_land: bool = True) -> tuple[pd.DataFrame, dict]:
     """One year's observations: candidate parcels (lvtbuild.screen) not already under
     way, with `roc`, `model_units`, `vacant`, `built` (a new market-rate 5+ unit permit
     that year), `city` and the inputs behind the margin. `underway_ids`: parcels with a
@@ -407,7 +441,12 @@ def year_panel(parcels, zone_code: pd.Series, rules: pd.DataFrame, built_ids: se
     own calibrated factor, for checking how much noise is in the margin: `roc_flat`
     (one metro rent, no neighborhood variation) and, with `bg_rents` (median gross rent
     by block group; parcels need `block_group`), `roc_bg`. Returns (observations, facts);
-    facts include why built parcels in apartment zones were not candidates."""
+    facts include why built parcels in apartment zones were not candidates.
+
+    `public_land`: vacant exempt parcels (mostly public land, some later sold for
+    development) are screened like other parcels instead of being left out, and marked
+    `public_land` so the fit gives them their own term. In 2021-2025, 50 of the 54
+    permits on exempt parcels in apartment zones were on vacant ones."""
     from .run import area_rents
     from .rents import parcel_rents
     from .screen import screen
@@ -418,6 +457,20 @@ def year_panel(parcels, zone_code: pd.Series, rules: pd.DataFrame, built_ids: se
     in_roll = set(p["parcel_id"]) & built_ids
     p = p[p["zone_code"].isin(allowed) & ~p["parcel_id"].isin(underway_ids)]
     p = p[p["city"].isin(list(configs))]
+    p["public_land"] = False
+    p["land_imputed"] = False
+    if public_land:
+        pl = p["is_exempt"].fillna(False).astype(bool) & (p["improvement_value"] <= 0)
+        p["public_land"] = pl
+        # Untaxed land usually has no assessed land value: impute it from taxable neighbors
+        # (searched in the whole roll, not just apartment zones).
+        need = pl & ~(p["land_value"] > 0)
+        if need.any():
+            imputed = impute_land_values(parcels, need.reindex(parcels.index).fillna(False))
+            got = imputed.dropna()
+            p.loc[got.index, "land_value"] = got
+            p.loc[got.index, "land_imputed"] = True
+        p.loc[pl, "is_exempt"] = False
     # The roll values parcels as of January, before that year's permits: every parcel,
     # built or not, is priced as it stood (unlike a city run's recent projects, which
     # are seen after construction and re-run as vacant lots).
@@ -433,6 +486,8 @@ def year_panel(parcels, zone_code: pd.Series, rules: pd.DataFrame, built_ids: se
              "built_outside_apartment_zones": int(len(in_roll - set(p["parcel_id"]))),
              "built_screened_out": {str(k): int(v) for k, v in
                                     b["exclude_reason"].dropna().value_counts().items()},
+             "public_land_candidates": int(s["public_land"].sum()),
+             "land_imputed_candidates": int(s["land_imputed"].sum()),
              "zori_month": zip_rents.month}
     if rent_factor is None:
         rent_factor, n = calibrate_rent(s[s["built"]], configs, base_costs, a, assessed_to_cost)
@@ -442,6 +497,7 @@ def year_panel(parcels, zone_code: pd.Series, rules: pd.DataFrame, built_ids: se
     obs = pd.DataFrame({"parcel_id": s["parcel_id"], "city": s["city"], "year": year,
                         "roc": priced["roc"], "model_units": priced["model_units"],
                         "vacant": (s["improvement_value"] <= 0).astype(float),
+                        "public_land": s["public_land"].astype(float),
                         "built": s["built"].astype(float),
                         "rent": s["rent_per_unit_month"] * rent_factor,
                         "zip_code": s.get("zip_code"), "block_group": s.get("block_group"),
@@ -477,6 +533,8 @@ def fit_panel(obs: pd.DataFrame, a, min_events_per_city: int = 1):
     if "existing_units" in o:
         units = (units - pd.to_numeric(o["existing_units"], errors="coerce").fillna(0)).clip(lower=0)
     cov = site_covariates(1.0 - o["vacant"], units, o.get("land_value"), o.get("lot_area_sqft"))
+    if "public_land" in o and o["public_land"].any():
+        cov["public_land"] = o["public_land"].to_numpy(float)
     cities = sorted(keep_cities)
     for c in cities[1:]:
         cov[f"city:{c}"] = (o["city"] == c).to_numpy(float)
