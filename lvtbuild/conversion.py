@@ -7,20 +7,27 @@ higher or lower margins. A curve on margin alone mistakes their effect for
 margin's (the cities' margin-only slopes disagreed mainly because of this). So
 each candidate parcel gets a yearly chance of being built:
 
-    chance = exp(level + slope x m + vacant_coef x vacant + size_coef x log(units))
+    chance = exp(level + slope x m + vacant_coef x vacant + size_coef x log(units)
+                 + land_coef x log(land $/sq ft))
 
     m       return on cost - threshold, percentage points, clipped to
             `a.conversion_margin_bounds`
     vacant  1 if the parcel has no building
-    units   units the model fits on the parcel today (at least 1)
+    units   net new units the model fits on the parcel today (at least 1)
+    land    assessed land value per square foot of lot: how sought-after the
+            location is. Free rent data can't tell one block from the next, so
+            without this term the margin counts expensive land only as a cost and
+            the slope comes out near zero (cities/metro/investigation.md).
 
-- slope: margin's own effect, holding vacancy and size fixed. Shared across cities
-  (`a.conversion_slope`, pooled from backtests over time), blended with a city's
+- slope: margin's own effect, holding vacancy, size and location fixed. Shared
+  across cities (`a.conversion_slope`, the metro-wide fit, lvtbuild.metro), blended with a city's
   own estimate when its config has one (`blend_slope`), then scaled by the
   responsiveness slider. The reform changes margins, not vacancy or size, so the
   headline depends on this term.
-- vacant_coef, size_coef: shared (`a.conversion_vacant`, `a.conversion_log_size`).
-  They decide which parcels carry the city's building, not how much the reform adds.
+- vacant_coef, size_coef, land_coef: shared (`a.conversion_vacant`,
+  `a.conversion_log_size`, `a.conversion_log_land_psf`). They decide which parcels
+  carry the city's building, not how much the reform adds; the land term is held at
+  today's land value in both runs (a trait of the location, not a price the reform sets).
 - level: set so today's chances, times each parcel's units, add up to the units the
   city actually builds per year (`level_for`). A uniform error in rents, costs or
   cap rate moves every margin alike, which the level absorbs.
@@ -43,7 +50,10 @@ import pandas as pd
 
 from .assumptions import DEFAULT, Assumptions
 
-COVARIATES = ("vacant", "log_size")
+COVARIATES = ("vacant", "log_size", "log_land_psf")
+MIN_LOT_SQFT_FOR_PSF = 100.0
+"""Lots smaller than this (slivers, stacked condo records) are treated as this size when
+computing land value per square foot."""
 
 
 @dataclass(frozen=True)
@@ -66,16 +76,36 @@ def margin_points(roc, threshold: float, a: Assumptions = DEFAULT):
     return np.clip(m, lo, hi)
 
 
-def site_covariates(improvement_value, model_units) -> dict:
-    """The curve's site terms: vacant (no building) and log of model units (at least 1)."""
+def log_land_psf(land_value, lot_area_sqft) -> np.ndarray:
+    """log of land value per square foot of lot (lots under `MIN_LOT_SQFT_FOR_PSF` count
+    as that size; at least $0.50 a foot). Parcels missing either take the median of
+    the rest, so a gap neither raises nor lowers their chance."""
+    land = pd.to_numeric(pd.Series(land_value), errors="coerce").to_numpy("float64")
+    lot = pd.to_numeric(pd.Series(lot_area_sqft), errors="coerce").to_numpy("float64")
+    with np.errstate(invalid="ignore", divide="ignore"):
+        v = np.log(np.maximum(land / np.maximum(lot, MIN_LOT_SQFT_FOR_PSF), 0.5))
+    ok = np.isfinite(v)
+    return np.where(ok, v, np.median(v[ok]) if ok.any() else 0.0)
+
+
+def site_covariates(improvement_value, model_units, land_value=None, lot_area_sqft=None) -> dict:
+    """The curve's site terms: vacant (no building), log of net model units (at least 1)
+    and, given land value and lot area, log land value per square foot."""
     imp = pd.to_numeric(pd.Series(improvement_value), errors="coerce").fillna(0).to_numpy("float64")
     u = pd.to_numeric(pd.Series(model_units), errors="coerce").fillna(0).to_numpy("float64")
-    return {"vacant": (imp <= 0).astype("float64"), "log_size": np.log(np.maximum(u, 1.0))}
+    out = {"vacant": (imp <= 0).astype("float64"), "log_size": np.log(np.maximum(u, 1.0))}
+    if land_value is not None and lot_area_sqft is not None:
+        out["log_land_psf"] = log_land_psf(land_value, lot_area_sqft)
+    return out
 
 
 def site_offset(covariates: dict, a: Assumptions = DEFAULT) -> np.ndarray:
-    """vacant_coef x vacant + size_coef x log(units), from the shared coefficients."""
-    return a.conversion_vacant * covariates["vacant"] + a.conversion_log_size * covariates["log_size"]
+    """vacant_coef x vacant + size_coef x log(units) + land_coef x log(land $/sq ft),
+    from the shared coefficients (the land term only when it was computed)."""
+    off = a.conversion_vacant * covariates["vacant"] + a.conversion_log_size * covariates["log_size"]
+    if "log_land_psf" in covariates:
+        off = off + a.conversion_log_land_psf * covariates["log_land_psf"]
+    return off
 
 
 def fit_slope(margin_pts, model_units, built_units, years: float, clusters=None,
@@ -110,14 +140,29 @@ def fit_slope(margin_pts, model_units, built_units, years: float, clusters=None,
     X = np.column_stack([np.ones_like(m), m, C])
     theta = np.zeros(X.shape[1])
     theta[0] = math.log(y.sum() / e.sum())
+    log_e = np.log(e)
+
+    def loglik(t):
+        eta = log_e + X @ t
+        with np.errstate(over="ignore"):
+            return float((y * eta - np.exp(eta)).sum())
+
     try:
+        ll = loglik(theta)
         for _ in range(iterations):
             mu = e * np.exp(X @ theta)
             grad = X.T @ (y - mu)
             info = (X * mu[:, None]).T @ X
             step = np.linalg.solve(info, grad)
-            theta = theta + step
-            if np.abs(step).max() < 1e-12:
+            # Newton steps can overshoot with many terms and rare events; halve the
+            # step until the likelihood improves (it always does for a small enough step).
+            for _ in range(40):
+                new = loglik(theta + step)
+                if np.isfinite(new) and new >= ll - 1e-9:
+                    break
+                step = step / 2
+            theta, ll = theta + step, new
+            if np.abs(step).max() < 1e-10:
                 break
         else:
             return None  # did not converge

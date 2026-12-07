@@ -338,7 +338,8 @@ def time_backtest(parcels_then: pd.DataFrame, parcels_now: pd.DataFrame, rules: 
                     np.ones(len(cands)), cands["built"].astype("float64"), years,
                     clusters=clusters.to_numpy(),
                     covariates=site_covariates(cands["improvement_value"],
-                                               cands["units_baseline_net"]))
+                                               cands["units_baseline_net"],
+                                               cands["land_value"], cands["lot_area_sqft"]))
     q3["built_projects_on_candidates"] = n_projects
     q3["slope_fit"] = (dataclasses.asdict(fit) if fit is not None
                        and n_projects >= MIN_PROJECTS_FOR_SLOPE else None)

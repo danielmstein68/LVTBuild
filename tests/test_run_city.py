@@ -114,9 +114,11 @@ def test_units_per_year_from_the_conversion_curve():
     cal = r.calibration
     assert cal.built_per_year == pytest.approx(4)
     assert cal.conversion_slope == pytest.approx(0.31) and cal.conversion_weight_own == 0
-    # A is vacant with 30 model units: site offset = vacant term + size term x ln 30,
-    # which the level absorbs (one candidate, so the headline doesn't depend on it).
-    offset = BASE.conversion_vacant + BASE.conversion_log_size * math.log(30)
+    # A is vacant with 30 model units on land worth $300,000 / 10,000 sq ft = $30 a foot:
+    # site offset = vacant term + size term x ln 30 + land term x ln 30, which the level
+    # absorbs (one candidate, so the headline doesn't depend on it).
+    offset = (BASE.conversion_vacant + BASE.conversion_log_size * math.log(30)
+              + BASE.conversion_log_land_psf * math.log(30))
     assert cal.conversion_level == pytest.approx(math.log(4 / 30) + 0.31 * 0.59 - offset)
     base = r.units_per_year["base"]
     assert base.uncapped == pytest.approx(4 * (math.exp(0.31 * (0.59 + 0.306506)) - 1), rel=1e-4)

@@ -7,3 +7,5 @@ cities/*/data/
 data/cache/
 # Per-parcel model output: large (up to ~160 MB) and rebuilt by each city notebook
 cities/*/outputs/**/results.csv
+# Metro slope panel: ~10 MB, rebuilt by cities/metro/fit_slope.py
+cities/metro/outputs/panel.parquet

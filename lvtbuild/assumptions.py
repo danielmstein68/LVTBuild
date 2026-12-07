@@ -160,39 +160,44 @@ class Assumptions:
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""
 
     # Units per year: conversion curve (see conversion.py)
-    conversion_slope: float = 0.12
+    conversion_slope: float = 0.186
     """Shared slope of the conversion curve: log change in a parcel's yearly chance of
-    being built per percentage point of margin, holding vacancy and project size fixed
-    (0.12: each extra point makes building about 1.13x as likely). Random-effects pool
-    (conversion.pool_from_time_tests) of backtests over time, model on the 2021 roll vs
-    market-rate building since, fitted per parcel with project-clustered errors, each
-    under the zoning in force in 2021: Denver 0.17 (se 0.11, 238 built parcels; no
-    rezoning), Minneapolis 0.08 (0.18, 39; 2021 rules, window 2021-2025), St. Paul 0.13
-    (0.54, 19; 2021 rules, most rows inferred), Spokane 0.02 (0.22, 11; 2021 rules, map
-    rebuilt, window 2021-2024). Left out: Charlottesville, Cincinnati, Fort Collins (no
-    fit: 3-4 built projects on candidate parcels). Re-pool with
-    `python -m lvtbuild.conversion`."""
+    being built per percentage point of margin, holding vacancy, project size and land
+    value per square foot fixed (0.186: each extra point makes building about 1.2x as
+    likely). Fitted on the whole seven-county Twin Cities metro (lvtbuild.metro,
+    cities/metro/fit_slope.py): one observation per candidate parcel per year,
+    2021-2025, priced on that year's Met Council parcel roll, built = a new market-rate
+    5+ unit permit that year; city and year terms; errors clustered by parcel. 245,422
+    parcel-years in the 45 cities with building, 135 built. Without the land-value term
+    the slope is -0.02 (0.14): free rent data can't tell one block from the next, so the
+    margin counted expensive (sought-after) land only as a cost
+    (cities/metro/investigation.md). Earlier four-city pool of time backtests: 0.12
+    (0.086). Refit with `python fit_slope.py --refit` in cities/metro."""
 
-    conversion_slope_se: float = 0.086
-    """Standard error of the pooled shared slope (same pool, 4 cities)."""
+    conversion_slope_se: float = 0.117
+    """Standard error of the shared slope (metro fit, clustered by parcel)."""
 
     conversion_slope_between_city_sd: float = 0.15
-    """How much the true slope varies between cities (per point of margin). The pool's
-    own estimate is 0 with four cities, which only means four noisy estimates can't
-    measure it; 0.15 is a chosen floor until at least five cities qualify. Sets how far
-    a city's own estimate pulls away from the shared slope and most of the uncertainty
-    for a city without one (conversion.blended_se)."""
+    """How much the true slope varies between cities (per point of margin). Not
+    estimated: the metro fit has one slope, and splitting it is too noisy to tell (the
+    two core cities differ from the suburbs by -0.04, se 0.22). 0.15 is a chosen floor
+    carried over from the multi-city pool; it widens the range for a city without its
+    own estimate (conversion.blended_se). Minneapolis and St. Paul are in the fitted
+    sample, so a case could be made for 0."""
 
-    conversion_vacant: float = 0.80
+    conversion_vacant: float = 1.95
     """Shared conversion-curve term for vacant lots: log chance, vacant vs with a building
-    (0.80: about 2.2x as likely). Same pool: Denver 0.63 (0.20), Minneapolis 1.40 (0.44),
-    St. Paul 0.62 (0.59); Spokane none (every built parcel was vacant). Pooled se 0.23."""
+    (1.95: about 7x as likely). Metro fit, se 0.22. (Four-city pool before: 0.80.)"""
 
-    conversion_log_size: float = 0.48
-    """Shared conversion-curve term per log of the units the model fits on the lot (a lot
-    holding twice the units is about 1.4x as likely to be built). Same pool: Denver
-    0.32 (0.06), Minneapolis 0.42 (0.21), St. Paul 0.30 (0.29), Spokane 0.94 (0.21).
-    Pooled se 0.15."""
+    conversion_log_size: float = 0.87
+    """Shared conversion-curve term per log of the net new units the model fits on the lot
+    (a lot holding twice the units is about 1.8x as likely to be built). Metro fit,
+    se 0.05. (Four-city pool before: 0.48.)"""
+
+    conversion_log_land_psf: float = 0.73
+    """Shared conversion-curve term per log of assessed land value per square foot of lot:
+    how sought-after the location is (twice the land value a foot, about 1.7x as likely
+    to be built). Metro fit, se 0.09. Held at today's land value in both runs."""
 
     conversion_margin_bounds: tuple[float, float] = (-6.0, 4.0)
     """Margins (points of return on cost above the threshold) are clipped to these

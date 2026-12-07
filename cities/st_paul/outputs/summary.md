@@ -1,10 +1,10 @@
 # Saint Paul, MN: construction from a land value tax shift
 
-**Cost channel: about 19 extra units per year** (range 1–49 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 33 extra units per year** (range 0–70 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 665 units/year (does not bind).
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.13x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 492 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.20x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 492 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -12,11 +12,11 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 126,595 | 14,428 | 22.0 | 22.0 |
-| base costs | 46,333 | 25,493 | 19.4 | 19.4 |
-| hard costs +15% | 2,620 | 7,832 | 18.1 | 18.1 |
-| conversion slope -1 s.e. | 46,333 | 25,493 | 0.6 | 0.6 |
-| conversion slope +1 s.e. | 46,333 | 25,493 | 49.0 | 49.0 |
+| hard costs -15% | 126,595 | 14,428 | 42.7 | 42.7 |
+| base costs | 46,333 | 25,493 | 33.5 | 33.5 |
+| hard costs +15% | 2,620 | 7,832 | 28.5 | 28.5 |
+| conversion slope -1 s.e. | 46,333 | 25,493 | 0.4 | 0.4 |
+| conversion slope +1 s.e. | 46,333 | 25,493 | 70.3 | 70.3 |
 
 ## Calibration from the city's own recent building
 
@@ -25,7 +25,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - Largest recent project: 304 units (measured); no model project is larger
 - New buildings assessed at 0.47 x development cost (measured, 35 projects)
 - Rent level: 1.32 x the Zillow-based new-build rent ($1,669 -> $2,201), so that 50% of 48 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
-- Conversion curve: slope 0.12 ± 0.17 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 5 not housing, 3 exempt, 29 subsidized
 
 ## Parcels screened

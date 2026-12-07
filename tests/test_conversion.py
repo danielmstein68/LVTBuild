@@ -104,6 +104,22 @@ def test_site_terms_and_level():
     assert 30 * math.exp(lvl + off[0]) + 10 * math.exp(lvl) == pytest.approx(6)
 
 
+def test_land_value_term():
+    """Land $/sq ft: 300,000 / 10,000 = 30; 50,000 / 50 sq ft sliver counts as 100 sq ft
+    -> 500; missing lot area -> median of the others (30 and 500 -> exp of mean logs);
+    $0 land -> floor $0.50. Offset adds land_coef x log($/sq ft)."""
+    from lvtbuild.assumptions import Assumptions
+    from lvtbuild.conversion import log_land_psf, site_covariates, site_offset
+    v = log_land_psf([300_000, 50_000, 1_000, 0], [10_000, 50, None, 1_000])
+    med = float(np.median([math.log(30), math.log(500), math.log(0.5)]))
+    assert list(v) == pytest.approx([math.log(30), math.log(500), med, math.log(0.5)])
+    cov = site_covariates([0], [30], [300_000], [10_000])
+    a = Assumptions(conversion_vacant=0.7, conversion_log_size=0.5, conversion_log_land_psf=0.4)
+    assert site_offset(cov, a)[0] == pytest.approx(0.7 + 0.5 * math.log(30) + 0.4 * math.log(30))
+    # Without land value the term is left out, as before.
+    assert "log_land_psf" not in site_covariates([0], [30])
+
+
 def test_pooling_leaves_out_rezoned_and_thin_tests(tmp_path):
     import json
     from lvtbuild.conversion import pool_from_time_tests

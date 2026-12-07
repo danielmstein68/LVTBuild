@@ -420,10 +420,12 @@ def run_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfig,
     slope, slope_se = slope * a.responsiveness, slope_se * a.responsiveness
     base_res = priced_cases["base"]
     m_base = margin_points(base_res["roc_baseline"], a.roc_threshold, a)
-    # Site terms (vacant lot, size of today's model project at base costs) are traits
-    # of the parcel: the same for every case and both tax regimes.
+    # Site terms (vacant lot, size of today's model project at base costs, today's land
+    # value per square foot) are traits of the parcel: the same for every case and both
+    # tax regimes.
     offset_all = pd.Series(site_offset(site_covariates(
-        out.loc[base_res.index, "improvement_value"], base_res["units_baseline_net"]), a),
+        out.loc[base_res.index, "improvement_value"], base_res["units_baseline_net"],
+        out.loc[base_res.index, "land_value"], out.loc[base_res.index, "lot_area_sqft"]), a),
         index=base_res.index)
 
     def curve(res, s, lvl):
