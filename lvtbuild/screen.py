@@ -88,6 +88,8 @@ def _check(p, rules_by_zone, year, a, max_project_units=None):
     options = fit_options(rules, float(lot), parking_per_unit=ppu,
                           surface_sqft_per_space=a.surface_parking_sqft_per_space,
                           efficiency=a.efficiency, unit_size_sqft=a.unit_size_sqft,
+                          lot_width_ft=_dim(p.get("lot_width_ft")),
+                          lot_depth_ft=_dim(p.get("lot_depth_ft")),
                           max_units=max_project_units, a=a)
     if not options:
         return "no_fit", [], ppu
@@ -95,6 +97,15 @@ def _check(p, rules_by_zone, year, a, max_project_units=None):
     if not _underbuilt(p, capacity, a):
         return "not_underbuilt", options, ppu
     return pd.NA, options, ppu
+
+
+def _dim(v):
+    """A lot dimension in feet, or None (the fit then treats the lot as square)."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f > 0 and f == f else None
 
 
 def _is_true(v) -> bool:

@@ -324,3 +324,29 @@ def test_fees_per_unit_config():
     raw["market"]["fees_per_unit"] = {"value": 4400}
     with pytest.raises(ValueError, match="missing source"):
         parse_config(raw)
+
+
+def test_todays_market_second_estimate():
+    """G (40 units, 2020) and K (20 units, 2024), both in the modeled zone: ten-year pace
+    (40 + 20) / 10 = 6 a year, so the headline is 1.2815 x 6 / 4 = 1.92225 (it scales with
+    the pace). 2024-2025 pace: 20 / 2 = 10 a year, so at today's market the same curve
+    gives 1.92225 x 10 / 6 = 3.20375 (the cap, 8.33, doesn't bind). With G alone the
+    recent pace is 0 and so is the second estimate."""
+    from lvtbuild.report import todays_market, todays_market_lines
+    df = with_recent_project()
+    k = pd.DataFrame([{"parcel_id": "K", "land_value": 300_000, "improvement_value": 2_000_000,
+                       "zone_code": "MF", "is_exempt": False, "lot_area_sqft": 10_000.0,
+                       "year_built": 2024, "existing_units": 20, "is_condo": False}])
+    df = pd.concat([df, k], ignore_index=True)
+    df["is_exempt"] = df["is_exempt"].astype("boolean")
+    df["zone_code"] = df["zone_code"].astype("string")
+    r = run_city(df, RULES, CONFIG, COSTS, base=BASE)
+    cal = r.calibration
+    assert cal.modeled_per_year == pytest.approx(6) and cal.recent_modeled_per_year == pytest.approx(10)
+    assert cal.recent_years == (2024, 2025) and cal.recent_projects == 1
+    assert r.units_per_year["base"].annual == pytest.approx(1.92225, abs=1e-3)
+    t = todays_market(r)
+    assert t["annual"] == pytest.approx(1.92225 * 10 / 6, abs=1e-3)
+    assert "2024–2025" in todays_market_lines(r)[0]
+    t0 = todays_market(run_city(with_recent_project(), RULES, CONFIG, COSTS, base=BASE))
+    assert t0["recent_pace"] == 0 and t0["annual"] == 0

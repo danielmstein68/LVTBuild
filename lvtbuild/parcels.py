@@ -34,6 +34,39 @@ NOT_HOUSING = ("hotel", "motel", "nursing", "assisted", "care", "hospital")
 """`property_category` words marking buildings with units that are not apartments."""
 
 
+def lot_dimensions(gdf) -> pd.DataFrame:
+    """Lot width and depth in feet from each parcel polygon: the sides of its minimum
+    rotated rectangle (width the shorter), scaled by sqrt(lot area / rectangle area) so
+    width x depth equals the lot's area. Irregular lots are treated as the rectangle of
+    their own area and proportions. Non-polygon geometry (points) gets NaN, and the
+    prototype fit falls back to a square lot."""
+    import shapely
+    if gdf.crs is None:
+        raise ValueError("geometry has no CRS; can't measure lot dimensions")
+    metres = gdf.crs.is_projected and all(
+        (ax.unit_name or "").lower() in ("metre", "meter") for ax in gdf.crs.axis_info)
+    geom = gdf.geometry if metres else gdf.geometry.to_crs(gdf.estimate_utm_crs())
+    poly = geom.geom_type.isin(["Polygon", "MultiPolygon"]).to_numpy() & geom.notna().to_numpy()
+    width = np.full(len(geom), np.nan)
+    depth = np.full(len(geom), np.nan)
+    if poly.any():
+        g = geom[poly].to_numpy()
+        rect = shapely.oriented_envelope(g)
+        coords = [np.asarray(r.exterior.coords) if r.geom_type == "Polygon" else None for r in rect]
+        a = np.array([np.hypot(*(c[1] - c[0])) if c is not None else np.nan for c in coords])
+        b = np.array([np.hypot(*(c[2] - c[1])) if c is not None else np.nan for c in coords])
+        short, long_ = np.minimum(a, b), np.maximum(a, b)
+        area = shapely.area(g)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            k = np.sqrt(area / (short * long_))
+        ft = np.sqrt(SQFT_PER_SQM)
+        width[poly] = short * k * ft
+        depth[poly] = long_ * k * ft
+    ok = np.isfinite(width) & np.isfinite(depth) & (width > 0)
+    return pd.DataFrame({"lot_width_ft": np.where(ok, width, np.nan),
+                         "lot_depth_ft": np.where(ok, depth, np.nan)}, index=gdf.index)
+
+
 def lot_area_from_geometry(gdf) -> pd.Series:
     """Parcel area in square feet, measured in a local projected CRS."""
     if gdf.crs is None:
@@ -74,6 +107,10 @@ def standardize(raw: pd.DataFrame, fields: Mapping[str, Optional[str]]) -> pd.Da
 
     if hasattr(raw, "geometry") and "geometry" in raw:
         import geopandas as gpd
+        if raw.crs is not None and raw.geometry.notna().any():
+            dims = lot_dimensions(raw)
+            out["lot_width_ft"] = dims["lot_width_ft"]
+            out["lot_depth_ft"] = dims["lot_depth_ft"]
         out = gpd.GeoDataFrame(out, geometry=raw.geometry, crs=raw.crs)
         if out["lot_area_sqft"].isna().all():
             out["lot_area_sqft"] = lot_area_from_geometry(out)

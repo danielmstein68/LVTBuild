@@ -59,6 +59,7 @@ lvtbuild/
   parcels.py       The standard parcel table every city is converted to
   zoning.py        Zoning setup: schema, validation, parcel join, match report
   screen.py        Candidate parcels and the reason each other parcel is out
+  capacity.py      Developable capacity: zoned, existing and additional units; funnel to the reform
   prototypes.py    Walk-up, mid-rise, podium, high-rise; fitting them to a zoning envelope
   proforma.py      Hard cost, acquisition, NOI, return on cost; baseline vs reform
   taxes.py         Current and split-rate tax, caps, levies outside caps
@@ -67,6 +68,7 @@ lvtbuild/
   timetest.py      Backtest over time: model on an older roll vs what got built since
   history.py       The city's recent building: projects, pace, largest project
   permits.py       Met Council residential permit survey: download, match permits to parcels
+  metro.py         Metro-wide conversion-curve fit on the 2021-2025 regional parcel rolls
   land_release.py  Land release facts (descriptive)
   rents.py         Rent by neighborhood from Zillow ZIP-code rents (ACS block groups as fallback)
   inputs.py        National base hard costs

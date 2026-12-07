@@ -1,8 +1,10 @@
 # Saint Paul, MN: construction from a land value tax shift
 
-**Cost channel: about 33 extra units per year** (range 0–70 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 34 extra units per year** (range 0–70 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 665 units/year (does not bind).
+
+**At today's market: about 12 extra units per year** (range 0–26). In 2024–2025 the city permitted 180 market-rate units a year in the zones the model covers (6 projects), against 492 a year over the last ten years, the pace behind the headline above. Same curve and margins, level set to the recent pace. Few projects stand behind it, so read it as a low-market floor, not a forecast.
 
 Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.20x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 492 units a year. The headline is how much the reform raises those chances, times the units.
 
@@ -12,11 +14,33 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 126,595 | 14,428 | 42.7 | 42.7 |
-| base costs | 46,333 | 25,493 | 33.5 | 33.5 |
-| hard costs +15% | 2,620 | 7,832 | 28.5 | 28.5 |
-| conversion slope -1 s.e. | 46,333 | 25,493 | 0.4 | 0.4 |
-| conversion slope +1 s.e. | 46,333 | 25,493 | 70.3 | 70.3 |
+| hard costs -15% | 127,342 | 15,872 | 44.9 | 44.9 |
+| base costs | 51,018 | 22,777 | 33.6 | 33.6 |
+| hard costs +15% | 3,705 | 7,323 | 27.8 | 27.8 |
+| conversion slope -1 s.e. | 51,018 | 22,777 | 0.4 | 0.4 |
+| conversion slope +1 s.e. | 51,018 | 22,777 | 70.5 | 70.5 |
+
+## Developable capacity (zones that allow apartments by right)
+
+Zoning allows about **271,615 more homes** than are built today on developable parcels (481,853 zoned, 96,219 existing). Zoned capacity is the most units any model building fits within each parcel's zoning limits; by zone in `capacity_by_zone.csv`.
+
+| Parcels | Count | Zoned units | Existing units | Additional units |
+| --- | --- | --- | --- | --- |
+| Underbuilt (candidates) | 59,144 | 320,315 | 63,859 | 256,456 |
+| Built close to the limit | 10,325 | 161,538 | 31,884 | 15,159 |
+| Too small for any model building | 588 | 0 | 476 | 0 |
+
+Not counted as additional: 1,868 parcels built close to the limit whose units are unknown (mostly commercial buildings worth more than their land); zoning allows 116,933 units there.
+
+From capacity to building (units, net of homes replaced):
+
+- additional capacity: 271,615
+- on candidate (underbuilt) parcels: 256,456
+- feasible today: 51,018
+- newly feasible under the reform: 22,777
+
+Left out as not developable: 4,915 condo, 3,091 exempt, 3,029 subsidized, 887 recent construction, 55 no land value, 40 not housing parcels.
+1,346 parcels are in zones without by-right apartments (most: CA (494), I2 (471), RL (252), PD (66), VP (59)). Some allow a few homes per lot, which the model's apartment buildings don't size, so they aren't counted above.
 
 ## Calibration from the city's own recent building
 
@@ -24,7 +48,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 - Coverage of recent building (units): 100% in zones the model covers
 - Largest recent project: 304 units (measured); no model project is larger
 - New buildings assessed at 0.47 x development cost (measured, 35 projects)
-- Rent level: 1.32 x the Zillow-based new-build rent ($1,669 -> $2,201), so that 50% of 48 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
+- Rent level: 1.33 x the Zillow-based new-build rent ($1,669 -> $2,225), so that 50% of 48 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
 - Conversion curve: slope 0.19 ± 0.19 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 5 not housing, 3 exempt, 29 subsidized
 
@@ -32,7 +56,7 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Result | Parcels |
 | --- | --- |
-| candidate | 59,188 |
+| candidate | 59,144 |
 | no_zone | 1 |
 | zone_not_in_rules | 560 |
 | no_by_right_multifamily | 785 |
@@ -43,14 +67,14 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 | recent_construction | 887 |
 | no_lot_area | 0 |
 | no_land_value | 55 |
-| no_fit | 361 |
-| not_underbuilt | 10,508 |
+| no_fit | 588 |
+| not_underbuilt | 10,325 |
 
 ## Rents and parking (candidate parcels)
 
-- Rent: 97% by ZIP-code rent (Zillow ZORI), 3% by the city rent; median $2,214 per unit per month.
+- Rent: 97% by ZIP-code rent (Zillow ZORI), 3% by the city rent; median $2,237 per unit per month.
 - Parking: 0% of candidates' best projects need parking; 0 park on the surface ($10,000/space), 0 in structures ($33,300/space).
-- Stairs: 57,546 candidates' best projects are small enough for a single exit stair (up to 3 stories, 4 units a story), which frees about 194 sq ft a floor.
+- Stairs: 57,560 candidates' best projects are small enough for a single exit stair (up to 3 stories, 4 units a story), which frees about 194 sq ft a floor.
 
 ## Land release channel (descriptive, no unit estimate)
 

@@ -204,6 +204,14 @@ class Assumptions:
     bounds before the curve is applied, so the exponential curve isn't extrapolated
     far beyond where building was observed. Chosen value."""
 
+    recent_pace_years: int = 2
+    """Years of recent building behind the summary's second, labeled estimate "at today's
+    market". The headline is set to the city's pace over the last ten years (a normal
+    market); permits in both cities fell sharply after 2022 (Minneapolis: 2,343 market-rate
+    units a year in 2016-2022, 90 in 2024-2025), so the summary also shows the same curve
+    set to the last two years' pace. The headline scales exactly with the pace, so the
+    second estimate is the headline x (recent pace / ten-year pace). Chosen value."""
+
     responsiveness: float = 1.0
     """User slider: multiplies the conversion slope. Above 1, building responds more
     sharply to how well projects pencil (so the reform's effect is larger); below 1,

@@ -72,6 +72,9 @@ class CityCalibration:
     coverage: Optional[dict] = None      # recent building by zone status (history.coverage)
     estimated_unit_share: Optional[float] = None  # share of recent units that are estimates
     history_source: str = "assessor"     # permits (Met Council survey) or assessor (history.CityHistory)
+    recent_modeled_per_year: Optional[float] = None  # pace in modeled zones, last a.recent_pace_years
+    recent_projects: int = 0                          # market-rate projects behind that pace
+    recent_years: Optional[tuple] = None              # (first, last) year of that pace
 
     @property
     def modeled_per_year(self) -> Optional[float]:
@@ -200,6 +203,11 @@ def calibrate_city(parcels: pd.DataFrame, rules: pd.DataFrame, config: CityConfi
     """`calibrate`, plus coverage and the rent level (need the zoning rules, taxes and rents)."""
     cal = calibrate(parcels, config, base_costs, a)
     cal.coverage = coverage(city_history(parcels, config.year).projects, rules)
+    recent = city_history(parcels, config.year, window_years=a.recent_pace_years).projects
+    cal.recent_modeled_per_year = coverage(recent, rules, window_years=a.recent_pace_years)[
+        "modeled_per_year"]
+    cal.recent_projects = int(len(recent))
+    cal.recent_years = (config.year - a.recent_pace_years, config.year - 1)
     if cal.rent_factor is None:
         if zip_rents is not None and zip_rents.reference is None:
             zip_rents = zip_rents.for_city(parcels)

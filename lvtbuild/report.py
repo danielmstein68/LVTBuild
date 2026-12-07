@@ -13,6 +13,9 @@ Files in `outdir` (normally `cities/<city>/outputs/`):
 
 import math
 from pathlib import Path
+from typing import Optional
+
+from .capacity import capacity_by_zone, summarize_capacity
 
 import matplotlib
 
@@ -70,6 +73,81 @@ def planned_lines(result: CityResult) -> list[str]:
             "project, so the model can't size projects there. This second estimate assumes building "
             "in them responds to the reform like building in the zones the model covers, and is "
             "capped by the same evidence ceiling.", ""]
+
+
+def todays_market(result: CityResult) -> Optional[dict]:
+    """The second, labeled estimate: the same curve with its level set to the city's pace
+    over the last `recent_pace_years` instead of ten years. Every parcel's chance scales
+    with the level, so extra units scale by recent pace / ten-year pace (then capped by the
+    same evidence ceiling). None when either pace is missing."""
+    cal, a = result.calibration, result.assumptions
+    pace, recent = cal.modeled_per_year, cal.recent_modeled_per_year
+    if not pace or recent is None or not math.isfinite(result.units_per_year["base"].annual):
+        return None
+    ratio = recent / pace
+
+    def scaled(u):
+        v = u.uncapped * ratio
+        return min(v, u.cap) if u.cap is not None and math.isfinite(u.cap) else v
+
+    vals = {k: scaled(u) for k, u in result.units_per_year.items()}
+    return {"annual": vals["base"], "low": min(vals.values()), "high": max(vals.values()),
+            "recent_pace": recent, "pace": pace, "ratio": ratio,
+            "years": cal.recent_years,
+            "projects": cal.recent_projects}
+
+
+def todays_market_lines(result: CityResult) -> list[str]:
+    t = todays_market(result)
+    if t is None:
+        return []
+    y0, y1 = t["years"]
+    return [f"**At today's market: about {t['annual']:,.0f} extra units per year** "
+            f"(range {t['low']:,.0f}–{t['high']:,.0f}). In {y0}–{y1} the city permitted "
+            f"{t['recent_pace']:,.0f} market-rate units a year in the zones the model covers "
+            f"({t['projects']} projects), against {t['pace']:,.0f} a year over the last ten years, "
+            "the pace behind the headline above. Same curve and margins, level set to the "
+            "recent pace. Few projects stand behind it, so read it as a low-market floor, "
+            "not a forecast.", ""]
+
+
+CAPACITY_GROUPS = {"candidate": "Underbuilt (candidates)",
+                   "built_near_limit": "Built close to the limit",
+                   "too_small": "Too small for any model building"}
+
+
+def capacity_lines(result: CityResult) -> list[str]:
+    """The developable-capacity section: zoned, existing and additional units in zones
+    that allow apartments by right, and the funnel to the reform's newly feasible units."""
+    c = summarize_capacity(result.parcels)
+    lines = ["", "## Developable capacity (zones that allow apartments by right)", "",
+             f"Zoning allows about **{c['additional_units']:,.0f} more homes** than are built "
+             f"today on developable parcels ({c['zoned_units']:,.0f} zoned, "
+             f"{c['existing_units']:,.0f} existing). Zoned capacity is the most units any model "
+             "building fits within each parcel's zoning limits; by zone in `capacity_by_zone.csv`.",
+             "", "| Parcels | Count | Zoned units | Existing units | Additional units |",
+             "| --- | --- | --- | --- | --- |"]
+    for k, label in CAPACITY_GROUPS.items():
+        g = c["groups"][k]
+        lines.append(f"| {label} | {g['parcels']:,} | {g['zoned_units']:,.0f} | "
+                     f"{g['existing_units']:,.0f} | {g['additional_units']:,.0f} |")
+    u = c["near_limit_units_unknown"]
+    if u["parcels"]:
+        lines += ["", f"Not counted as additional: {u['parcels']:,} parcels built close to the limit "
+                  f"whose units are unknown (mostly commercial buildings worth more than their "
+                  f"land); zoning allows {u['zoned_units']:,.0f} units there."]
+    lines += ["", "From capacity to building (units, net of homes replaced):", ""]
+    lines += [f"- {k}: {v:,.0f}" for k, v in c["funnel"].items()]
+    nd = c["not_developable_parcels"]
+    if nd:
+        lines += ["", "Left out as not developable: " + ", ".join(
+            f"{v:,} {k.replace('_', ' ')}" for k, v in nd.items()) + " parcels."]
+    if c["outside_apartment_zones_parcels"]:
+        top = ", ".join(f"{z} ({n:,})" for z, n in c["outside_top_zones"].items())
+        lines += [f"{c['outside_apartment_zones_parcels']:,} parcels are in zones without "
+                  f"by-right apartments (most: {top}). Some allow a few homes per lot, which "
+                  "the model's apartment buildings don't size, so they aren't counted above."]
+    return lines
 
 
 def curve_line(result: CityResult) -> str:
@@ -201,6 +279,7 @@ def write_outputs(result: CityResult, config: CityConfig, outdir: Path) -> Path:
 
     table = pd.DataFrame(result.parcels.drop(columns="geometry", errors="ignore"))
     table.to_csv(outdir / "results.csv", index=False)
+    capacity_by_zone(result.parcels).to_csv(outdir / "capacity_by_zone.csv", index=False)
     (outdir / "summary.md").write_text(summary_markdown(result, config), encoding="utf-8")
 
     _units_chart(result, config, outdir / "units_per_year.png")
@@ -231,6 +310,7 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         cap_line,
         "",
         *planned_lines(result),
+        *todays_market_lines(result),
         method_line(result),
         "",
         "The range covers two uncertainties. Costs: the same curve at hard costs ±15% "
@@ -248,6 +328,7 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
     for case, upy in result.units_per_year.items():
         lines.append(f"| {CASE_LABELS[case]} | {result.baseline_stock.get(case, result.baseline_stock["base"]):,.0f} | "
                      f"{upy.stock:,.0f} | {upy.uncapped:,.1f} | {upy.annual:,.1f} |")
+    lines += capacity_lines(result)
     cal = result.calibration
     lines += [
         "",

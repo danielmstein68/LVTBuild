@@ -108,3 +108,51 @@ def test_overlay_replaces_base_zone():
     assert list(out["zone_code"]) == ["PUD", "RS-3"]
     assert list(out["base_zone_code"]) == ["RS-3", "RS-3"]
     assert list(out["zone_source"]) == ["overlay", "spatial"]
+
+
+def _lot(width_ft, depth_ft, angle=0.0):
+    """A width x depth (feet) rectangle in UTM metres, rotated by `angle` degrees."""
+    from shapely import affinity
+    m = 0.3048
+    return affinity.rotate(box(500_000, 4_980_000, 500_000 + width_ft * m, 4_980_000 + depth_ft * m),
+                           angle, origin="centroid")
+
+
+def test_lot_dimensions_from_polygons():
+    """A 40 x 128 ft lot, upright and rotated 30 degrees: width 40, depth 128. An L-shaped
+    lot (100 x 100 ft with a 50 x 50 corner cut out, 7,500 sq ft): its rectangle is
+    100 x 100, scaled by sqrt(7,500 / 10,000) -> 86.6 x 86.6. A point gets NaN."""
+    from shapely.geometry import Polygon
+    from lvtbuild.parcels import lot_dimensions
+    m = 0.3048
+    x0, y0 = 500_000, 4_980_000
+    ell = Polygon([(x0, y0), (x0 + 100 * m, y0), (x0 + 100 * m, y0 + 50 * m), (x0 + 50 * m, y0 + 50 * m),
+                   (x0 + 50 * m, y0 + 100 * m), (x0, y0 + 100 * m)])
+    g = gpd.GeoDataFrame(geometry=[_lot(40, 128), _lot(40, 128, 30), ell,
+                                   gpd.points_from_xy([x0], [y0])[0]], crs=26915)
+    d = lot_dimensions(g)
+    assert d["lot_width_ft"].iloc[0] == pytest.approx(40, rel=1e-6)
+    assert d["lot_depth_ft"].iloc[1] == pytest.approx(128, rel=1e-4)  # GEOS rounding on rotation
+    assert d["lot_width_ft"].iloc[2] == pytest.approx(86.6025, rel=1e-4)
+    assert d.iloc[3].isna().all()
+
+
+def test_standardize_adds_lot_dimensions():
+    raw = gpd.GeoDataFrame({"pid": ["a"], "lv": [1.0], "iv": [0.0]},
+                           geometry=[_lot(40, 128)], crs=26915)
+    out = standardize(raw, {"parcel_id": "pid", "land_value": "lv", "improvement_value": "iv"})
+    assert out["lot_width_ft"].iloc[0] == pytest.approx(40, rel=1e-6)
+    assert out["lot_area_sqft"].iloc[0] == pytest.approx(5_120, rel=1e-6)
+
+
+def test_narrow_lot_fits_fewer_units_than_a_square_one():
+    """5,120 sq ft, 10 ft setbacks all round, 35 ft height (walk-up at most).
+    Square (71.55 ft): inside 51.55^2 = 2,657.8; walk-up gross 7,973; one stair,
+    efficiency 0.82 + 194 / 2,657.8 = 0.893 -> 8 units.
+    40 x 128 ft: inside 20 x 108 = 2,160; gross 6,480; efficiency capped at 0.90 -> 7."""
+    rules = pd.DataFrame([{"zone_code": "MF", "multifamily_allowed": "by-right", "max_height_ft": 35,
+                           "front_setback_ft": 10, "side_setback_ft": 10, "rear_setback_ft": 10}])
+    square = P(lot_area_sqft=5_120)
+    narrow = P(parcel_id="y", lot_area_sqft=5_120, lot_width_ft=40.0, lot_depth_ft=128.0)
+    s = screen(pd.DataFrame([square, narrow]), rules, 2026).set_index("parcel_id")
+    assert s.loc["x", "capacity_units"] == 8 and s.loc["y", "capacity_units"] == 7
