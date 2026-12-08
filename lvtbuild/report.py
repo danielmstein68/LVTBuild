@@ -322,10 +322,10 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         method_line(result),
         "",
         "The range covers two uncertainties. Costs: the same curve at hard costs ±15% "
-        "(lower costs raise every parcel's chance of building, so the reform's boost is "
-        "larger too). The conversion slope: how sharply building responds to margin, ±1 "
-        "standard error of its estimate; while the slope comes from few backtests, this is "
-        "the larger of the two.",
+        "(this can move the reform's boost either way: cheaper building raises every "
+        "parcel's chance of being built, but the curve stops rising 4 points above the "
+        "threshold). The conversion slope: how sharply building responds to margin, ±1 "
+        "standard error of its estimate; the larger of the two.",
         "",
         "## By cost case (units net of homes replaced)",
         "",

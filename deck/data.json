@@ -1,0 +1,820 @@
+{
+ "cities": {
+  "minneapolis": {
+   "units_per_year": 247.0,
+   "range": [
+    117.0,
+    398.0
+   ],
+   "todays_market": 13.0,
+   "todays_market_range": [
+    6.0,
+    20.0
+   ],
+   "recent_pace": 90.0,
+   "ten_year_pace": 1760.0,
+   "evidence_ceiling": 1081.0,
+   "additional_capacity": 460621.0,
+   "on_candidates": 452901.0,
+   "feasible_today": 145991.0,
+   "newly_feasible": 45772.0,
+   "small_homes": 127255.0,
+   "small_home_lots": 66839.0,
+   "rent_factor": 1.25,
+   "zillow_rent": 1924.0,
+   "calibrated_rent": 2405.0,
+   "rent_projects": 160.0,
+   "assessed_ratio": 0.52,
+   "tax_current": 18.99,
+   "tax_land": 39.78,
+   "tax_buildings": 9.94,
+   "release_parcels": 23256.0,
+   "release_vacant": 2077.0,
+   "release_median_pct": 0.91,
+   "cost_cases": {
+    "hard costs -15%": [
+     259591.0,
+     34880.0,
+     200.4,
+     200.4
+    ],
+    "base costs": [
+     145991.0,
+     45772.0,
+     247.3,
+     247.3
+    ],
+    "hard costs +15%": [
+     49797.0,
+     27165.0,
+     301.0,
+     301.0
+    ],
+    "conversion slope -1 s.e.": [
+     145991.0,
+     45772.0,
+     117.1,
+     117.1
+    ],
+    "conversion slope +1 s.e.": [
+     145991.0,
+     45772.0,
+     398.4,
+     398.4
+    ]
+   },
+   "slope_text": "0.17 \u00b1 0.18",
+   "name": "Minneapolis",
+   "cap_rate": 0.0475,
+   "split": {
+    "total": 247.28643147083227,
+    "bigger": 117.04236546088671,
+    "more": 130.24406600994556,
+    "by_building": {
+     "high-rise": 114.2,
+     "podium": 56.2,
+     "walk-up": 37.4,
+     "mid-rise": 31.2,
+     "low-rise": 8.3
+    }
+   },
+   "backtest": {
+    "projects": 178,
+    "in_by_right_zone": 0.9382022471910112,
+    "fit": 0.898876404494382,
+    "model_to_actual_units": 0.9101788355519699,
+    "permit_units_per_year": 2516.1
+   },
+   "map": {
+    "parcels_with_gain": 879,
+    "matched": 23312
+   }
+  },
+  "st_paul": {
+   "units_per_year": 33.0,
+   "range": [
+    1.0,
+    71.0
+   ],
+   "todays_market": 12.0,
+   "todays_market_range": [
+    0.0,
+    26.0
+   ],
+   "recent_pace": 180.0,
+   "ten_year_pace": 492.0,
+   "evidence_ceiling": 665.0,
+   "additional_capacity": 287580.0,
+   "on_candidates": 272421.0,
+   "feasible_today": 54803.0,
+   "newly_feasible": 30269.0,
+   "small_homes": 0.0,
+   "small_home_lots": 0.0,
+   "rent_factor": 1.39,
+   "zillow_rent": 1669.0,
+   "calibrated_rent": 2317.0,
+   "rent_projects": 48.0,
+   "assessed_ratio": 0.51,
+   "tax_current": 20.97,
+   "tax_land": 51.69,
+   "tax_buildings": 12.92,
+   "release_parcels": 4916.0,
+   "release_vacant": 2373.0,
+   "release_median_pct": 3.07,
+   "cost_cases": {
+    "hard costs -15%": [
+     144840.0,
+     20058.0,
+     51.8,
+     51.8
+    ],
+    "base costs": [
+     54803.0,
+     30269.0,
+     33.3,
+     33.3
+    ],
+    "hard costs +15%": [
+     2705.0,
+     10499.0,
+     28.5,
+     28.5
+    ],
+    "conversion slope -1 s.e.": [
+     54803.0,
+     30269.0,
+     1.0,
+     1.0
+    ],
+    "conversion slope +1 s.e.": [
+     54803.0,
+     30269.0,
+     71.2,
+     71.2
+    ]
+   },
+   "slope_text": "0.17 \u00b1 0.18",
+   "name": "St. Paul",
+   "cap_rate": 0.0475,
+   "split": {
+    "total": 33.29977988230947,
+    "bigger": 1.0434156518129742,
+    "more": 32.2563642304965,
+    "by_building": {
+     "walk-up": 22.2,
+     "low-rise": 9.0,
+     "mid-rise": 1.8,
+     "podium": 0.3
+    }
+   },
+   "backtest": {
+    "projects": 54,
+    "in_by_right_zone": 1.0,
+    "fit": 0.8888888888888888,
+    "model_to_actual_units": 1.0166666666666666,
+    "permit_units_per_year": 814.0
+   },
+   "map": {
+    "parcels_with_gain": 377,
+    "matched": 59341
+   }
+  }
+ },
+ "costs_local": {
+  "wood walk-up": 232,
+  "wood frame": 244,
+  "wood over concrete podium": 249,
+  "concrete": 262
+ },
+ "costs_old_minneapolis": {
+  "wood walk-up": 224,
+  "wood frame": 263,
+  "wood over concrete podium": 304,
+  "concrete": 381
+ },
+ "metro_fit": {
+  "slope": 0.16834942879849069,
+  "se": 0.10317485348425551,
+  "observations": 275499,
+  "built": 152,
+  "cities": 47
+ },
+ "oos": {
+  "2021-2022_to_2023-2025": {
+   "train_years": [
+    2021,
+    2022
+   ],
+   "test_years": [
+    2023,
+    2024,
+    2025
+   ],
+   "train": {
+    "parcel_years": 51257,
+    "built": 88,
+    "cities": 36
+   },
+   "test": {
+    "parcel_years": 206230,
+    "built": 40,
+    "built_in_cities_without_training_building": 24
+   },
+   "slope_train": {
+    "slope": -0.03688650284071395,
+    "se": 0.14405507599502546
+   },
+   "loglik_full_minus_no_margin": -0.6348215676650852,
+   "loglik_diff_90pct": [
+    -1.0317685051960612,
+    -0.22265034315781482
+   ],
+   "top10_capture": {
+    "full": 0.8,
+    "no_margin": 0.8
+   },
+   "top20_capture": {
+    "full": 0.875,
+    "no_margin": 0.875
+   },
+   "top10_capture_diff_90pct": [
+    0.0,
+    0.0
+   ],
+   "by_margin_band": [
+    {
+     "band": "(-100, -2]",
+     "parcel_years": 36923,
+     "actual": 0.0,
+     "full": 1.39,
+     "no_margin": 1.32
+    },
+    {
+     "band": "(-2, -1]",
+     "parcel_years": 81448,
+     "actual": 6.0,
+     "full": 6.94,
+     "no_margin": 6.71
+    },
+    {
+     "band": "(-1, 0]",
+     "parcel_years": 69886,
+     "actual": 10.0,
+     "full": 14.99,
+     "no_margin": 14.91
+    },
+    {
+     "band": "(0, 1]",
+     "parcel_years": 13986,
+     "actual": 12.0,
+     "full": 12.97,
+     "no_margin": 13.13
+    },
+    {
+     "band": "(1, 100]",
+     "parcel_years": 3987,
+     "actual": 12.0,
+     "full": 3.71,
+     "no_margin": 3.94
+    }
+   ],
+   "by_area": [
+    {
+     "area": "Minneapolis",
+     "parcel_years": 29821,
+     "actual": 12.0,
+     "full": 14.24,
+     "no_margin": 14.16
+    },
+    {
+     "area": "St. Paul",
+     "parcel_years": 151328,
+     "actual": 5.0,
+     "full": 3.33,
+     "no_margin": 3.28
+    },
+    {
+     "area": "suburbs",
+     "parcel_years": 25081,
+     "actual": 23.0,
+     "full": 22.42,
+     "no_margin": 22.56
+    }
+   ]
+  },
+  "2021-2023_to_2024-2025": {
+   "train_years": [
+    2021,
+    2022,
+    2023
+   ],
+   "test_years": [
+    2024,
+    2025
+   ],
+   "train": {
+    "parcel_years": 79081,
+    "built": 106,
+    "cities": 42
+   },
+   "test": {
+    "parcel_years": 182605,
+    "built": 36,
+    "built_in_cities_without_training_building": 10
+   },
+   "slope_train": {
+    "slope": 0.037676531172787624,
+    "se": 0.12872043763580604
+   },
+   "loglik_full_minus_no_margin": 0.39435135608587757,
+   "loglik_diff_90pct": [
+    0.07554557592172058,
+    0.7150712724764312
+   ],
+   "top10_capture": {
+    "full": 0.8333333333333334,
+    "no_margin": 0.8611111111111112
+   },
+   "top20_capture": {
+    "full": 0.8611111111111112,
+    "no_margin": 0.8611111111111112
+   },
+   "top10_capture_diff_90pct": [
+    -0.07151567944250878,
+    0.0
+   ],
+   "by_margin_band": [
+    {
+     "band": "(-100, -2]",
+     "parcel_years": 35951,
+     "actual": 0.0,
+     "full": 1.26,
+     "no_margin": 1.34
+    },
+    {
+     "band": "(-2, -1]",
+     "parcel_years": 76018,
+     "actual": 5.0,
+     "full": 5.69,
+     "no_margin": 5.9
+    },
+    {
+     "band": "(-1, 0]",
+     "parcel_years": 55785,
+     "actual": 11.0,
+     "full": 13.01,
+     "no_margin": 13.07
+    },
+    {
+     "band": "(0, 1]",
+     "parcel_years": 11518,
+     "actual": 12.0,
+     "full": 11.81,
+     "no_margin": 11.67
+    },
+    {
+     "band": "(1, 100]",
+     "parcel_years": 3333,
+     "actual": 8.0,
+     "full": 4.23,
+     "no_margin": 4.01
+    }
+   ],
+   "by_area": [
+    {
+     "area": "Minneapolis",
+     "parcel_years": 26879,
+     "actual": 8.0,
+     "full": 12.73,
+     "no_margin": 12.82
+    },
+    {
+     "area": "St. Paul",
+     "parcel_years": 136996,
+     "actual": 5.0,
+     "full": 2.49,
+     "no_margin": 2.54
+    },
+    {
+     "area": "suburbs",
+     "parcel_years": 18730,
+     "actual": 23.0,
+     "full": 20.78,
+     "no_margin": 20.64
+    }
+   ]
+  }
+ },
+ "robust_curve": [
+  {
+   "variant": "base",
+   "slope": 0.168,
+   "se": 0.103,
+   "built": 152,
+   "observations": 275499,
+   "cities": 47,
+   "vacant": 1.96,
+   "log_size": 0.81,
+   "log_land_psf": 0.63
+  },
+  {
+   "variant": "without 2021",
+   "slope": 0.205,
+   "se": 0.122,
+   "built": 113,
+   "observations": 241782,
+   "cities": 41,
+   "vacant": 2.06,
+   "log_size": 0.82,
+   "log_land_psf": 0.64
+  },
+  {
+   "variant": "without 2022",
+   "slope": 0.233,
+   "se": 0.125,
+   "built": 103,
+   "observations": 236458,
+   "cities": 37,
+   "vacant": 2.14,
+   "log_size": 0.78,
+   "log_land_psf": 0.63
+  },
+  {
+   "variant": "without 2023",
+   "slope": 0.172,
+   "se": 0.109,
+   "built": 134,
+   "observations": 245664,
+   "cities": 44,
+   "vacant": 1.93,
+   "log_size": 0.8,
+   "log_land_psf": 0.68
+  },
+  {
+   "variant": "without 2024",
+   "slope": 0.158,
+   "se": 0.113,
+   "built": 131,
+   "observations": 176308,
+   "cities": 45,
+   "vacant": 1.86,
+   "log_size": 0.84,
+   "log_land_psf": 0.64
+  },
+  {
+   "variant": "without 2025",
+   "slope": 0.083,
+   "se": 0.114,
+   "built": 127,
+   "observations": 175732,
+   "cities": 45,
+   "vacant": 1.89,
+   "log_size": 0.81,
+   "log_land_psf": 0.56
+  },
+  {
+   "variant": "suburbs only",
+   "slope": 0.335,
+   "se": 0.183,
+   "built": 106,
+   "observations": 59894,
+   "cities": 45,
+   "vacant": 2.59,
+   "log_size": 1.08,
+   "log_land_psf": 1.16
+  },
+  {
+   "variant": "Minneapolis and St. Paul only",
+   "slope": 0.116,
+   "se": 0.124,
+   "built": 46,
+   "observations": 215605,
+   "cities": 2,
+   "vacant": 1.12,
+   "log_size": 0.52,
+   "log_land_psf": 0.28
+  },
+  {
+   "variant": "block-group rents",
+   "slope": 0.003,
+   "se": 0.075,
+   "built": 152,
+   "observations": 275499,
+   "cities": 47,
+   "vacant": 2.0,
+   "log_size": 0.82,
+   "log_land_psf": 0.61
+  },
+  {
+   "variant": "one flat rent per city",
+   "slope": 0.925,
+   "se": 0.358,
+   "built": 152,
+   "observations": 275499,
+   "cities": 47,
+   "vacant": 1.81,
+   "log_size": 0.81,
+   "log_land_psf": 0.79
+  },
+  {
+   "variant": "no land-value term",
+   "slope": 0.003,
+   "se": 0.113,
+   "built": 152,
+   "observations": 275499,
+   "cities": 47,
+   "vacant": 1.89,
+   "log_size": 0.7
+  },
+  {
+   "variant": "lots with a building only",
+   "slope": 0.293,
+   "se": 0.142,
+   "built": 50,
+   "observations": 221628,
+   "cities": 17,
+   "log_size": 0.68,
+   "log_land_psf": 0.53
+  }
+ ],
+ "robust_city": [
+  {
+   "city": "minneapolis",
+   "variant": "base",
+   "units_per_year": 247.3,
+   "range": [
+    117.1,
+    398.4
+   ],
+   "todays_market": 12.6,
+   "rent_factor": 1.25,
+   "newly_feasible": 45772.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "national costs x HUD index",
+   "units_per_year": 138.6,
+   "range": [
+    23.8,
+    265.1
+   ],
+   "todays_market": 7.1,
+   "rent_factor": 1.196,
+   "newly_feasible": 38932.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "theta 0",
+   "units_per_year": 251.8,
+   "range": [
+    145.7,
+    376.4
+   ],
+   "todays_market": 12.9,
+   "rent_factor": 1.25,
+   "newly_feasible": 44064.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "theta 1",
+   "units_per_year": 251.0,
+   "range": [
+    98.1,
+    428.1
+   ],
+   "todays_market": 12.8,
+   "rent_factor": 1.25,
+   "newly_feasible": 46991.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "cap rate -0.25 pt",
+   "units_per_year": 247.2,
+   "range": [
+    115.7,
+    399.9
+   ],
+   "todays_market": 12.6,
+   "rent_factor": 1.204,
+   "newly_feasible": 47587.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "cap rate +0.25 pt",
+   "units_per_year": 240.1,
+   "range": [
+    110.4,
+    390.8
+   ],
+   "todays_market": 12.3,
+   "rent_factor": 1.297,
+   "newly_feasible": 43972.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "underbuilt cutoff 1.0x",
+   "units_per_year": 245.1,
+   "range": [
+    114.6,
+    396.8
+   ],
+   "todays_market": 12.5,
+   "rent_factor": 1.25,
+   "newly_feasible": 43417.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "slope 0.083 (without 2025)",
+   "units_per_year": 180.3,
+   "range": [
+    111.6,
+    264.1
+   ],
+   "todays_market": 9.2,
+   "rent_factor": 1.25,
+   "newly_feasible": 45772.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "slope 0.233 (without 2022)",
+   "units_per_year": 300.0,
+   "range": [
+    117.1,
+    518.3
+   ],
+   "todays_market": 15.3,
+   "rent_factor": 1.25,
+   "newly_feasible": 45772.0
+  },
+  {
+   "city": "minneapolis",
+   "variant": "slope 0.003 (block-group rents)",
+   "units_per_year": 119.4,
+   "range": [
+    42.4,
+    223.2
+   ],
+   "todays_market": 6.1,
+   "rent_factor": 1.25,
+   "newly_feasible": 45772.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "base",
+   "units_per_year": 33.3,
+   "range": [
+    1.0,
+    71.2
+   ],
+   "todays_market": 12.2,
+   "rent_factor": 1.388,
+   "newly_feasible": 30269.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "national costs x HUD index",
+   "units_per_year": 30.1,
+   "range": [
+    0.4,
+    64.8
+   ],
+   "todays_market": 11.0,
+   "rent_factor": 1.333,
+   "newly_feasible": 26153.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "theta 0",
+   "units_per_year": 29.1,
+   "range": [
+    2.8,
+    59.7
+   ],
+   "todays_market": 10.6,
+   "rent_factor": 1.388,
+   "newly_feasible": 28022.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "theta 1",
+   "units_per_year": 38.5,
+   "range": [
+    0.4,
+    83.6
+   ],
+   "todays_market": 14.0,
+   "rent_factor": 1.388,
+   "newly_feasible": 31611.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "cap rate -0.25 pt",
+   "units_per_year": 33.4,
+   "range": [
+    1.1,
+    71.4
+   ],
+   "todays_market": 12.2,
+   "rent_factor": 1.338,
+   "newly_feasible": 31861.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "cap rate +0.25 pt",
+   "units_per_year": 33.2,
+   "range": [
+    1.0,
+    71.0
+   ],
+   "todays_market": 12.1,
+   "rent_factor": 1.438,
+   "newly_feasible": 29062.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "underbuilt cutoff 1.0x",
+   "units_per_year": 33.5,
+   "range": [
+    1.1,
+    71.6
+   ],
+   "todays_market": 12.2,
+   "rent_factor": 1.388,
+   "newly_feasible": 26475.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "slope 0.083 (without 2025)",
+   "units_per_year": 16.7,
+   "range": [
+    1.0,
+    34.3
+   ],
+   "todays_market": 6.1,
+   "rent_factor": 1.388,
+   "newly_feasible": 30269.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "slope 0.233 (without 2022)",
+   "units_per_year": 46.5,
+   "range": [
+    1.0,
+    101.4
+   ],
+   "todays_market": 17.0,
+   "rent_factor": 1.388,
+   "newly_feasible": 30269.0
+  },
+  {
+   "city": "st_paul",
+   "variant": "slope 0.003 (block-group rents)",
+   "units_per_year": 1.6,
+   "range": [
+    1.0,
+    11.1
+   ],
+   "todays_market": 0.6,
+   "rent_factor": 1.388,
+   "newly_feasible": 30269.0
+  }
+ ],
+ "rent_holdout": [
+  {
+   "city": "minneapolis",
+   "all_projects_factor": 1.25,
+   "cohorts": {
+    "2016-2020": {
+     "projects": 103,
+     "factor": 1.231,
+     "at_bound": false,
+     "share_of_2021-2025_penciling_at_this_factor": 0.40350877192982454
+    },
+    "2021-2025": {
+     "projects": 57,
+     "factor": 1.295,
+     "at_bound": false,
+     "share_of_2016-2020_penciling_at_this_factor": 0.5436893203883495
+    }
+   }
+  },
+  {
+   "city": "st_paul",
+   "all_projects_factor": 1.388,
+   "cohorts": {
+    "2016-2020": {
+     "projects": 27,
+     "factor": 1.385,
+     "at_bound": false,
+     "share_of_2021-2025_penciling_at_this_factor": 0.42857142857142855
+    },
+    "2021-2025": {
+     "projects": 21,
+     "factor": 1.396,
+     "at_bound": false,
+     "share_of_2016-2020_penciling_at_this_factor": 0.5185185185185185
+    }
+   }
+  }
+ ]
+}

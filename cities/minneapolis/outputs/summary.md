@@ -8,7 +8,7 @@ Evidence ceiling: 1,081 units/year (does not bind).
 
 Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.18x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 1,760 units a year. The headline is how much the reform raises those chances, times the units.
 
-The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
+The range covers two uncertainties. Costs: the same curve at hard costs ±15% (this can move the reform's boost either way: cheaper building raises every parcel's chance of being built, but the curve stops rising 4 points above the threshold). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; the larger of the two.
 
 ## By cost case (units net of homes replaced)
 

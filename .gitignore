@@ -9,3 +9,4 @@ data/cache/
 cities/*/outputs/**/results.csv
 # Metro slope panel: ~10 MB, rebuilt by cities/metro/fit_slope.py
 cities/metro/outputs/panel.parquet
+deck/node_modules/
