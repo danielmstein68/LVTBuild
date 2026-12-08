@@ -11,13 +11,13 @@
     "share_in_by_right_zone": 1.0,
     "share_fit": 0.8888888888888888,
     "share_feasible": 0.4444444444444444,
-    "share_feasible_low_cost": 0.7962962962962963,
+    "share_feasible_low_cost": 0.8148148148148148,
     "median_model_to_actual_units": 1.0166666666666666,
     "roc_baseline": {
-      "p10": 0.04891435414442614,
-      "p50": 0.05750234332484656,
-      "p90": 0.06389287776943538,
-      "max": 0.06555135259521803
+      "p10": 0.048802756571863413,
+      "p50": 0.05733733241517285,
+      "p90": 0.06352225665178839,
+      "max": 0.0652271597734247
     },
     "exclude_reasons": {
       "candidate": 48,
@@ -27,17 +27,17 @@
   "calibration": {
     "candidates": 59341,
     "candidate_roc_baseline": {
-      "p10": 0.040372908259160505,
-      "p50": 0.04637889164155163,
-      "p90": 0.057343270127967874,
-      "max": 0.07682746304396065
+      "p10": 0.040486809460759936,
+      "p50": 0.046405074031373936,
+      "p90": 0.05741844005101217,
+      "max": 0.07647222193180761
     },
-    "baseline_feasible_parcels": 5728,
-    "baseline_feasible_units": 56526.0,
+    "baseline_feasible_parcels": 5827,
+    "baseline_feasible_units": 54803.0,
     "actual_units_per_year": 491.6,
-    "annual_conversion": 0.008696882850369741,
-    "implied_build_out_years": 114.98372660699756,
-    "rent_factor": 1.333,
+    "annual_conversion": 0.008970311844242103,
+    "implied_build_out_years": 111.47884458909684,
+    "rent_factor": 1.388,
     "rent_source": "measured",
     "rent_projects": 48
   }

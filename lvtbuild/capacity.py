@@ -13,11 +13,12 @@ the reform's effect describe the same buildings:
   buildings worth more than their land, additional capacity isn't counted: they're
   reported by count and zoned units only, since zero homes there doesn't mean room to build.
 
-Zones that allow apartment buildings by right are sized with the prototypes. Zones
-that allow only a few homes per lot (rules column `homes_per_lot_by_right`, e.g.
-Minneapolis's UN1: up to three) are sized separately as small-home capacity: that many
-homes less those on the lot, on residential lots that aren't exempt or condo units.
-Other zones are counted, not sized.
+Zones that allow apartment buildings by right are sized with the prototypes. Where a
+zone allows a few homes per lot (rules column `homes_per_lot_by_right`, e.g.
+Minneapolis's urban neighborhood districts: up to three), lots that can't take an
+apartment building (the zone doesn't allow one, or none fits the lot) are sized
+separately as small-home capacity: that many homes less those on the lot, on lots that
+aren't exempt or condo units. Other zones are counted, not sized.
 
 The funnel ties capacity to the other two outputs: additional capacity -> on
 candidate (underbuilt) parcels -> feasible today -> newly feasible under the reform.
@@ -63,8 +64,9 @@ def parcel_capacity(parcels: pd.DataFrame) -> pd.DataFrame:
 
 
 def small_homes(parcels: pd.DataFrame, rules: pd.DataFrame) -> dict:
-    """Homes allowed by right on lots in zones without by-right apartment buildings, from
-    the rules' `homes_per_lot_by_right`: per lot, that many less the homes on it today,
+    """Homes allowed by right on lots that can't take an apartment building (the zone
+    doesn't allow one, or no prototype fits the lot), from the rules'
+    `homes_per_lot_by_right`: per lot, that many less the homes on it today,
     never below zero. Exempt parcels, condo units and lots whose homes are unknown but
     hold a building (usually commercial) are left out."""
     if rules is None or "homes_per_lot_by_right" not in rules:
@@ -80,7 +82,7 @@ def small_homes(parcels: pd.DataFrame, rules: pd.DataFrame) -> dict:
                       if c in parcels else pd.Series(False, index=parcels.index))
     units = _num(parcels.get("existing_units", pd.Series(pd.NA, index=parcels.index)))
     built = _num(parcels.get("improvement_value", pd.Series(0, index=parcels.index))).fillna(0) > 0
-    ok = (reason.eq("no_by_right_multifamily").fillna(False) & allowed.notna()
+    ok = (reason.isin(["no_by_right_multifamily", "no_fit"]).fillna(False) & allowed.notna()
           & ~flag("is_exempt") & ~flag("is_condo") & ~(units.isna() & built))
     add = (allowed - units.fillna(0)).clip(lower=0).where(ok, 0.0)
     return {"zones": int(per.size), "parcels": int(ok.sum()),

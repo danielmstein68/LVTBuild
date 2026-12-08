@@ -1,12 +1,12 @@
 # Saint Paul, MN: construction from a land value tax shift
 
-**Cost channel: about 37 extra units per year** (range 5–73 across hard costs ±15% and the conversion slope ±1 standard error).
+**Cost channel: about 33 extra units per year** (range 1–71 across hard costs ±15% and the conversion slope ±1 standard error).
 
 Evidence ceiling: 665 units/year (does not bind).
 
-**At today's market: about 14 extra units per year** (range 2–27). In 2024–2025 the city permitted 180 market-rate units a year in the zones the model covers (6 projects), against 492 a year over the last ten years, the pace behind the headline above. Same curve and margins, level set to the recent pace. Few projects stand behind it, so read it as a low-market floor, not a forecast.
+**At today's market: about 12 extra units per year** (range 0–26). In 2024–2025 the city permitted 180 market-rate units a year in the zones the model covers (6 projects), against 492 a year over the last ten years, the pace behind the headline above. Same curve and margins, level set to the recent pace. Few projects stand behind it, so read it as a low-market floor, not a forecast.
 
-Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.23x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 492 units a year. The headline is how much the reform raises those chances, times the units.
+Method: every candidate parcel gets a yearly chance of being built that rises with how well its best project pencils (each extra point of return on cost makes building 1.18x as likely), set so that today the chances add up to the city's actual pace in the zones the model covers, 492 units a year. The headline is how much the reform raises those chances, times the units.
 
 The range covers two uncertainties. Costs: the same curve at hard costs ±15% (lower costs raise every parcel's chance of building, so the reform's boost is larger too). The conversion slope: how sharply building responds to margin, ±1 standard error of its estimate; while the slope comes from few backtests, this is the larger of the two.
 
@@ -14,11 +14,11 @@ The range covers two uncertainties. Costs: the same curve at hard costs ±15% (l
 
 | Case | Feasible today | Newly feasible | Extra units per year (uncapped) | Units per year |
 | --- | --- | --- | --- | --- |
-| hard costs -15% | 140,563 | 16,838 | 51.0 | 51.0 |
-| base costs | 56,526 | 26,153 | 37.5 | 37.5 |
-| hard costs +15% | 4,010 | 9,009 | 30.5 | 30.5 |
-| conversion slope -1 s.e. | 56,526 | 26,153 | 5.0 | 5.0 |
-| conversion slope +1 s.e. | 56,526 | 26,153 | 72.7 | 72.7 |
+| hard costs -15% | 144,840 | 20,058 | 51.8 | 51.8 |
+| base costs | 54,803 | 30,269 | 33.3 | 33.3 |
+| hard costs +15% | 2,705 | 10,499 | 28.5 | 28.5 |
+| conversion slope -1 s.e. | 54,803 | 30,269 | 1.0 | 1.0 |
+| conversion slope +1 s.e. | 54,803 | 30,269 | 71.2 | 71.2 |
 
 ## Developable capacity (zones that allow apartments by right)
 
@@ -36,8 +36,8 @@ From capacity to building (units, net of homes replaced):
 
 - additional capacity: 287,580
 - on candidate (underbuilt) parcels: 272,421
-- feasible today: 56,526
-- newly feasible under the reform: 26,153
+- feasible today: 54,803
+- newly feasible under the reform: 30,269
 
 Left out as not developable: 4,915 condo, 3,091 exempt, 3,029 subsidized, 887 recent construction, 55 no land value, 40 not housing parcels.
 1,346 parcels are in zones without by-right apartments (most: CA (494), I2 (471), RL (252), PD (66), VP (59)). Some allow a few homes per lot, which the model's apartment buildings don't size, so they aren't counted above.
@@ -47,9 +47,9 @@ Left out as not developable: 4,915 condo, 3,091 exempt, 3,029 subsidized, 887 re
 - Market-rate units permitted per year (last 10 years, Met Council permit survey): 492, of which 492 in zones the model covers (the pace the headline is set to)
 - Coverage of recent building (units): 100% in zones the model covers
 - Largest recent project: 304 units (measured); no model project is larger
-- New buildings assessed at 0.47 x development cost (measured, 35 projects)
-- Rent level: 1.33 x the Zillow-based new-build rent ($1,669 -> $2,225), so that 50% of 48 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
-- Conversion curve: slope 0.21 ± 0.18 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
+- New buildings assessed at 0.51 x development cost (measured, 35 projects)
+- Rent level: 1.39 x the Zillow-based new-build rent ($1,669 -> $2,317), so that 50% of 48 recent market-rate projects, re-run as vacant lots, pencil today. The factor is far from 1: rents, costs or the cap rate may be off, or recent projects had help the data doesn't show (abatements, subsidy)
+- Conversion curve: slope 0.17 ± 0.18 per point of margin (shared slope; no city estimate; responsiveness 1), level set to the city's pace
 - Recent projects left out as not market-rate: 5 not housing, 3 exempt, 29 subsidized
 
 ## Parcels screened
@@ -72,9 +72,9 @@ Left out as not developable: 4,915 condo, 3,091 exempt, 3,029 subsidized, 887 re
 
 ## Rents and parking (candidate parcels)
 
-- Rent: 97% by ZIP-code rent (Zillow ZORI), 3% by the city rent; median $2,237 per unit per month.
+- Rent: 97% by ZIP-code rent (Zillow ZORI), 3% by the city rent; median $2,330 per unit per month.
 - Parking: 0% of candidates' best projects need parking; 0 park on the surface ($10,000/space), 0 in structures ($33,300/space).
-- Stairs: 57,606 candidates' best projects are small enough for a single exit stair (up to 3 stories, 4 units a story), which frees about 194 sq ft a floor.
+- Stairs: 57,591 candidates' best projects are small enough for a single exit stair (up to 3 stories, 4 units a story), which frees about 194 sq ft a floor.
 
 ## Land release channel (descriptive, no unit estimate)
 
@@ -95,11 +95,12 @@ Left out as not developable: 4,915 condo, 3,091 exempt, 3,029 subsidized, 887 re
 | reform_ratio | 4 | UNREVIEWED: LVTShift cities/st_paul/model.ipynb, tc_land_improvement_ratio = 4 (full-bill split of tax capacity under HF 1342). LVTBuild applies the ratio to market value within each tax class (class_millage), keeping today's differences between classes, with one revenue-neutral factor across all taxable parcels. |
 | abatement_share | 0 | UNREVIEWED: St. Paul has no routine property tax abatement for market-rate apartments (no MFTE/CRA-type program); public help comes through TIF (which redirects the tax but does not reduce the owner's bill) and class 4d(1) affordable rates. Measured: non-TIF, non-4d apartment parcels pay a median 20.97 per $1,000 of pay-2026 market value, the full class 4a rate (Ramsey County parcel layer, TotalTax1 / EMVTotal1). Buildings with 4d units or in a TIF district are flagged is_subsidized and left out of the backtest. |
 | rent_per_unit_month | 1,669 | UNREVIEWED: Zillow ZORI all homes (smoothed), Saint Paul MN city series, October 2026 = $1,517.52 (files.zillowstatic.com/research/public_csvs/zori/City_zori_uc_sfrcondomfr_sm_month.csv, downloaded 2026-11-24) x 1.10 new-construction premium (Census SOMA Q4 2025 median asking rent of new apartments / US ZORI all homes; data/defaults/fix_round_research.md) = $1,669. Round 1 used ACS B25111 built-2020+ median gross rent ($1,626), which includes subsidized units. |
-| cost_index | 1.16 | UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, walk-up 2-BR housing cost cap $184,987 / median of 388 localities = 1.160 (data/defaults/hud_cost_index.csv, HUD TDC file page 53). |
-| cost_index_elevator | 1.161 | UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, elevator 2-BR housing cost cap $218,893 / median of 388 localities = 1.161 (data/defaults/hud_cost_index.csv, page 53). |
+| cost_index | 0.985 | Hard costs are local (cost_file: Street Level Advisors' 2024 Minneapolis inclusionary zoning review, brought to 2026), priced for Minneapolis; Saint Paul relative to Minneapolis from HUD 2024 Total Development Cost limits, walk-up 2-BR housing cost cap $184,987 / $187,845 = 0.985 (data/defaults/hud_cost_index.csv, page 53). |
+| cost_index_elevator | 0.992 | Saint Paul relative to Minneapolis (cost_file), HUD 2024 TDC limits, elevator 2-BR housing cost cap $218,893 / $220,722 = 0.992 (data/defaults/hud_cost_index.csv, page 53). |
 | union_factor | 1 | UNREVIEWED: no prevailing wage on private market-rate housing assumed. St. Paul applies prevailing wage to projects with city financial assistance, which the model does not price. |
 | fees_per_unit | 3,685 | UNREVIEWED: development fees on each new unit = Metropolitan Council sewer availability charge $2,485 (2026 rate, one SAC per apartment unit; metrocouncil.org 2026 Rates and Fees; SAC Procedure Manual Jan 2026; the 20% apartment discount the manual describes is not applied) + St. Paul parkland dedication fee in lieu of land $1,200 per new unit (Ord. 15-27, 2015, stpaul.gov parkland dedication summary; the last figure found, likely outdated). St. Paul's own sewer/water availability charges were not found and are not included. SAC credits for units demolished on site are not modeled. See docs/minnesota_development_law.md. |
 | cap_rate | 0.0475 | UNREVIEWED: rule 1 (Northmarq, Class A figure; stated as a range, so its low end). Northmarq Market Insights Q2 2026, Minneapolis-St. Paul multifamily (latest; no Q3 2026 report found on 2026-11-24), p.4: 'The average cap rate in 2026 is 5.3%, with Class A assets trading in the high-4% to mid-5% range' (p.1: 'Class A acquisitions in the high-4% to mid-5% range'). Low end 'high-4%' read as 4.75% (https://www.northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-Minneapolis.pdf). Round 1 used the 5.3% all-class average. |
 | housing_units | 1.331e+05 | UNREVIEWED: ACS 2020-2024 5-year B25001_001 total housing units, St. Paul city, MN (place 2758000): 133,051 (MOE +/-991), from Census summary file acsdt5y2024-b25001.dat. |
+| cost_file | data/twin_cities/base_costs.csv | hard costs by construction type; sources in the file |
 
 Sliders: θ = 0.5, responsiveness = 1. Feasibility threshold (for reporting) = 5.8% return on cost.

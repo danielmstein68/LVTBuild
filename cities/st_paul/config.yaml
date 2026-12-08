@@ -2,6 +2,7 @@ city: st_paul
 name: Saint Paul, MN
 lvtshift_city: st_paul
 year: 2026
+cost_file: data/twin_cities/base_costs.csv  # local hard costs (2024 Minneapolis study, in 2026 dollars)
 
 taxes:
   # Per $1,000 of market value on a new market-rate apartment building (Minnesota class 4a).
@@ -98,17 +99,17 @@ market:
       construction and extraction mean hourly wage: metro $37.82 / U.S. $31.42 = 1.2037
       (https://www.bls.gov/regions/midwest/news-release/2026/occupationalemploymentandwages_minneapolis_20260729.htm).
   cost_index:
-    value: 1.160
+    value: 0.985
     source: >-
-      UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, walk-up 2-BR
-      housing cost cap $184,987 / median of 388 localities = 1.160
-      (data/defaults/hud_cost_index.csv, HUD TDC file page 53).
+      Hard costs are local (cost_file: Street Level Advisors' 2024 Minneapolis inclusionary
+      zoning review, brought to 2026), priced for Minneapolis; Saint Paul relative to
+      Minneapolis from HUD 2024 Total Development Cost limits, walk-up 2-BR housing cost cap
+      $184,987 / $187,845 = 0.985 (data/defaults/hud_cost_index.csv, page 53).
   cost_index_elevator:
-    value: 1.161
+    value: 0.992
     source: >-
-      UNREVIEWED: HUD 2024 Total Development Cost limits, Saint Paul locality, elevator 2-BR
-      housing cost cap $218,893 / median of 388 localities = 1.161
-      (data/defaults/hud_cost_index.csv, page 53).
+      Saint Paul relative to Minneapolis (cost_file), HUD 2024 TDC limits, elevator 2-BR
+      housing cost cap $218,893 / $220,722 = 0.992 (data/defaults/hud_cost_index.csv, page 53).
   union_factor:
     value: 1.0
     source: >-

@@ -69,18 +69,22 @@ def test_small_homes_in_zones_without_apartments():
       L: condo unit                    -> left out
       M: shop, homes unknown           -> left out (building, units unknown)
       N: triplex in zone SF (no limit) -> not counted
-    Total 6 more homes on 3 lots."""
+      O: house in apartment zone MF, lot too small for apartments (no_fit) -> 2 more
+      P: house in MF that fits apartments (a candidate)                  -> not counted
+    Total 8 more homes on 4 lots."""
     from lvtbuild.capacity import small_homes
     p = pd.DataFrame({
-        "exclude_reason": ["no_by_right_multifamily"] * 7,
-        "zone_code": ["LOW"] * 6 + ["SF"],
-        "existing_units": [1, 2, pd.NA, pd.NA, 1, pd.NA, 3],
-        "improvement_value": [200_000, 300_000, 0, 900_000, 150_000, 400_000, 350_000],
-        "is_exempt": [False, False, False, True, False, False, False],
-        "is_condo": [False, False, False, False, True, False, False],
+        "exclude_reason": ["no_by_right_multifamily"] * 7 + ["no_fit", pd.NA],
+        "zone_code": ["LOW"] * 6 + ["SF", "MF", "MF"],
+        "existing_units": [1, 2, pd.NA, pd.NA, 1, pd.NA, 3, 1, 1],
+        "improvement_value": [200_000, 300_000, 0, 900_000, 150_000, 400_000, 350_000,
+                              200_000, 200_000],
+        "is_exempt": [False, False, False, True, False, False, False, False, False],
+        "is_condo": [False, False, False, False, True, False, False, False, False],
     })
-    rules = pd.DataFrame({"zone_code": ["LOW", "SF"], "multifamily_allowed": ["no", "no"],
-                          "homes_per_lot_by_right": [3, None]})
+    rules = pd.DataFrame({"zone_code": ["LOW", "SF", "MF"],
+                          "multifamily_allowed": ["no", "no", "by-right"],
+                          "homes_per_lot_by_right": [3, None, 3]})
     s = small_homes(p, rules)
-    assert (s["parcels"], s["additional_homes"]) == (3, 6.0)
+    assert (s["parcels"], s["additional_homes"]) == (4, 8.0)
     assert small_homes(p, rules.drop(columns="homes_per_lot_by_right"))["additional_homes"] == 0

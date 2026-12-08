@@ -54,6 +54,13 @@ PRIMARY = {
     "TR1": ("Transportation", "no", "Residential uses not allowed."),
 }
 UN_RM = {"UN1", "UN2", "UN3", "RM1", "RM2", "RM3"}
+# 545.990(a): in UN3, residential mixed-use (RM), commercial mixed-use (CM) and downtown
+# (DT) districts a building of 4+ units is permitted on any lot of record, whatever its
+# area or width; elsewhere (UN2, PR, TR) the Table 540-16 minimum applies.
+LOT_OF_RECORD_4PLUS = {"UN3", "RM1", "RM2", "RM3", "CM1", "CM2", "CM3", "CM4", "DT1", "DT2"}
+# 545.990(a) and Table 545-1: single-, two- and three-family dwellings are permitted in
+# the urban neighborhood and residential mixed-use districts on any lot of record.
+THREE_HOMES = {"UN1", "UN2", "UN3", "RM1", "RM2", "RM3"}
 
 # Built form overlay districts. Per district:
 # height_ft, stories (Table 540-6; base, before premiums of Table 540-9),
@@ -114,6 +121,12 @@ def rule_row(code: str) -> dict:
                      f"common lot or PUD (540.740), not modelled.")
     if not unrm:
         notes.append("Mixed-use buildings may be exempt from lot dimension minimums (540.720(d)).")
+    if lu in LOT_OF_RECORD_4PLUS:
+        notes.append(f"No minimum lot area: 4+ units are permitted on any existing lot of record "
+                     f"(545.990(a)); Table 540-16's {minlot:,} sq ft applies only to new lots.")
+    if lu in THREE_HOMES and mf != "no":
+        notes.append("Lots too small for an apartment building may still hold up to three homes "
+                     "(545.990(a), Table 545-1).")
     return {
         "zone_code": code,
         "zone_name": f"{lu_name} / {name}",
@@ -127,11 +140,11 @@ def rule_row(code: str) -> dict:
         "rear_setback_ft": side if unrm else 0,
         "min_lot_area_per_unit_sqft": None,
         "max_density_du_per_acre": None,
-        "min_lot_size_sqft": minlot if mf != "no" else None,
+        "min_lot_size_sqft": minlot if mf != "no" and lu not in LOT_OF_RECORD_4PLUS else None,
         "parking_per_unit": 0,
-        # Homes allowed by right where apartment buildings aren't (UN1: single-, two- and
-        # three-family dwellings permitted, 4+ units not listed).
-        "homes_per_lot_by_right": 3 if lu == "UN1" else None,
+        # Homes allowed by right where apartment buildings aren't (UN1: 4+ units not listed)
+        # or don't fit the lot (UN2-RM3): single-, two- and three-family dwellings.
+        "homes_per_lot_by_right": 3 if lu in THREE_HOMES else None,
         "source_section": SECTIONS,
         "source_url": f"{CODE_PDF} ; {BF_HANDBOOK} ; {LU_HANDBOOK}",
         "notes": "UNREVIEWED: " + " ".join(notes),

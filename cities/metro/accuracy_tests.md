@@ -117,3 +117,113 @@ still near zero, so the steeper slope in the slow market (test 1) stands.
 
 Still lost: about 36 built parcels with no assessed values yet (new plats, created
 right before building), and about 25 that the roll already shows under construction.
+
+## Test 1 again, on local hard costs (2026-12-08)
+
+Two pricing changes, then a full rebuild of the panel: hard costs from the 2024
+Minneapolis study (`data/twin_cities/base_costs.csv`, `data/twin_cities/costs_research.md`),
+and Minneapolis's lot-of-record rule (545.990: 4+ units allowed on any existing lot in
+UN3, RM, CM and DT, so no minimum lot area there; this changes only the 2024-2025 rolls).
+Full fit: slope 0.168 (0.103), vacant 1.96, log net units 0.81, log land $/sq ft 0.63,
+public land -0.78 (0.41); 275,499 parcel-years, 152 built.
+
+| | Train 2021-2022, test 2023-2025 | Train 2021-2023, test 2024-2025 |
+|---|---|---|
+| Test permits | 40 (24 more in cities with no training building) | 36 (10 more) |
+| Training slope | -0.04 (0.14) | 0.04 (0.13) |
+| Log-likelihood, full minus no-margin | **-0.63 (90%: -1.03 to -0.22)** | **+0.39 (90%: +0.08 to +0.72)** |
+| Permits on top 10% of predicted parcels | 80% vs 80% | 83% vs 86% |
+
+**Mixed.** Margin helps predict 2024-2025 from 2021-2023 but slightly hurts predicting
+2023-2025 from 2021-2022, where the training slope is about zero (slightly negative).
+On the old national costs both splits passed. The costs were not chosen by this test:
+they rest on local evidence, and the test is reported as it came out.
+
+In both splits the few parcels whose best project clears the threshold by more than a
+point got far more building than any version of the curve predicts (12 permits against
+about 4 in the first split, 8 against 4 in the second): building does respond at the
+top of the margin range, more sharply than the fitted exponential allows.
+
+## Robustness of the slope (2026-12-08)
+
+Same panel, refit under other reasonable choices (`robustness_curve.py`,
+`outputs/robustness_curve.json`):
+
+| Variant | Slope (se) | Built |
+|---|---|---|
+| Base | 0.168 (0.103) | 152 |
+| Leave one year out | 0.083 (without 2025) to 0.233 (without 2022) | 103-134 |
+| Suburbs only | 0.335 (0.183) | 106 |
+| Minneapolis and St. Paul only | 0.116 (0.124) | 46 |
+| Block-group rents (ACS) instead of ZIP rents | 0.003 (0.075) | 152 |
+| One flat rent per city | 0.925 (0.358) | 152 |
+| No land-value term | 0.003 (0.113) | 152 |
+| Lots with a building only | 0.293 (0.142) | 50 |
+
+The slope holds up across years and places: positive when any one year is left out,
+for the suburbs alone and for the two cities alone. It does not hold up across ways of
+measuring location. With finer rents (block group) it falls to about zero; with no land
+term, also zero; with one flat rent per city, where the land term carries all location,
+it rises to 0.93. How location is split between rents and land value decides how much
+of the margin's variation is "this site is profitable" and how much is "this is a good
+place", and that split is the biggest uncertainty in the headline, larger than the
+slope's standard error.
+
+## Rent holdout again, on local hard costs (2026-12-08)
+
+`cities/rent_holdout.py`, same split by permit year:
+
+| | Factor, 2016-2020 projects | Factor, 2021-2025 projects | Held-out share penciling |
+|---|---|---|---|
+| Minneapolis (103 / 57 projects) | 1.231 | 1.295 | 40% of 2021-2025; 54% of 2016-2020 |
+| St. Paul (27 / 21 projects) | 1.385 | 1.396 | 43% of 2021-2025; 52% of 2016-2020 |
+
+**Passes** by the same standard as before: the held-out shares land near half. The
+Minneapolis factors are further apart than on national costs (0.06 against 0.02), the
+newer projects needing a little more rent.
+
+The factors rose with the local costs (1.19 -> 1.25, 1.33 -> 1.39) rather than falling:
+walk-ups cost 4% more than before while taller buildings cost less, and new buildings'
+assessed value is measured against the 5-story type, which got cheaper, so the assessed
+ratio rose (0.49 -> 0.52, 0.47 -> 0.51) and walk-ups carry more tax. Most recent
+projects are small, so they pencil a little worse.
+
+## Robustness of the headline (2026-12-08)
+
+`cities/robustness.py`, `cities/robustness.json`. Each variant changes one choice and
+recalibrates the rest as the model always does. Units per year (normal market / today's
+market):
+
+| Variant | Minneapolis | St. Paul |
+|---|---|---|
+| Base | 247 / 13 | 33 / 12 |
+| National costs x HUD index (curve held at the local-cost fit) | 139 / 7 | 30 / 11 |
+| Capitalization share 0 / 1 (base 0.5) | 252 / 251 | 29 / 39 |
+| Cap rate -0.25 / +0.25 point | 247 / 240 | 33 / 33 |
+| Underbuilt cutoff 1.0x land value (base 1.5x) | 245 | 34 |
+| Slope 0.083 (fit without 2025) | 180 / 9 | 17 / 6 |
+| Slope 0.233 (fit without 2022) | 300 / 15 | 47 / 17 |
+| Slope 0.003 (fit with block-group rents) | 119 / 6 | 2 / 1 |
+
+- Capitalization share, cap rate and the underbuilt cutoff barely move either city.
+- Hard costs and the slope do. The slope's spread across reasonable fits (robustness of
+  the slope, above) is the main uncertainty.
+- **Two parts of the headline.** The reform raises a parcel's chance of being built
+  (this part scales with the slope) and changes which project pencils best, often a
+  bigger one (this part doesn't depend on the slope). At a slope of about zero only the
+  second is left: 119 of Minneapolis's 247 units a year, but under 2 of St. Paul's 33.
+  Minneapolis's estimate is half insensitive to the slope; St. Paul's rests on it almost
+  entirely.
+
+## Known limitations (2026-12-08)
+
+- About 36 built parcels on new plats (no assessed value yet) are missing from the fit.
+- The curve is fit on 2021-2025 only; earlier Met Council rolls would need a data request.
+- The reform is a 4:1 land/building split; the 2025-26 bills' form (uniform rates on
+  tax capacity and land value) matches it within 1% for apartments but taxes
+  single-family land more (docs/tax_split_check.md). The 2027 bill text isn't out.
+- Hard costs come from a Minneapolis study, applied to St. Paul with HUD's ratio; no
+  St. Paul project budgets could be read.
+- The slope's size depends on how location is split between rents and land value.
+- The cost-attribution check (`cities/attribution_check.py`, test 3) predates the local
+  costs; the headline robustness above supersedes it.

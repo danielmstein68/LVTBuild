@@ -12,8 +12,8 @@ Zoning by year:
   today's (Ord 23-43, H1/H2, took effect 2023-11-26).
 - Every other city: Met Council planned land use (lvtbuild.metro.plu_zone).
 
-Inputs held at the template (Minneapolis config): hard costs (HUD cost indexes), cap
-rate and threshold. Fees: the Met Council SAC only ($2,485 a unit), since park
+Inputs held at the template (Minneapolis config): hard costs (its cost_file, the 2024
+Minneapolis study in 2026 dollars, for every city), cap rate and threshold. Fees: the Met Council SAC only ($2,485 a unit), since park
 dedication varies by city. Assessed-to-cost: 0.48, between the two cities' measured
 ratios (0.49 Minneapolis, 0.47 St. Paul). Each city's tax rate on a new apartment is
 its own median observed apartment bill per $1,000 in that year's roll.
@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "cities" / "minneapolis"))
 from lvtbuild import metro  # noqa: E402
 from lvtbuild.assumptions import DEFAULT  # noqa: E402
 from lvtbuild.config import Sourced, load_config  # noqa: E402
-from lvtbuild.inputs import load_base_costs  # noqa: E402
+from lvtbuild.inputs import costs_for  # noqa: E402
 from lvtbuild.permits import fetch_permits  # noqa: E402
 from lvtbuild.rents import fetch_zip_rents  # noqa: E402
 from lvtbuild.run import assumptions_for  # noqa: E402
@@ -131,7 +131,7 @@ def main():
     template = load_config("minneapolis")
     template = dataclasses.replace(template, fees_per_unit=Sourced(SAC, "Met Council SAC 2026"))
     a = assumptions_for(template)
-    costs = load_base_costs()
+    costs = costs_for(template)
     bg_rents, bg_shapes = block_groups()
 
     panels, facts = [], []

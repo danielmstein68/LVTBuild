@@ -1,0 +1,132 @@
+[
+ {
+  "variant": "base",
+  "slope": 0.168,
+  "se": 0.103,
+  "built": 152,
+  "observations": 275499,
+  "cities": 47,
+  "vacant": 1.96,
+  "log_size": 0.81,
+  "log_land_psf": 0.63
+ },
+ {
+  "variant": "without 2021",
+  "slope": 0.205,
+  "se": 0.122,
+  "built": 113,
+  "observations": 241782,
+  "cities": 41,
+  "vacant": 2.06,
+  "log_size": 0.82,
+  "log_land_psf": 0.64
+ },
+ {
+  "variant": "without 2022",
+  "slope": 0.233,
+  "se": 0.125,
+  "built": 103,
+  "observations": 236458,
+  "cities": 37,
+  "vacant": 2.14,
+  "log_size": 0.78,
+  "log_land_psf": 0.63
+ },
+ {
+  "variant": "without 2023",
+  "slope": 0.172,
+  "se": 0.109,
+  "built": 134,
+  "observations": 245664,
+  "cities": 44,
+  "vacant": 1.93,
+  "log_size": 0.8,
+  "log_land_psf": 0.68
+ },
+ {
+  "variant": "without 2024",
+  "slope": 0.158,
+  "se": 0.113,
+  "built": 131,
+  "observations": 176308,
+  "cities": 45,
+  "vacant": 1.86,
+  "log_size": 0.84,
+  "log_land_psf": 0.64
+ },
+ {
+  "variant": "without 2025",
+  "slope": 0.083,
+  "se": 0.114,
+  "built": 127,
+  "observations": 175732,
+  "cities": 45,
+  "vacant": 1.89,
+  "log_size": 0.81,
+  "log_land_psf": 0.56
+ },
+ {
+  "variant": "suburbs only",
+  "slope": 0.335,
+  "se": 0.183,
+  "built": 106,
+  "observations": 59894,
+  "cities": 45,
+  "vacant": 2.59,
+  "log_size": 1.08,
+  "log_land_psf": 1.16
+ },
+ {
+  "variant": "Minneapolis and St. Paul only",
+  "slope": 0.116,
+  "se": 0.124,
+  "built": 46,
+  "observations": 215605,
+  "cities": 2,
+  "vacant": 1.12,
+  "log_size": 0.52,
+  "log_land_psf": 0.28
+ },
+ {
+  "variant": "block-group rents",
+  "slope": 0.003,
+  "se": 0.075,
+  "built": 152,
+  "observations": 275499,
+  "cities": 47,
+  "vacant": 2.0,
+  "log_size": 0.82,
+  "log_land_psf": 0.61
+ },
+ {
+  "variant": "one flat rent per city",
+  "slope": 0.925,
+  "se": 0.358,
+  "built": 152,
+  "observations": 275499,
+  "cities": 47,
+  "vacant": 1.81,
+  "log_size": 0.81,
+  "log_land_psf": 0.79
+ },
+ {
+  "variant": "no land-value term",
+  "slope": 0.003,
+  "se": 0.113,
+  "built": 152,
+  "observations": 275499,
+  "cities": 47,
+  "vacant": 1.89,
+  "log_size": 0.7
+ },
+ {
+  "variant": "lots with a building only",
+  "slope": 0.293,
+  "se": 0.142,
+  "built": 50,
+  "observations": 221628,
+  "cities": 17,
+  "log_size": 0.68,
+  "log_land_psf": 0.53
+ }
+]

@@ -27,6 +27,9 @@ Every input value carries a source. Example:
       cost_index_elevator: {value: 0.909, source: "HUD 2024 elevator HCC ..."} # replace wage scaling
       fees_per_unit: {value: 4400, source: "SAC + park dedication ..."}  # optional, default 0
     housing_units: {value: 47000, source: "ACS ..."}
+    cost_file: data/<area>/base_costs.csv   # optional: local hard costs per gross sq ft
+                                            # (same columns as data/defaults/base_costs.csv);
+                                            # set cost_index to 1 when the costs are local
     sliders:            # optional; defaults from assumptions.py
       theta: 0.5
       roc_threshold: 0.06
@@ -76,6 +79,8 @@ class CityConfig:
     conversion_slope: Optional[Sourced] = None     # the city's own, from a backtest over time
     conversion_slope_se: Optional[Sourced] = None
     new_building_class: Optional[str] = None
+    cost_file: Optional[str] = None
+    """Hard costs file relative to the repo (None = the national defaults)."""
     class_millage: dict = field(default_factory=dict)
     class_cap_pct: dict = field(default_factory=dict)
     sliders: dict = field(default_factory=dict)
@@ -154,6 +159,11 @@ def parse_config(data: dict) -> CityConfig:
             sv = _sourced(item, f"taxes.{key}.{cls}", problems)
             if sv is not None:
                 vals[key][str(cls)] = sv.value
+    if data.get("cost_file") is not None:
+        cf = str(data["cost_file"])
+        if not (REPO_ROOT / cf).is_file():
+            problems.append(f"cost_file not found: {cf}")
+        vals["cost_file"] = cf
     if taxes_block.get("new_building_class") is not None:
         vals["new_building_class"] = str(taxes_block["new_building_class"])
     for key in ("assessed_to_cost",):

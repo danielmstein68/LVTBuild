@@ -2,6 +2,7 @@ city: minneapolis
 name: Minneapolis, MN
 lvtshift_city: minneapolis
 year: 2026
+cost_file: data/twin_cities/base_costs.csv  # local hard costs (2024 Minneapolis study, in 2026 dollars)
 
 taxes:
   current_millage:
@@ -85,16 +86,15 @@ market:
       Bloomington MN-WI MSA (33460) $78,660 / U.S. $65,360 = 1.2035. BLS public API v1, series
       OEUM003346000000047000004 and OEUN000000000000047000004.
   cost_index:
-    value: 1.177
+    value: 1.0
     source: >-
-      UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, walk-up 2-BR
-      housing cost cap $187,845 / median of 388 localities $159,532 = 1.177
-      (data/defaults/hud_cost_index.csv, HUD TDC file page 53).
+      Hard costs are local (cost_file: Street Level Advisors' 2024 Minneapolis inclusionary
+      zoning review, brought to 2026), so no index. Was the HUD 2024 TDC ratio 1.177 on the
+      national defaults.
   cost_index_elevator:
-    value: 1.171
+    value: 1.0
     source: >-
-      UNREVIEWED: HUD 2024 Total Development Cost limits, Minneapolis locality, elevator 2-BR
-      housing cost cap $220,722 / median $188,497 = 1.171 (data/defaults/hud_cost_index.csv, page 53).
+      Hard costs are local (cost_file), so no index. Was the HUD 2024 ratio 1.171.
   union_factor:
     value: 1.0
     source: >-

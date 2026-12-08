@@ -165,24 +165,25 @@ class Assumptions:
     """Flat demolition cost per parcel with a building. Unsourced placeholder (0)."""
 
     # Units per year: conversion curve (see conversion.py)
-    conversion_slope: float = 0.208
+    conversion_slope: float = 0.168
     """Shared slope of the conversion curve: log change in a parcel's yearly chance of
     being built per percentage point of margin, holding vacancy, project size and land
-    value per square foot fixed (0.208: each extra point makes building about 1.23x as
+    value per square foot fixed (0.168: each extra point makes building about 1.18x as
     likely). Fitted on the whole seven-county Twin Cities metro (lvtbuild.metro,
     cities/metro/fit_slope.py): one observation per candidate parcel per year,
     2021-2025, priced on that year's Met Council parcel roll, built = a new market-rate
-    5+ unit permit that year; city and year terms; errors clustered by parcel. 271,293
-    parcel-years in the 47 cities with building, 151 built (vacant public land included
-    with its own term, and the 1.5x underbuilt cutoff). Out of sample (fit on early
-    years, predict later permits) the curve beats the same curve without margin in both
-    splits tried (cities/metro/accuracy_tests.md). Without the land-value term
+    5+ unit permit that year; city and year terms; errors clustered by parcel. 275,499
+    parcel-years in the 47 cities with building, 152 built (vacant public land included
+    with its own term, and the 1.5x underbuilt cutoff); priced with the Twin Cities hard
+    costs (data/twin_cities/base_costs.csv). Out of sample (fit on early years, predict
+    later permits) the evidence is mixed: margin helps predict 2024-2025 from 2021-2023
+    but not 2023-2025 from 2021-2022 (cities/metro/accuracy_tests.md). Without the land-value term
     the slope is -0.02 (0.14): free rent data can't tell one block from the next, so the
     margin counted expensive (sought-after) land only as a cost
     (cities/metro/investigation.md). Earlier four-city pool of time backtests: 0.12
     (0.086). Refit with `python fit_slope.py --refit` in cities/metro."""
 
-    conversion_slope_se: float = 0.102
+    conversion_slope_se: float = 0.103
     """Standard error of the shared slope (metro fit, clustered by parcel)."""
 
     conversion_slope_between_city_sd: float = 0.15
@@ -193,19 +194,19 @@ class Assumptions:
     own estimate (conversion.blended_se). Minneapolis and St. Paul are in the fitted
     sample, so a case could be made for 0."""
 
-    conversion_vacant: float = 1.97
+    conversion_vacant: float = 1.96
     """Shared conversion-curve term for vacant lots: log chance, vacant vs with a building
-    (1.97: about 7x as likely). Metro fit, se 0.20. (Four-city pool before: 0.80.)"""
+    (1.96: about 7x as likely). Metro fit, se 0.20. (Four-city pool before: 0.80.)"""
 
-    conversion_log_size: float = 0.86
+    conversion_log_size: float = 0.81
     """Shared conversion-curve term per log of the net new units the model fits on the lot
-    (a lot holding twice the units is about 1.8x as likely to be built). Metro fit,
+    (a lot holding twice the units is about 1.75x as likely to be built). Metro fit,
     se 0.05. (Four-city pool before: 0.48.)"""
 
-    conversion_log_land_psf: float = 0.71
+    conversion_log_land_psf: float = 0.63
     """Shared conversion-curve term per log of assessed land value per square foot of lot:
-    how sought-after the location is (twice the land value a foot, about 1.6x as likely
-    to be built). Metro fit, se 0.09. Held at today's land value in both runs. (The fit's
+    how sought-after the location is (twice the land value a foot, about 1.55x as likely
+    to be built). Metro fit, se 0.08. Held at today's land value in both runs. (The fit's
     public-land term, -0.78, se 0.41, isn't used by the city runs, which leave exempt
     land out.)"""
 

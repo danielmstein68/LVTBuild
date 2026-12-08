@@ -1,0 +1,242 @@
+[
+ {
+  "city": "minneapolis",
+  "variant": "base",
+  "units_per_year": 247.3,
+  "range": [
+   117.1,
+   398.4
+  ],
+  "todays_market": 12.6,
+  "rent_factor": 1.25,
+  "newly_feasible": 45772.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "national costs x HUD index",
+  "units_per_year": 138.6,
+  "range": [
+   23.8,
+   265.1
+  ],
+  "todays_market": 7.1,
+  "rent_factor": 1.196,
+  "newly_feasible": 38932.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "theta 0",
+  "units_per_year": 251.8,
+  "range": [
+   145.7,
+   376.4
+  ],
+  "todays_market": 12.9,
+  "rent_factor": 1.25,
+  "newly_feasible": 44064.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "theta 1",
+  "units_per_year": 251.0,
+  "range": [
+   98.1,
+   428.1
+  ],
+  "todays_market": 12.8,
+  "rent_factor": 1.25,
+  "newly_feasible": 46991.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "cap rate -0.25 pt",
+  "units_per_year": 247.2,
+  "range": [
+   115.7,
+   399.9
+  ],
+  "todays_market": 12.6,
+  "rent_factor": 1.204,
+  "newly_feasible": 47587.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "cap rate +0.25 pt",
+  "units_per_year": 240.1,
+  "range": [
+   110.4,
+   390.8
+  ],
+  "todays_market": 12.3,
+  "rent_factor": 1.297,
+  "newly_feasible": 43972.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "underbuilt cutoff 1.0x",
+  "units_per_year": 245.1,
+  "range": [
+   114.6,
+   396.8
+  ],
+  "todays_market": 12.5,
+  "rent_factor": 1.25,
+  "newly_feasible": 43417.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "slope 0.083 (without 2025)",
+  "units_per_year": 180.3,
+  "range": [
+   111.6,
+   264.1
+  ],
+  "todays_market": 9.2,
+  "rent_factor": 1.25,
+  "newly_feasible": 45772.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "slope 0.233 (without 2022)",
+  "units_per_year": 300.0,
+  "range": [
+   117.1,
+   518.3
+  ],
+  "todays_market": 15.3,
+  "rent_factor": 1.25,
+  "newly_feasible": 45772.0
+ },
+ {
+  "city": "minneapolis",
+  "variant": "slope 0.003 (block-group rents)",
+  "units_per_year": 119.4,
+  "range": [
+   42.4,
+   223.2
+  ],
+  "todays_market": 6.1,
+  "rent_factor": 1.25,
+  "newly_feasible": 45772.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "base",
+  "units_per_year": 33.3,
+  "range": [
+   1.0,
+   71.2
+  ],
+  "todays_market": 12.2,
+  "rent_factor": 1.388,
+  "newly_feasible": 30269.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "national costs x HUD index",
+  "units_per_year": 30.1,
+  "range": [
+   0.4,
+   64.8
+  ],
+  "todays_market": 11.0,
+  "rent_factor": 1.333,
+  "newly_feasible": 26153.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "theta 0",
+  "units_per_year": 29.1,
+  "range": [
+   2.8,
+   59.7
+  ],
+  "todays_market": 10.6,
+  "rent_factor": 1.388,
+  "newly_feasible": 28022.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "theta 1",
+  "units_per_year": 38.5,
+  "range": [
+   0.4,
+   83.6
+  ],
+  "todays_market": 14.0,
+  "rent_factor": 1.388,
+  "newly_feasible": 31611.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "cap rate -0.25 pt",
+  "units_per_year": 33.4,
+  "range": [
+   1.1,
+   71.4
+  ],
+  "todays_market": 12.2,
+  "rent_factor": 1.338,
+  "newly_feasible": 31861.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "cap rate +0.25 pt",
+  "units_per_year": 33.2,
+  "range": [
+   1.0,
+   71.0
+  ],
+  "todays_market": 12.1,
+  "rent_factor": 1.438,
+  "newly_feasible": 29062.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "underbuilt cutoff 1.0x",
+  "units_per_year": 33.5,
+  "range": [
+   1.1,
+   71.6
+  ],
+  "todays_market": 12.2,
+  "rent_factor": 1.388,
+  "newly_feasible": 26475.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "slope 0.083 (without 2025)",
+  "units_per_year": 16.7,
+  "range": [
+   1.0,
+   34.3
+  ],
+  "todays_market": 6.1,
+  "rent_factor": 1.388,
+  "newly_feasible": 30269.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "slope 0.233 (without 2022)",
+  "units_per_year": 46.5,
+  "range": [
+   1.0,
+   101.4
+  ],
+  "todays_market": 17.0,
+  "rent_factor": 1.388,
+  "newly_feasible": 30269.0
+ },
+ {
+  "city": "st_paul",
+  "variant": "slope 0.003 (block-group rents)",
+  "units_per_year": 1.6,
+  "range": [
+   1.0,
+   11.1
+  ],
+  "todays_market": 0.6,
+  "rent_factor": 1.388,
+  "newly_feasible": 30269.0
+ }
+]

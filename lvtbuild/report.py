@@ -144,8 +144,9 @@ def capacity_lines(result: CityResult) -> list[str]:
             f"{v:,} {k.replace('_', ' ')}" for k, v in nd.items()) + " parcels."]
     sh = small_homes(result.parcels, result.rules)
     if sh["parcels"]:
-        lines += ["", f"**Small homes:** in zones that allow a few homes per lot but no apartment "
-                  f"buildings, {sh['parcels']:,} lots could hold about "
+        lines += ["", f"**Small homes:** on lots that allow a few homes but can't take an "
+                  f"apartment building (the zone doesn't allow one, or none fits the lot), "
+                  f"{sh['parcels']:,} lots could hold about "
                   f"{sh['additional_homes']:,.0f} more homes than they do today (zoning's "
                   f"per-lot limit less the homes on each lot). The cost channel doesn't price "
                   f"these, so they aren't in the funnel."]
@@ -421,6 +422,9 @@ def summary_markdown(result: CityResult, config: CityConfig) -> str:
         s = getattr(config, name)
         if s is not None:
             lines.append(f"| {name} | {s.value:,.4g} | {s.source} |")
+    if config.cost_file:
+        lines.append(f"| cost_file | {config.cost_file} | hard costs by construction type; "
+                     "sources in the file |")
     lines += [
         "",
         f"Sliders: θ = {a.theta}, responsiveness = {a.responsiveness:g}. "

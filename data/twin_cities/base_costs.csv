@@ -1,0 +1,5 @@
+construction,base_psf,source,year
+wood walk-up,232,"Street Level Advisors, Inclusionary Zoning Comprehensive Review for the City of Minneapolis (CPED), Dec 2024, Appendix C Table 1 (report p.25): construction cost per gross foot, 3-story rental prototype, $214 (2024; from developer interviews and the ENR Minneapolis cost index; parking priced separately at $32,000 a space). x 1.0834 to Q2 2026: RLB National Construction Cost Index Q2 2026 288.58 / 2024 average 266.37 (RLB Quarterly Cost Report Q2 2026, p.3). https://lims.minneapolismn.gov/Download/RCAV2/48785/Inclusionary-Zoning-Final-Recommendations-Report.pdf",2026
+wood frame,244,"Same study, 6-story rental prototype, $225 (2024) x 1.0834. The model's mid-rise is 5 stories.",2026
+wood over concrete podium,249,"Same study, 8-story rental prototype, $230 (2024) x 1.0834. The model's podium is 7 stories.",2026
+concrete,262,"Same study, 12-story rental prototype, $242 (2024) x 1.0834. The model's high-rise is 12 stories.",2026

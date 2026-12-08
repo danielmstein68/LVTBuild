@@ -30,12 +30,13 @@ from lvtbuild.lvtshift import use_lvtshift; use_lvtshift()
 from lvtbuild.config import load_config
 from lvtbuild.zoning import load_rules, join_zoning, match_report
 from lvtbuild.parcels import standardize, coverage
-from lvtbuild.inputs import load_base_costs
+from lvtbuild.inputs import costs_for
 from lvtbuild.run import run_city
 from lvtbuild.report import write_outputs, headline
 import mpls_data, build_zoning, tax_classes
 CITY = 'minneapolis'
-config, rules, costs = load_config(CITY), load_rules(CITY), load_base_costs()
+config, rules = load_config(CITY), load_rules(CITY)
+costs = costs_for(config)
 print(config.name, '| rules rows:', len(rules), '| millage', config.current_millage.value)
 print('class millage:', config.class_millage, '| new building class:', config.new_building_class)""")
 

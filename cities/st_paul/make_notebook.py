@@ -37,7 +37,7 @@ from lvtbuild.lvtshift import use_lvtshift; use_lvtshift()
 from lvtbuild.config import load_config
 from lvtbuild.zoning import load_rules, join_zoning, match_report
 from lvtbuild.parcels import standardize, coverage, lot_area_from_geometry
-from lvtbuild.inputs import load_base_costs
+from lvtbuild.inputs import costs_for
 from lvtbuild.rents import fetch_block_group_rents
 from lvtbuild.run import run_city, assumptions_for
 from lvtbuild.report import write_outputs, headline
@@ -47,7 +47,8 @@ CITY = 'st_paul'
 FIPS = '27123'          # Ramsey County, MN
 ACS_YEAR = 2024
 DATA = Path('data'); DATA.mkdir(exist_ok=True)
-config, rules, costs = load_config(CITY), load_rules(CITY), load_base_costs()
+config, rules = load_config(CITY), load_rules(CITY)
+costs = costs_for(config)
 print(config.name, config.year, len(rules), 'zones with rules')
 """)
 md("""

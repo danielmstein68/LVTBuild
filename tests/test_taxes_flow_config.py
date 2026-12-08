@@ -99,6 +99,24 @@ def test_default_base_costs_load():
                      "wood over concrete podium": 260.0, "concrete": 325.0}
 
 
+def test_city_cost_file():
+    """A config's cost_file replaces the national defaults; a missing file is rejected.
+    Twin Cities file: the 2024 Minneapolis study's $214/$225/$230/$242 per gross sq ft
+    x 1.0834 (RLB index, 2024 average to Q2 2026), rounded."""
+    import copy
+    from lvtbuild.inputs import costs_for
+    d = copy.deepcopy(VALID)
+    assert parse_config(d).cost_file is None
+    assert costs_for(parse_config(d))["concrete"] == 325.0
+    d["cost_file"] = "data/twin_cities/base_costs.csv"
+    assert costs_for(parse_config(d)) == {"wood walk-up": 232.0, "wood frame": 244.0,
+                                          "wood over concrete podium": 249.0, "concrete": 262.0}
+    assert round(214 * 288.58 / ((262.00 + 264.94 + 267.77 + 270.75) / 4)) == 232
+    d["cost_file"] = "data/no_such_file.csv"
+    with pytest.raises(ValueError, match="cost_file not found"):
+        parse_config(d)
+
+
 # --- tax classes and caps -----------------------------------------------
 
 from lvtbuild.taxes import TaxSystem, revenue_neutral_factor, taxes_by_class

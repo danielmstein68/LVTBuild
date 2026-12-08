@@ -14,89 +14,89 @@
   "cities": 42
  },
  "test": {
-  "parcel_years": 178399,
-  "built": 35,
+  "parcel_years": 182605,
+  "built": 36,
   "built_in_cities_without_training_building": 10
  },
  "slope_train": {
-  "slope": 0.08032754290549186,
-  "se": 0.12105279748622262
+  "slope": 0.037676531172787624,
+  "se": 0.12872043763580604
  },
- "loglik_full_minus_no_margin": 0.851039618298131,
+ "loglik_full_minus_no_margin": 0.39435135608587757,
  "loglik_diff_90pct": [
-  0.11461965518034242,
-  1.5476758920861715
+  0.07554557592172058,
+  0.7150712724764312
  ],
  "top10_capture": {
-  "full": 0.8285714285714286,
-  "no_margin": 0.8571428571428571
+  "full": 0.8333333333333334,
+  "no_margin": 0.8611111111111112
  },
  "top20_capture": {
-  "full": 0.8857142857142857,
-  "no_margin": 0.8857142857142857
+  "full": 0.8611111111111112,
+  "no_margin": 0.8611111111111112
  },
  "top10_capture_diff_90pct": [
-  -0.08823529411764708,
+  -0.07151567944250878,
   0.0
  ],
  "by_margin_band": [
   {
    "band": "(-100, -2]",
-   "parcel_years": 41618,
+   "parcel_years": 35951,
    "actual": 0.0,
-   "full": 1.37,
-   "no_margin": 1.56
+   "full": 1.26,
+   "no_margin": 1.34
   },
   {
    "band": "(-2, -1]",
-   "parcel_years": 72221,
+   "parcel_years": 76018,
    "actual": 5.0,
-   "full": 5.64,
-   "no_margin": 6.07
+   "full": 5.69,
+   "no_margin": 5.9
   },
   {
    "band": "(-1, 0]",
-   "parcel_years": 52309,
-   "actual": 10.0,
-   "full": 13.52,
-   "no_margin": 13.64
+   "parcel_years": 55785,
+   "actual": 11.0,
+   "full": 13.01,
+   "no_margin": 13.07
   },
   {
    "band": "(0, 1]",
-   "parcel_years": 9363,
+   "parcel_years": 11518,
    "actual": 12.0,
-   "full": 10.25,
-   "no_margin": 9.96
+   "full": 11.81,
+   "no_margin": 11.67
   },
   {
    "band": "(1, 100]",
-   "parcel_years": 2888,
+   "parcel_years": 3333,
    "actual": 8.0,
-   "full": 4.21,
-   "no_margin": 3.77
+   "full": 4.23,
+   "no_margin": 4.01
   }
  ],
  "by_area": [
   {
    "area": "Minneapolis",
-   "parcel_years": 22673,
-   "actual": 7.0,
-   "full": 11.93,
-   "no_margin": 12.1
+   "parcel_years": 26879,
+   "actual": 8.0,
+   "full": 12.73,
+   "no_margin": 12.82
   },
   {
    "area": "St. Paul",
    "parcel_years": 136996,
    "actual": 5.0,
-   "full": 2.34,
-   "no_margin": 2.43
+   "full": 2.49,
+   "no_margin": 2.54
   },
   {
    "area": "suburbs",
    "parcel_years": 18730,
    "actual": 23.0,
-   "full": 20.74,
-   "no_margin": 20.46
+   "full": 20.78,
+   "no_margin": 20.64
   }
  ]
 }
