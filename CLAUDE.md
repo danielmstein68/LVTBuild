@@ -2,6 +2,8 @@
 
 Guidance for Claude Code when working in this repository.
 
+**Start with [`HANDOFF.md`](HANDOFF.md)** (status, how to run everything, limitations, open work) and check [`docs/decision_log.md`](docs/decision_log.md) before changing any assumption. The previous owner has left; nobody is available to ask.
+
 ## Project overview
 
 LVTBuild estimates housing construction caused by a land value tax shift in **Minneapolis and St. Paul** (scope narrowed to the Twin Cities in December 2026). For each city it reports three things: developable capacity, financial feasibility, and how much the tax shift changes building. It is a companion to LVTShift (Center for Land Economics), which models who pays more and less. LVTBuild consumes LVTShift's per-city results (parcels, `land_millage`, `improvement_millage`) and never modifies the LVTShift repo. Expect an LVTShift checkout at `../lvtshift` unless `LVTSHIFT_PATH` in `.env` says otherwise.
